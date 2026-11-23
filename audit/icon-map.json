@@ -1,0 +1,29 @@
+{
+  "revision": "c55aab36b553a7de50a0050e7042fd7b2d64664e",
+  "icons": {
+    "home": "house",
+    "map": "map",
+    "code": "code",
+    "leaf": "leaf",
+    "book": "book-open",
+    "flask": "flask-conical",
+    "arrow": "arrow-right",
+    "check": "check",
+    "clock": "clock",
+    "play": "play",
+    "chevron": "chevron-right",
+    "bolt": "zap",
+    "settings": "settings",
+    "download": "download",
+    "close": "x",
+    "menu": "menu",
+    "flag": "flag",
+    "spark": "sparkles",
+    "refresh": "rotate-cw",
+    "heart": "heart",
+    "external": "external-link",
+    "folder": "folder",
+    "terminal": "terminal",
+    "stop": "square"
+  }
+}

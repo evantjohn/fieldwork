@@ -1,0 +1,432 @@
+[
+  {
+    "component": "DM Sans",
+    "source_url": "https://raw.githubusercontent.com/google/fonts/c30b221beb0c1da59d563feb91ec8656a1fa972a/ofl/dmsans/DMSans%5Bopsz,wght%5D.ttf",
+    "path": "dist/fonts/DM-Sans.ttf",
+    "sha256": "8cd08d97e89c24d0aa92edd2f0f4c8ee6195eee9b7c9f154865a58b02f0c1c0d",
+    "bytes": 240164,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Libre Caslon Display",
+    "source_url": "https://raw.githubusercontent.com/google/fonts/c30b221beb0c1da59d563feb91ec8656a1fa972a/ofl/librecaslondisplay/LibreCaslonDisplay-Regular.ttf",
+    "path": "dist/fonts/Libre-Caslon-Display.ttf",
+    "sha256": "2340c497181e9446fcbb235e1c3780558dc62879ffe0ef47906d3f7f35cf5f35",
+    "bytes": 101384,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "DM Sans licence",
+    "source_url": "https://raw.githubusercontent.com/google/fonts/c30b221beb0c1da59d563feb91ec8656a1fa972a/ofl/dmsans/OFL.txt",
+    "path": "dist/licenses/DM-Sans-OFL.txt",
+    "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1",
+    "bytes": 4482,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Libre Caslon Display licence",
+    "source_url": "https://raw.githubusercontent.com/google/fonts/c30b221beb0c1da59d563feb91ec8656a1fa972a/ofl/librecaslondisplay/OFL.txt",
+    "path": "dist/licenses/Libre-Caslon-Display-OFL.txt",
+    "sha256": "9cc8cef15f5e8bcbe99a13ee8d268f6f6f6a5811cd1ed05056ef4608c9b16fd1",
+    "bytes": 4403,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide and Feather notices",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/LICENSE",
+    "path": "dist/licenses/Lucide-Feather.txt",
+    "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+    "bytes": 3208,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "CPython incorporated notices",
+    "source_url": "https://raw.githubusercontent.com/python/cpython/v3.13.2/Doc/license.rst",
+    "path": "audit/upstream/CPython-incorporated-notices.rst",
+    "sha256": "62f2c9c2c75d511170eb464ad5f83b78cc1f37eb2eb49c2846c9aa6c4557ee99",
+    "bytes": 55737,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "CPython expat",
+    "source_url": "https://raw.githubusercontent.com/python/cpython/v3.13.2/Modules/expat/COPYING",
+    "path": "dist/licenses/CPython-expat.txt",
+    "sha256": "122f2c27000472a201d337b9b31f7eb2b52d091b02857061a8880371612d9534",
+    "bytes": 1144,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "CPython libmpdec",
+    "source_url": "https://raw.githubusercontent.com/python/cpython/v3.13.2/Modules/_decimal/libmpdec/LICENSE.txt",
+    "path": "dist/licenses/CPython-libmpdec.txt",
+    "status": "superseded",
+    "error": "HTTP Error 404: Not Found",
+    "resolution": "Incorrect standalone notice path; matching component notices resolved from the exact CPython source tree and incorporated notices."
+  },
+  {
+    "component": "CPython HACL",
+    "source_url": "https://raw.githubusercontent.com/python/cpython/v3.13.2/Modules/_hacl/LICENSE",
+    "path": "dist/licenses/CPython-HACL.txt",
+    "status": "superseded",
+    "error": "HTTP Error 404: Not Found",
+    "resolution": "Incorrect standalone notice path; matching component notices resolved from the exact CPython source tree and incorporated notices."
+  },
+  {
+    "component": "libffi",
+    "source_url": "https://raw.githubusercontent.com/libffi/libffi/f08493d249d2067c8b3207ba46693dd858f95db3/LICENSE",
+    "path": "dist/licenses/libffi.txt",
+    "sha256": "2c9c2acb9743e6b007b91350475308aee44691d96aa20eacef8e199988c8c388",
+    "bytes": 1132,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "hiwire",
+    "source_url": "https://raw.githubusercontent.com/hoodmane/hiwire/6a1e67280a15d929ebeceee54a6358c9c8d5f697/LICENSE",
+    "path": "dist/licenses/hiwire.txt",
+    "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+    "bytes": 16725,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "musl",
+    "source_url": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.9/system/lib/libc/musl/COPYRIGHT",
+    "path": "dist/licenses/Emscripten-musl.txt",
+    "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+    "bytes": 6204,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "compiler-rt",
+    "source_url": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.9/system/lib/compiler-rt/LICENSE.TXT",
+    "path": "dist/licenses/Emscripten-compiler-rt.txt",
+    "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+    "bytes": 16708,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "libcxx",
+    "source_url": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.9/system/lib/libcxx/LICENSE.TXT",
+    "path": "dist/licenses/Emscripten-libcxx.txt",
+    "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b",
+    "bytes": 16703,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "libcxxabi",
+    "source_url": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.9/system/lib/libcxxabi/LICENSE.TXT",
+    "path": "dist/licenses/Emscripten-libcxxabi.txt",
+    "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c",
+    "bytes": 16706,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "libunwind",
+    "source_url": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.9/system/lib/libunwind/LICENSE.TXT",
+    "path": "dist/licenses/Emscripten-libunwind.txt",
+    "sha256": "b5efebcaca80879234098e52d1725e6d9eb8fb96a19fce625d39184b705f7b6d",
+    "bytes": 16706,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Emscripten zlib recipe",
+    "source_url": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.9/tools/ports/zlib.py",
+    "path": "audit/upstream/zlib-port.py",
+    "sha256": "c6c8d40ca9d3720b11a72ed5a05a118c5c66e90ba27508ecc4d4f578259695b9",
+    "bytes": 1451,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Emscripten bzip2 recipe",
+    "source_url": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.9/tools/ports/bzip2.py",
+    "path": "audit/upstream/bzip2-port.py",
+    "sha256": "f20e9b1fa0df61bf54b1ab7e49840d10f32e9464ecd0e8e3f7ba7d8f9f62ed03",
+    "bytes": 1157,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Emscripten LZ4",
+    "source_url": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.9/third_party/mini-lz4.js",
+    "path": "audit/upstream/mini-lz4.js",
+    "sha256": "ac1eaa04b68d792d962d5946504ee5141ef58a9df86a0dfcf0ffa63d08634e46",
+    "bytes": 10269,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide house",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/house.svg",
+    "path": "dist/icons/house.svg",
+    "sha256": "28216c479005731ef5e382e7d8627eda2b129b019eb1f3d9de9f5915576d448e",
+    "bytes": 383,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide map",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/map.svg",
+    "path": "dist/icons/map.svg",
+    "sha256": "41300a8ef2c2a4cf36ec3f8a730bcb4754543889eb23b98e7435de7a0757752d",
+    "bytes": 516,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide code",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/code.svg",
+    "path": "dist/icons/code.svg",
+    "sha256": "83235d4a0352d74234f949c9fc23f89c65ff165f1b6d54a90e5f0ea5bfc2c3d7",
+    "bytes": 266,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide leaf",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/leaf.svg",
+    "path": "dist/icons/leaf.svg",
+    "sha256": "ac2b65d8d35b5038c9388cd1f161e74570fce6ef6a4c3d99a6b0c2bd68e0cb28",
+    "bytes": 404,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide book-open",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/book-open.svg",
+    "path": "dist/icons/book-open.svg",
+    "sha256": "9b9bed0ff057283d5c5c5a1c71f8d3e927db26a56639603a92fdf7b25961510e",
+    "bytes": 387,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide flask-conical",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/flask-conical.svg",
+    "path": "dist/icons/flask-conical.svg",
+    "sha256": "a2ce857c159bef4c128a6d9f0b6dcbd6504ecf1a2a670ee220efd14fd032b561",
+    "bytes": 383,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide arrow-right",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/arrow-right.svg",
+    "path": "dist/icons/arrow-right.svg",
+    "sha256": "288397fdb73bb4f783cf9eabb726ff47357df1d4e3f1201dd748090579f108b9",
+    "bytes": 261,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide check",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/check.svg",
+    "path": "dist/icons/check.svg",
+    "sha256": "7f33acc9a77a61659531044525fc008edebe215bf4dcf1c789c8674ad3277db0",
+    "bytes": 239,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide clock",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/clock.svg",
+    "path": "dist/icons/clock.svg",
+    "sha256": "e9d3e3acf4d1c280fcf8092293439dc0a4756a908ceb859de144b12451cd1cb9",
+    "bytes": 271,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide play",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/play.svg",
+    "path": "dist/icons/play.svg",
+    "sha256": "d7c34786135922a92b6896f6c2384ceeb0346afbf6041dc79982011411409833",
+    "bytes": 306,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide chevron-right",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/chevron-right.svg",
+    "path": "dist/icons/chevron-right.svg",
+    "sha256": "2758143d7b2434e4aa7307dfd34405c87909ff4052f21b5f3f40d45224b4f19b",
+    "bytes": 237,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide zap",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/zap.svg",
+    "path": "dist/icons/zap.svg",
+    "sha256": "4c395891eab4d1e5627c5d414a16db037317cb2f12453de0f3a1130964c6d444",
+    "bytes": 390,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide settings",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/settings.svg",
+    "path": "dist/icons/settings.svg",
+    "sha256": "0ae27fd0f81999229e3127ac96c5b32edfea448e291d509e76212b917551d66b",
+    "bytes": 586,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide download",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/download.svg",
+    "path": "dist/icons/download.svg",
+    "sha256": "3daeee13ded5a3afa2198b1bb4e2262d163922f97d96ac6ff9953e8ed4fe039d",
+    "bytes": 318,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide x",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/x.svg",
+    "path": "dist/icons/x.svg",
+    "sha256": "4a9cdab38fbb96162e7dace28e33f4ca0e49d8963a6162abc3d4691b7d675117",
+    "bytes": 260,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide menu",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/menu.svg",
+    "path": "dist/icons/menu.svg",
+    "sha256": "af6491988ac1ba30dc5414f485bc48713e957e1edb0fbef4a0dd8691c3c21598",
+    "bytes": 279,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide flag",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/flag.svg",
+    "path": "dist/icons/flag.svg",
+    "sha256": "e99f1de2fea87cd2e3decc28a1f021a2a8182f907b3b350f604909de2030d8b9",
+    "bytes": 370,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide sparkles",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/sparkles.svg",
+    "path": "dist/icons/sparkles.svg",
+    "sha256": "f5499f33f09d7158151e9bd2ec0faf79ff8fb57292f84fdd7286d96d0f0424d8",
+    "bytes": 567,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide rotate-cw",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/rotate-cw.svg",
+    "path": "dist/icons/rotate-cw.svg",
+    "sha256": "ddcfe6d87240475946935e77411cd4d15a06f3d28a9b921bafed224ebe953668",
+    "bytes": 299,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide heart",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/heart.svg",
+    "path": "dist/icons/heart.svg",
+    "sha256": "70af5f30be9fcb500b852556b38dcdf8c04a4ba81fd262534fb0336bd39b3b52",
+    "bytes": 373,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide external-link",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/external-link.svg",
+    "path": "dist/icons/external-link.svg",
+    "sha256": "3891241b8c3bfc3a8a930078f26ffc5a7e9763da6d0162ace2050b28d4c1d1fe",
+    "bytes": 332,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide folder",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/folder.svg",
+    "path": "dist/icons/folder.svg",
+    "sha256": "f0d92b94b797a8ab7d4c4ae33c3236c47f64068351b4e14bdb5014ee42898a39",
+    "bytes": 342,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide terminal",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/terminal.svg",
+    "path": "dist/icons/terminal.svg",
+    "sha256": "4f9b6488b237757d5cb615ccd07502fa99774826839e2a99017784bdb2596f1a",
+    "bytes": 261,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "Lucide square",
+    "source_url": "https://raw.githubusercontent.com/lucide-icons/lucide/c55aab36b553a7de50a0050e7042fd7b2d64664e/icons/square.svg",
+    "path": "dist/icons/square.svg",
+    "sha256": "bd979354f0ab184b95cecf03eedefe40c2dc65830ac6d7e60017b2b25a354acb",
+    "bytes": 261,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "zlib 1.3.1",
+    "source_url": "https://raw.githubusercontent.com/madler/zlib/v1.3.1/LICENSE",
+    "path": "dist/licenses/zlib-1.3.1.txt",
+    "sha256": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243",
+    "bytes": 1002,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "bzip2 1.0.6",
+    "source_url": "https://raw.githubusercontent.com/emscripten-ports/bzip2/1.0.6/LICENSE",
+    "path": "dist/licenses/bzip2-1.0.6.txt",
+    "sha256": "4919cfb14a73cd64fcef67b107613970cf1659a09aa675dba31314f373bc7204",
+    "bytes": 1901,
+    "retrieved": "2026-11-12",
+    "status": "retrieved"
+  },
+  {
+    "component": "HACL incorporated header",
+    "source_url": "https://raw.githubusercontent.com/python/cpython/v3.13.2/Modules/_hacl/Hacl_Hash_SHA2.c",
+    "path": "dist/licenses/CPython-HACL-header.txt",
+    "sha256": "998ce04fb8ad9dedb0bc1b44938f8c3dcf1089780fa105ce1c8c30fb5554d78c",
+    "retrieved": "2026-11-12",
+    "status": "retrieved",
+    "note": "Verbatim copyright and licence block from the exact CPython source version."
+  },
+  {
+    "component": "IANA tzdata 2024a",
+    "source_url": "https://data.iana.org/time-zones/releases/tzdata2024a.tar.gz",
+    "path": "dist/licenses/IANA-tzdata-2024a.txt",
+    "source_archive_sha512": "1f09f1b2327cc9e1afc7e9045e83ee3377918dafe1bee2f282b6991828d03b3c70a4d3a17f9207dfb1361bb25bc214a8922a756e84fa114e9ba476226db57236",
+    "sha256": "0613408568889f5739e5ae252b722a2659c02002839ad970a63dc5e9174b27cf",
+    "status": "retrieved",
+    "retrieved": "2026-11-12"
+  },
+  {
+    "component": "IANA tzdata 2025b",
+    "source_url": "https://data.iana.org/time-zones/releases/tzdata2025b.tar.gz",
+    "path": "dist/licenses/IANA-tzdata-2025b.txt",
+    "source_archive_sha512": "7d83741f3cae81fac8131994b43c55b6da7328df18b706e5ee40e9b3212bc506e6f8fc90988b18da424ed59eff69bce593f2783b7b5f18eb483a17aeb94258d6",
+    "sha256": "0613408568889f5739e5ae252b722a2659c02002839ad970a63dc5e9174b27cf",
+    "status": "retrieved",
+    "retrieved": "2026-11-12"
+  }
+]

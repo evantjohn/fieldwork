@@ -1,0 +1,121 @@
+{
+  "date": "2026-11-12",
+  "distribution": "Official SQLite WebAssembly 3.54.1",
+  "archive_url": "https://sqlite.org/2026/sqlite-wasm-3540100.zip",
+  "archive_sha256": "85ebce90b6d189442b29e11d193337b5e63203aae9b6590dbe89a601b9891da2",
+  "archive_sha3_256": "87e24f6a4588692310b7942dc2fa7c7275bb9ba2e01d553e4115aa4a904a0050",
+  "published_sha3_matches": true,
+  "published_hash_source": "https://sqlite.org/download.html",
+  "sqlite_source_id": "2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76",
+  "emscripten": "5.0.1 (declared in distribution header)",
+  "files": [
+    {
+      "path": "dist/runtime/sqlite-3.54.1/sqlite3.js",
+      "bytes": 439732,
+      "sha256": "cbee562f4d632cfed46a0572ecb315deea2e1728f29dd1a9fd7b7ca7186c9807",
+      "archive_member": "sqlite-wasm-3540100/jswasm/sqlite3.js"
+    },
+    {
+      "path": "dist/runtime/sqlite-3.54.1/sqlite3.wasm",
+      "bytes": 879430,
+      "sha256": "10fd727b37924755edc12c2f3ead0d54155d8f2d9f2abf6a1ef9b2b2597e0a51",
+      "archive_member": "sqlite-wasm-3540100/jswasm/sqlite3.wasm"
+    }
+  ],
+  "notices_retrieved": [
+    {
+      "name": "Emscripten-5.0.1.txt",
+      "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/5.0.1/LICENSE",
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+    },
+    {
+      "name": "Emscripten-5.0.1-musl.txt",
+      "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/5.0.1/system/lib/libc/musl/COPYRIGHT",
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+    },
+    {
+      "name": "Emscripten-5.0.1-compiler-rt.txt",
+      "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/5.0.1/system/lib/compiler-rt/LICENSE.TXT",
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+    },
+    {
+      "name": "dlmalloc.c",
+      "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/5.0.1/system/lib/dlmalloc.c",
+      "sha256": "c008dc3c2b005ba822efb1bf6187a9d7a6aecd096826c6f28c6f5ee62885053d"
+    },
+    {
+      "name": "SQLite-copyright.html",
+      "url": "https://sqlite.org/copyright.html",
+      "sha256": "44ca9f793055c8e32fc65f65a4f5bcf813a33f5bdaaa084067dd617a4ed3cc70"
+    },
+    {
+      "name": "SQLite-download.html",
+      "url": "https://sqlite.org/download.html",
+      "sha256": "d0e3fb1a3d9a813560fb525c7124e0088f976a3bd66c330a64963649eb5b2a77"
+    }
+  ],
+  "scope": "Official archive/hash and shipped-file correspondence; not a reproducible compilation or symbol-level link audit. Uses official core, not sql.js or extension-functions.c. OPFS helpers, demos and worker-promiser wrappers are not shipped.",
+  "observed_sqlite_version": "3.54.1",
+  "observed_source_id": "2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76",
+  "observed_compile_options": [
+    "ATOMIC_INTRINSICS=1",
+    "COMPILER=clang-23.0.0",
+    "DEFAULT_AUTOVACUUM",
+    "DEFAULT_CACHE_SIZE=-16384",
+    "DEFAULT_FILE_FORMAT=4",
+    "DEFAULT_JOURNAL_SIZE_LIMIT=-1",
+    "DEFAULT_MMAP_SIZE=0",
+    "DEFAULT_PAGE_SIZE=8192",
+    "DEFAULT_PCACHE_INITSZ=20",
+    "DEFAULT_RECURSIVE_TRIGGERS",
+    "DEFAULT_SECTOR_SIZE=4096",
+    "DEFAULT_SYNCHRONOUS=2",
+    "DEFAULT_WAL_AUTOCHECKPOINT=1000",
+    "DEFAULT_WAL_SYNCHRONOUS=2",
+    "DEFAULT_WORKER_THREADS=0",
+    "DIRECT_OVERFLOW_READ",
+    "DQS=0",
+    "ENABLE_API_ARMOR",
+    "ENABLE_BYTECODE_VTAB",
+    "ENABLE_COLUMN_METADATA",
+    "ENABLE_DBPAGE_VTAB",
+    "ENABLE_DBSTAT_VTAB",
+    "ENABLE_FTS5",
+    "ENABLE_MATH_FUNCTIONS",
+    "ENABLE_OFFSET_SQL_FUNC",
+    "ENABLE_PERCENTILE",
+    "ENABLE_PREUPDATE_HOOK",
+    "ENABLE_RTREE",
+    "ENABLE_SESSION",
+    "ENABLE_STMTVTAB",
+    "ENABLE_UNKNOWN_SQL_FUNCTION",
+    "MALLOC_SOFT_LIMIT=1024",
+    "MAX_ATTACHED=10",
+    "MAX_COLUMN=2000",
+    "MAX_COMPOUND_SELECT=500",
+    "MAX_DEFAULT_PAGE_SIZE=8192",
+    "MAX_EXPR_DEPTH=1000",
+    "MAX_FUNCTION_ARG=1000",
+    "MAX_LENGTH=1000000000",
+    "MAX_LIKE_PATTERN_LENGTH=50000",
+    "MAX_MMAP_SIZE=0",
+    "MAX_PAGE_COUNT=0xfffffffe",
+    "MAX_PAGE_SIZE=65536",
+    "MAX_SCHEMA=10000000",
+    "MAX_SQL_LENGTH=1000000000",
+    "MAX_TRIGGER_DEPTH=1000",
+    "MAX_VARIABLE_NUMBER=32766",
+    "MAX_VDBE_OP=250000000",
+    "MAX_WORKER_THREADS=0",
+    "MUTEX_OMIT",
+    "OMIT_DEPRECATED",
+    "OMIT_LOAD_EXTENSION",
+    "OMIT_SHARED_CACHE",
+    "OMIT_UTF16",
+    "STRICT_SUBTYPE",
+    "SYSTEM_MALLOC",
+    "TEMP_STORE=2",
+    "THREADSAFE=0",
+    "USE_URI"
+  ]
+}

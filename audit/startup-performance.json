@@ -1,0 +1,294 @@
+{
+  "date": "2026-11-12",
+  "method": "Sequential browser engines and attempts; no concurrent verification matrix. WebKit is not actual Safari.",
+  "reports": [
+    {
+      "date": "2026-11-12",
+      "browser": "chrome 157.0.8103.51",
+      "environment": "Local loopback, unthrottled desktop. Fresh context per scenario; each attempt uses a fresh isolated interpreter. Cache warmth is context-specific, not proof of all caches being empty.",
+      "results": [
+        {
+          "scenario": "python",
+          "attempt": 1,
+          "cache": "fresh browser context",
+          "readyMs": 1909,
+          "totalMs": 1919,
+          "output": "42"
+        },
+        {
+          "scenario": "python",
+          "attempt": 2,
+          "cache": "same-context repeat",
+          "readyMs": 1060,
+          "totalMs": 1066,
+          "output": "42"
+        },
+        {
+          "scenario": "python",
+          "attempt": 3,
+          "cache": "same-context repeat",
+          "readyMs": 999,
+          "totalMs": 1005,
+          "output": "42"
+        },
+        {
+          "scenario": "python",
+          "attempt": 4,
+          "cache": "same-context repeat",
+          "readyMs": 967,
+          "totalMs": 974,
+          "output": "42"
+        },
+        {
+          "scenario": "pandas",
+          "attempt": 1,
+          "cache": "fresh browser context",
+          "readyMs": 3128,
+          "totalMs": 3139,
+          "output": "5"
+        },
+        {
+          "scenario": "pandas",
+          "attempt": 2,
+          "cache": "same-context repeat",
+          "readyMs": 3197,
+          "totalMs": 3209,
+          "output": "5"
+        },
+        {
+          "scenario": "pandas",
+          "attempt": 3,
+          "cache": "same-context repeat",
+          "readyMs": 3226,
+          "totalMs": 3236,
+          "output": "5"
+        },
+        {
+          "scenario": "pandas",
+          "attempt": 4,
+          "cache": "same-context repeat",
+          "readyMs": 3178,
+          "totalMs": 3188,
+          "output": "5"
+        }
+      ],
+      "status": "measured"
+    },
+    {
+      "date": "2026-11-12",
+      "browser": "chromium 141.0.7390.37",
+      "environment": "Local loopback, unthrottled desktop. Fresh context per scenario; each attempt uses a fresh isolated interpreter. Cache warmth is context-specific, not proof of all caches being empty.",
+      "results": [
+        {
+          "scenario": "python",
+          "attempt": 1,
+          "cache": "fresh browser context",
+          "readyMs": 983,
+          "totalMs": 991,
+          "output": "42"
+        },
+        {
+          "scenario": "python",
+          "attempt": 2,
+          "cache": "same-context repeat",
+          "readyMs": 901,
+          "totalMs": 908,
+          "output": "42"
+        },
+        {
+          "scenario": "python",
+          "attempt": 3,
+          "cache": "same-context repeat",
+          "readyMs": 960,
+          "totalMs": 967,
+          "output": "42"
+        },
+        {
+          "scenario": "python",
+          "attempt": 4,
+          "cache": "same-context repeat",
+          "readyMs": 905,
+          "totalMs": 912,
+          "output": "42"
+        },
+        {
+          "scenario": "pandas",
+          "attempt": 1,
+          "cache": "fresh browser context",
+          "readyMs": 3078,
+          "totalMs": 3090,
+          "output": "5"
+        },
+        {
+          "scenario": "pandas",
+          "attempt": 2,
+          "cache": "same-context repeat",
+          "readyMs": 3004,
+          "totalMs": 3015,
+          "output": "5"
+        },
+        {
+          "scenario": "pandas",
+          "attempt": 3,
+          "cache": "same-context repeat",
+          "readyMs": 3098,
+          "totalMs": 3108,
+          "output": "5"
+        },
+        {
+          "scenario": "pandas",
+          "attempt": 4,
+          "cache": "same-context repeat",
+          "readyMs": 3062,
+          "totalMs": 3072,
+          "output": "5"
+        }
+      ],
+      "status": "measured"
+    },
+    {
+      "date": "2026-11-12",
+      "browser": "firefox 142.0.1",
+      "environment": "Local loopback, unthrottled desktop. Fresh context per scenario; each attempt uses a fresh isolated interpreter. Cache warmth is context-specific, not proof of all caches being empty.",
+      "results": [
+        {
+          "scenario": "python",
+          "attempt": 1,
+          "cache": "fresh browser context",
+          "readyMs": 5166,
+          "totalMs": 5182,
+          "output": "42"
+        },
+        {
+          "scenario": "python",
+          "attempt": 2,
+          "cache": "same-context repeat",
+          "readyMs": 4673,
+          "totalMs": 4696,
+          "output": "42"
+        },
+        {
+          "scenario": "python",
+          "attempt": 3,
+          "cache": "same-context repeat",
+          "readyMs": 4633,
+          "totalMs": 4649,
+          "output": "42"
+        },
+        {
+          "scenario": "python",
+          "attempt": 4,
+          "cache": "same-context repeat",
+          "readyMs": 4633,
+          "totalMs": 4648,
+          "output": "42"
+        },
+        {
+          "scenario": "pandas",
+          "attempt": 1,
+          "cache": "fresh browser context",
+          "readyMs": 16879,
+          "totalMs": 16900,
+          "output": "5"
+        },
+        {
+          "scenario": "pandas",
+          "attempt": 2,
+          "cache": "same-context repeat",
+          "readyMs": 16442,
+          "totalMs": 16466,
+          "output": "5"
+        },
+        {
+          "scenario": "pandas",
+          "attempt": 3,
+          "cache": "same-context repeat",
+          "readyMs": 16528,
+          "totalMs": 16548,
+          "output": "5"
+        },
+        {
+          "scenario": "pandas",
+          "attempt": 4,
+          "cache": "same-context repeat",
+          "readyMs": 16156,
+          "totalMs": 16175,
+          "output": "5"
+        }
+      ],
+      "status": "measured"
+    },
+    {
+      "date": "2026-11-12",
+      "browser": "webkit 26.0",
+      "environment": "Local loopback, unthrottled desktop. Fresh context per scenario; each attempt uses a fresh isolated interpreter. Cache warmth is context-specific, not proof of all caches being empty.",
+      "results": [
+        {
+          "scenario": "python",
+          "attempt": 1,
+          "cache": "fresh browser context",
+          "readyMs": 1210,
+          "totalMs": 1215,
+          "output": "42"
+        },
+        {
+          "scenario": "python",
+          "attempt": 2,
+          "cache": "same-context repeat",
+          "readyMs": 1111,
+          "totalMs": 1117,
+          "output": "42"
+        },
+        {
+          "scenario": "python",
+          "attempt": 3,
+          "cache": "same-context repeat",
+          "readyMs": 1219,
+          "totalMs": 1226,
+          "output": "42"
+        },
+        {
+          "scenario": "python",
+          "attempt": 4,
+          "cache": "same-context repeat",
+          "readyMs": 1078,
+          "totalMs": 1083,
+          "output": "42"
+        },
+        {
+          "scenario": "pandas",
+          "attempt": 1,
+          "cache": "fresh browser context",
+          "readyMs": 3093,
+          "totalMs": 3099,
+          "output": "5"
+        },
+        {
+          "scenario": "pandas",
+          "attempt": 2,
+          "cache": "same-context repeat",
+          "readyMs": 3006,
+          "totalMs": 3012,
+          "output": "5"
+        },
+        {
+          "scenario": "pandas",
+          "attempt": 3,
+          "cache": "same-context repeat",
+          "readyMs": 3073,
+          "totalMs": 3082,
+          "output": "5"
+        },
+        {
+          "scenario": "pandas",
+          "attempt": 4,
+          "cache": "same-context repeat",
+          "readyMs": 3464,
+          "totalMs": 3472,
+          "output": "5"
+        }
+      ],
+      "status": "measured"
+    }
+  ]
+}

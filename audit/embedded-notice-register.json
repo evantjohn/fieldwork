@@ -1,0 +1,42 @@
+[
+  {
+    "wheel": "numpy-2.2.5-cp313-cp313-pyodide_2025_0_wasm32.whl",
+    "member": "numpy/_core/include/numpy/random/LICENSE.txt",
+    "sha256": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec"
+  },
+  {
+    "wheel": "numpy-2.2.5-cp313-cp313-pyodide_2025_0_wasm32.whl",
+    "member": "numpy/ma/LICENSE",
+    "sha256": "05f3b88351988ecfad10abe92c0c50e5875c6452d5009a0084cc291551ffcca6"
+  },
+  {
+    "wheel": "numpy-2.2.5-cp313-cp313-pyodide_2025_0_wasm32.whl",
+    "member": "numpy/random/LICENSE.md",
+    "sha256": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f"
+  },
+  {
+    "wheel": "numpy-2.2.5-cp313-cp313-pyodide_2025_0_wasm32.whl",
+    "member": "numpy-2.2.5.dist-info/LICENSE.txt",
+    "sha256": "01fb016849aa427edb1bbbbd55f91c26ca6cadb32a5b20e7f000655dd05b0760"
+  },
+  {
+    "wheel": "pandas-2.3.1-cp313-cp313-pyodide_2025_0_wasm32.whl",
+    "member": "pandas-2.3.1.dist-info/LICENSE",
+    "sha256": "533eb6d0b98e5be3ddd12dce97be35dd11282f5c47cdf8d08c81756fd5d70a26"
+  },
+  {
+    "wheel": "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+    "member": "python_dateutil-2.9.0.post0.dist-info/LICENSE",
+    "sha256": "ba00f51a0d92823b5a1cde27d8b5b9d2321e67ed8da9bc163eff96d5e17e577e"
+  },
+  {
+    "wheel": "pytz-2025.2-py2.py3-none-any.whl",
+    "member": "pytz-2025.2.dist-info/LICENSE.txt",
+    "sha256": "be8b1a37ebe26c592a90f6c0eb33103a7f383ce2f4d7498c0af9a526990a07b8"
+  },
+  {
+    "wheel": "six-1.17.0-py2.py3-none-any.whl",
+    "member": "six-1.17.0.dist-info/LICENSE",
+    "sha256": "4375ba20e2b9c6c4e7cad2940a628fd90e95cc3d50ee92aae755715d8ba1fbd0"
+  }
+]

@@ -1,0 +1,331 @@
+{
+  "review_date": "2026-11-23",
+  "candidate": "Public source release candidate; application launch pending",
+  "scope": "Known shipped files and build-source incorporated notices; not a symbol-level binary attribution proof or complete industry SBOM.",
+  "components": [
+    {
+      "name": "Fieldwork original contributions",
+      "version": "public-content-review-2026-11-23",
+      "licence": "MIT (original contributions only)",
+      "source": "Authored within this project; no old private Git history included",
+      "notice_files": [
+        "LICENSE"
+      ],
+      "scope": "first-party",
+      "note": "Includes original application code, curriculum, documentation, Pip and the brand SVGs to the extent rights are held. No trademark clearance is asserted."
+    },
+    {
+      "name": "Pyodide",
+      "version": "0.28.3",
+      "licence": "MPL-2.0",
+      "source": "https://github.com/pyodide/pyodide/tree/0.28.3",
+      "notice_files": [
+        "dist/licenses/Pyodide-0.28.3.txt"
+      ],
+      "scope": "runtime",
+      "note": "Unchanged official runtime. Source and build/patch instructions are available at the pinned tag; source links are included in the distributed page."
+    },
+    {
+      "name": "CPython",
+      "version": "3.13.2 (Pyodide build)",
+      "licence": "PSF-2.0 and incorporated licences",
+      "source": "https://github.com/python/cpython/tree/v3.13.2",
+      "notice_files": [
+        "dist/licenses/CPython-3.13.2.txt",
+        "dist/licenses/CPython-incorporated-notices.txt"
+      ],
+      "scope": "runtime",
+      "note": "Includes historical Python agreements and incorporated notices. Pyodide patches and build configuration are at https://github.com/pyodide/pyodide/tree/0.28.3/cpython. The official WebAssembly port is redistributed without local runtime changes."
+    },
+    {
+      "name": "Expat incorporated in CPython",
+      "version": "version pinned by CPython 3.13.2",
+      "licence": "MIT",
+      "source": "https://github.com/python/cpython/tree/v3.13.2/Modules/expat",
+      "notice_files": [
+        "dist/licenses/CPython-expat.txt"
+      ],
+      "scope": "runtime",
+      "note": ""
+    },
+    {
+      "name": "libmpdec incorporated in CPython",
+      "version": "version pinned by CPython 3.13.2",
+      "licence": "BSD-2-Clause",
+      "source": "https://github.com/python/cpython/tree/v3.13.2/Modules/_decimal/libmpdec",
+      "notice_files": [
+        "dist/licenses/CPython-incorporated-notices.txt"
+      ],
+      "scope": "runtime",
+      "note": ""
+    },
+    {
+      "name": "HACL incorporated in CPython",
+      "version": "version pinned by CPython 3.13.2",
+      "licence": "MIT",
+      "source": "https://github.com/python/cpython/tree/v3.13.2/Modules/_hacl",
+      "notice_files": [
+        "dist/licenses/CPython-HACL-header.txt"
+      ],
+      "scope": "runtime",
+      "note": ""
+    },
+    {
+      "name": "Emscripten runtime support",
+      "version": "4.0.9",
+      "licence": "MIT OR NCSA, plus incorporated licences",
+      "source": "https://github.com/emscripten-core/emscripten/tree/4.0.9",
+      "notice_files": [
+        "dist/licenses/Emscripten-4.0.9.txt"
+      ],
+      "scope": "runtime",
+      "note": "This entry covers shipped runtime support, not every Emscripten build-time tool."
+    },
+    {
+      "name": "musl in Emscripten",
+      "version": "version pinned by Emscripten 4.0.9",
+      "licence": "MIT and incorporated notices",
+      "source": "https://github.com/emscripten-core/emscripten/tree/4.0.9/system/lib/libc/musl",
+      "notice_files": [
+        "dist/licenses/Emscripten-musl.txt"
+      ],
+      "scope": "runtime",
+      "note": ""
+    },
+    {
+      "name": "compiler-rt, libc++, libc++abi and libunwind",
+      "version": "versions pinned by Emscripten 4.0.9",
+      "licence": "Apache-2.0 WITH LLVM-exception and upstream retained notices",
+      "source": "https://github.com/emscripten-core/emscripten/tree/4.0.9/system/lib",
+      "notice_files": [
+        "dist/licenses/Emscripten-compiler-rt.txt",
+        "dist/licenses/Emscripten-libcxx.txt",
+        "dist/licenses/Emscripten-libcxxabi.txt",
+        "dist/licenses/Emscripten-libunwind.txt"
+      ],
+      "scope": "runtime",
+      "note": "Conservative notices for the toolchain runtime source tree used by the official build; not a symbol-level claim that every library is linked."
+    },
+    {
+      "name": "libffi",
+      "version": "f08493d249d2067c8b3207ba46693dd858f95db3",
+      "licence": "MIT",
+      "source": "https://github.com/libffi/libffi/tree/f08493d249d2067c8b3207ba46693dd858f95db3",
+      "notice_files": [
+        "dist/licenses/libffi.txt"
+      ],
+      "scope": "runtime",
+      "note": ""
+    },
+    {
+      "name": "hiwire",
+      "version": "6a1e67280a15d929ebeceee54a6358c9c8d5f697",
+      "licence": "MPL-2.0",
+      "source": "https://github.com/hoodmane/hiwire/tree/6a1e67280a15d929ebeceee54a6358c9c8d5f697",
+      "notice_files": [
+        "dist/licenses/hiwire.txt"
+      ],
+      "scope": "runtime",
+      "note": "Pinned incorporated library; upstream source access is provided for this exact revision. No local changes."
+    },
+    {
+      "name": "zlib",
+      "version": "1.3.1",
+      "licence": "Zlib",
+      "source": "https://github.com/madler/zlib/tree/v1.3.1",
+      "notice_files": [
+        "dist/licenses/zlib-1.3.1.txt"
+      ],
+      "scope": "runtime",
+      "note": ""
+    },
+    {
+      "name": "bzip2",
+      "version": "1.0.6",
+      "licence": "bzip2-1.0.6 licence (BSD-style)",
+      "source": "https://github.com/emscripten-ports/bzip2/tree/1.0.6",
+      "notice_files": [
+        "dist/licenses/bzip2-1.0.6.txt"
+      ],
+      "scope": "runtime",
+      "note": ""
+    },
+    {
+      "name": "MiniLZ4",
+      "version": "version pinned by Emscripten 4.0.9",
+      "licence": "MIT",
+      "source": "https://github.com/emscripten-core/emscripten/blob/4.0.9/third_party/mini-lz4.js",
+      "notice_files": [
+        "dist/licenses/MiniLZ4.txt"
+      ],
+      "scope": "runtime",
+      "note": ""
+    },
+    {
+      "name": "NumPy",
+      "version": "2.2.5",
+      "licence": "BSD-3-Clause; bundled Zlib and NCSA/BSD notices",
+      "source": "https://github.com/numpy/numpy/tree/v2.2.5",
+      "notice_files": [
+        "dist/licenses/Python-package-notices.txt"
+      ],
+      "scope": "package",
+      "note": "The Pyodide recipe builds without a BLAS dependency. Embedded random and masked-array notices are preserved as well as the top-level licence."
+    },
+    {
+      "name": "pandas",
+      "version": "2.3.1",
+      "licence": "BSD-3-Clause",
+      "source": "https://github.com/pandas-dev/pandas/tree/v2.3.1",
+      "notice_files": [
+        "dist/licenses/Python-package-notices.txt"
+      ],
+      "scope": "package",
+      "note": ""
+    },
+    {
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "licence": "BSD-3-Clause selected for redistribution; upstream also offers Apache-2.0 for portions",
+      "source": "https://github.com/dateutil/dateutil/tree/2.9.0.post0",
+      "notice_files": [
+        "dist/licenses/Python-package-notices.txt"
+      ],
+      "scope": "package",
+      "note": "The upstream licence states BSD applies to all code, including code also covered by Apache-2.0. The complete upstream dual-licence notice is retained."
+    },
+    {
+      "name": "pytz",
+      "version": "2025.2",
+      "licence": "MIT",
+      "source": "https://pypi.org/project/pytz/2025.2/",
+      "notice_files": [
+        "dist/licenses/Python-package-notices.txt"
+      ],
+      "scope": "package",
+      "note": "The timezone data version is 2025b according to the shipped __init__.py; the raw tzdata.zi header itself says version unknown. Package metadata and all wheel members remain unchanged."
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "licence": "MIT",
+      "source": "https://github.com/benjaminp/six/tree/1.17.0",
+      "notice_files": [
+        "dist/licenses/Python-package-notices.txt"
+      ],
+      "scope": "package",
+      "note": ""
+    },
+    {
+      "name": "IANA timezone data",
+      "version": "2024a and 2025b",
+      "licence": "Public domain for timezone data; see distribution notices",
+      "source": "https://data.iana.org/time-zones/releases/",
+      "notice_files": [
+        "dist/licenses/IANA-tzdata-2024a.txt",
+        "dist/licenses/IANA-tzdata-2025b.txt"
+      ],
+      "scope": "data",
+      "note": "2024a is declared by the dateutil embedded zoneinfo metadata; 2025b is declared by pytz. Source-code exceptions listed by IANA are preserved in the notices."
+    },
+    {
+      "name": "DM Sans",
+      "version": "google/fonts c30b221beb0c1da59d563feb91ec8656a1fa972a",
+      "licence": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/c30b221beb0c1da59d563feb91ec8656a1fa972a/ofl/dmsans",
+      "notice_files": [
+        "dist/licenses/DM-Sans-OFL.txt"
+      ],
+      "scope": "font",
+      "note": "Unmodified TTF served locally, including variable weights."
+    },
+    {
+      "name": "Libre Caslon Display",
+      "version": "google/fonts c30b221beb0c1da59d563feb91ec8656a1fa972a",
+      "licence": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/c30b221beb0c1da59d563feb91ec8656a1fa972a/ofl/librecaslondisplay",
+      "notice_files": [
+        "dist/licenses/Libre-Caslon-Display-OFL.txt"
+      ],
+      "scope": "font",
+      "note": "Unmodified TTF served locally."
+    },
+    {
+      "name": "Lucide icons, including Feather-derived glyphs",
+      "version": "c55aab36b553a7de50a0050e7042fd7b2d64664e",
+      "licence": "ISC and MIT for the Feather-derived subset",
+      "source": "https://github.com/lucide-icons/lucide/tree/c55aab36b553a7de50a0050e7042fd7b2d64664e",
+      "notice_files": [
+        "dist/licenses/Lucide-Feather.txt"
+      ],
+      "scope": "icon",
+      "note": "24 unmodified SVG geometries. Replaces the prior unrecorded inline glyph paths. Both the original SVG files and source mapping are included."
+    },
+    {
+      "name": "SQLite official WebAssembly and JavaScript APIs",
+      "version": "3.54.1",
+      "licence": "SQLite public domain; Emscripten-generated glue MIT OR NCSA",
+      "source": "https://sqlite.org/2026/sqlite-wasm-3540100.zip",
+      "notice_files": [
+        "dist/licenses/SQLite-3.54.1.txt"
+      ],
+      "scope": "SQL browser runtime",
+      "note": "Only sqlite3.js and sqlite3.wasm, unchanged from the official published-hash-verified archive. Exact source ID and hashes in sqlite-runtime-verification.json; no separately contributed sql.js extension."
+    },
+    {
+      "name": "SQLite Emscripten runtime and C support",
+      "version": "5.0.1",
+      "licence": "MIT OR NCSA (glue); musl MIT/BSD/public-domain components; compiler-rt Apache-2.0 WITH LLVM-exception and incorporated notices; dlmalloc public-domain dedication and retained notices",
+      "source": "https://github.com/emscripten-core/emscripten/tree/5.0.1",
+      "notice_files": [
+        "dist/licenses/Emscripten-5.0.1.txt",
+        "dist/licenses/Emscripten-5.0.1-musl.txt",
+        "dist/licenses/Emscripten-5.0.1-compiler-rt.txt",
+        "dist/licenses/Emscripten-5.0.1-dlmalloc.txt"
+      ],
+      "scope": "Compiled support in SQLite WASM; conservative notice inventory, not symbol-level proof"
+    }
+  ],
+  "development_tools": [
+    {
+      "name": "Playwright and playwright-core",
+      "version": "1.56.1 (both packages)",
+      "licence": "Apache-2.0; bundled dependencies retain their own notices",
+      "source": "https://github.com/microsoft/playwright/tree/v1.56.1",
+      "notice_files": [
+        "audit/tooling/Playwright-LICENSE.txt",
+        "audit/tooling/Playwright-NOTICE.txt"
+      ],
+      "scope": "Optional development-only QA; installed outside the repository, not shipped",
+      "note": "Original package ThirdPartyNotices.txt files remain in the installed tooling. No tooling binaries or bundled dependency code are redistributed in this project."
+    },
+    {
+      "name": "fsevents (optional Playwright dependency on macOS)",
+      "version": "2.3.2",
+      "licence": "MIT",
+      "source": "https://github.com/fsevents/fsevents/tree/v2.3.2",
+      "notice_files": [
+        "audit/tooling/fsevents-LICENSE.txt"
+      ],
+      "scope": "Development-only transitive tool; not shipped"
+    },
+    {
+      "name": "Local browser QA environments (not distributed)",
+      "version": "Chrome 157.0.8103.51; Playwright Chromium 141.0.7390.37 build 1194; Firefox 142.0.1 build 1495; WebKit 26.0 build 2215",
+      "licence": "Browser-specific upstream terms; Chromium BSD and third-party notices, Firefox MPL and incorporated notices, WebKit LGPL/BSD and incorporated notices; installed Chrome proprietary browser terms. These installed test tools are not redistributed in Fieldwork.",
+      "source": "https://github.com/microsoft/playwright/tree/v1.56.1/browser_patches",
+      "notice_files": [],
+      "scope": "Development-only browser environments; binaries and bundled upstream notices remain outside public source",
+      "note": "Playwright archives from cdn.playwright.dev, versions selected by Playwright 1.56.1 browsers.json. WebKit test build is not actual Safari."
+    },
+    {
+      "name": "Wrangler",
+      "version": "4.161.0",
+      "licence": "MIT OR Apache-2.0; dependencies retain their own terms",
+      "source": "https://github.com/cloudflare/workers-sdk/tree/wrangler%404.161.0/packages/wrangler",
+      "notice_files": [],
+      "scope": "Deployment-only CLI installed outside the repository; no CLI or dependency bytes shipped",
+      "note": "Exact installed package metadata and package-lock retained in private operator tooling. No application dependency was added. Installed third-party notices stay with that tooling."
+    }
+  ]
+}

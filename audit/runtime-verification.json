@@ -1,0 +1,37 @@
+[
+  {
+    "path": "dist/runtime/pyodide.js",
+    "url": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/pyodide.js",
+    "sha256": "24a458425dcb4ea9836eb5ce26701d18cb769374e2b79247602ba605bf093278",
+    "official_sha256": "24a458425dcb4ea9836eb5ce26701d18cb769374e2b79247602ba605bf093278",
+    "matches": true
+  },
+  {
+    "path": "dist/runtime/pyodide.asm.js",
+    "url": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/pyodide.asm.js",
+    "sha256": "b22e5831eade9ff10e6fe2c811c68688cd91f10154377b4f80debcf5bafa1e56",
+    "official_sha256": "b22e5831eade9ff10e6fe2c811c68688cd91f10154377b4f80debcf5bafa1e56",
+    "matches": true
+  },
+  {
+    "path": "dist/runtime/pyodide.asm.wasm",
+    "url": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/pyodide.asm.wasm",
+    "sha256": "5effb6a1a6cc4a1a85bec4622701aa797c031e1de923cbbaf2ad47abdc4ab325",
+    "official_sha256": "5effb6a1a6cc4a1a85bec4622701aa797c031e1de923cbbaf2ad47abdc4ab325",
+    "matches": true
+  },
+  {
+    "path": "dist/runtime/python_stdlib.zip",
+    "url": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/python_stdlib.zip",
+    "sha256": "71fee17f88a6260ec8c9c7c063533ee59c021fdc88a1ce76247378d3c4a35f4c",
+    "official_sha256": "71fee17f88a6260ec8c9c7c063533ee59c021fdc88a1ce76247378d3c4a35f4c",
+    "matches": true
+  },
+  {
+    "path": "dist/runtime/pyodide-lock.json",
+    "url": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/pyodide-lock.json",
+    "sha256": "f6e6f42f451f42affbbcddb00e8c9a3278dcbf399f57aab9f3f568839a7ff4a6",
+    "official_sha256": "f6e6f42f451f42affbbcddb00e8c9a3278dcbf399f57aab9f3f568839a7ff4a6",
+    "matches": true
+  }
+]

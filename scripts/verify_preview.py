@@ -1,0 +1,76 @@
+"""Verify deployed bytes/headers without storing private URLs or credentials."""
+from datetime import datetime
+from zoneinfo import ZoneInfo
+from pathlib import Path
+from urllib.request import Request,build_opener,HTTPRedirectHandler
+from urllib.parse import urlsplit,urljoin
+from urllib.error import HTTPError
+from concurrent.futures import ThreadPoolExecutor
+import argparse,hashlib,json
+from release_candidate import ROOT,snapshot
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs):return None
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--url',required=True)
+    parser.add_argument('--storage-state',type=Path);parser.add_argument('--output',type=Path,default=ROOT/'audit/preview-verification.json');args=parser.parse_args()
+    origin=args.url.rstrip('/');host=urlsplit(origin)
+    if host.scheme!='https' or host.username or host.password or host.query or host.path not in ['', '/']:raise SystemExit('Use a bare HTTPS preview origin, without tokens or paths.')
+    frozen=json.loads((ROOT/'audit/release-candidate.json').read_text())
+    if snapshot()!=frozen:raise SystemExit('Frozen product changed; preview verification blocked.')
+    cookie=''
+    if args.storage_state:
+        private=args.storage_state.resolve()
+        if ROOT==private or ROOT in private.parents:raise SystemExit('Keep auth state outside the public source tree.')
+        state=json.loads(private.read_text())
+        cookies=[c for c in state.get('cookies',[]) if c.get('name')=='CF_Authorization' and (host.hostname==c.get('domain','').lstrip('.') or host.hostname.endswith('.'+c.get('domain','').lstrip('.'))) ]
+        cookie='; '.join(c['name']+'='+c['value'] for c in cookies)
+    def get(path,authenticated=True,origin_null=False):
+        headers={'User-Agent':'Fieldwork-release-QA'}
+        if authenticated and cookie:headers['Cookie']=cookie
+        if origin_null:headers['Origin']='null'
+        target=origin+path
+        for _ in range(5):
+            try:response=build_opener(NoRedirect).open(Request(target,headers=headers),timeout=30)
+            except HTTPError as error:response=error
+            if response.code not in (301,302,303,307,308):break
+            location=response.headers.get('Location')
+            if not location:break
+            redirected=urljoin(target,location)
+            # Pages canonicalizes HTML paths. Follow only same-origin redirects;
+            # never forward the Access cookie to a login provider or another host.
+            if urlsplit(redirected).netloc!=host.netloc or urlsplit(redirected).scheme!='https':break
+            response.close()
+            target=redirected
+        return response.code,response.headers,response.read()
+    def verify(entry):
+        route='/'+entry['path'][len('dist/'):]
+        try:
+            code,headers,body=get(route)
+            ok=code==200 and hashlib.sha256(body).hexdigest()==entry['sha256']
+            result={'path':route,'status':code,'integrity':ok}
+            if route.endswith('.wasm'):result['wasm_mime']=headers.get_content_type()=='application/wasm'
+            if route.endswith('.js'):result['js_mime']=headers.get_content_type() in ('application/javascript','text/javascript')
+            if route.startswith('/runtime/'):
+                result['runtime_cors']=headers.get('Access-Control-Allow-Origin')=='*'
+            else:
+                result['app_cors_closed']=headers.get('Access-Control-Allow-Origin') is None
+                result['app_cache_not_immutable']='immutable' not in headers.get('Cache-Control','')
+            if route.startswith('/runtime/sqlite-3.54.1/'):
+                result['immutable_cache']='immutable' in headers.get('Cache-Control','')
+            result['nosniff']=headers.get('X-Content-Type-Options')=='nosniff'
+            result['security_headers']=headers.get('Referrer-Policy')=='no-referrer' and headers.get('X-Frame-Options')=='DENY' and all(d in headers.get('Permissions-Policy','') for d in ['camera=()','microphone=()','geolocation=()','payment=()','usb=()'])
+            return result
+        except Exception:return {'path':route,'integrity':False,'failure':'Request unavailable; inspect private operator output without publishing tokens/URLs.'}
+    entries=[e for e in frozen['files'] if e['path'].startswith('dist/') and e['path']!='dist/_headers']
+    with ThreadPoolExecutor(max_workers=4) as pool:results=list(pool.map(verify,entries))
+    # Model the worker's credential-free opaque-origin runtime request separately.
+    code,headers,body=get('/runtime/pyodide.js',authenticated=False,origin_null=True)
+    anonymous_runtime=code==200 and hashlib.sha256(body).hexdigest()==next(e['sha256'] for e in entries if e['path']=='dist/runtime/pyodide.js')
+    report={'date':datetime.now(ZoneInfo('Europe/London')).date().isoformat(),'candidate_sha256':frozen['candidate_sha256'],'target':'Protected preview; URL and auth state retained only in private operator configuration','assets':results,'opaque_runtime_without_credentials':{'status':code,'works':anonymous_runtime},'overall':'passed' if all(all(v for k,v in r.items() if k in ['integrity','wasm_mime','js_mime','runtime_cors','app_cors_closed','app_cache_not_immutable','immutable_cache','nosniff','security_headers']) for r in results) and anonymous_runtime else 'blocked-or-failed'}
+    args.output.write_text(json.dumps(report,indent=2)+'\n')
+    print('Asset integrity:',sum(r['integrity'] for r in results),'/',len(results))
+    print('Opaque runtime without app credentials:',anonymous_runtime)
+    if report['overall']!='passed':raise SystemExit('Preview is not release-ready; no credentials were passed into learner execution.')
+
+if __name__=='__main__':main()

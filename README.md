@@ -1,0 +1,88 @@
+# Fieldwork
+
+Small coding challenges that help learners practise understanding, debugging and
+writing code, with useful feedback and later recall.
+
+**Working release candidate.** Python and a small SQL foundation run in the browser.
+Java is planned. Device, accessibility and final hosting acceptance remain open;
+there is no public live demo yet.
+
+![Fieldwork Home with a clear starting action and grouped navigation](docs/images/home.png)
+
+[Product case study](docs/PORTFOLIO_CASE_STUDY.md) ·
+[AI-assisted development](docs/AI_ASSISTANCE.md) ·
+[Known limitations](docs/KNOWN_LIMITATIONS.md)
+
+## What it does
+
+- **Python:** 75 exercises across 11 chapters, an eight-question starting check,
+  real execution, behavioural checks and tracing.
+- **SQL:** nine foundation queries across three chapters, a four-query starting
+  check and real SQLite execution against disposable invented fixtures.
+- **Practice:** authored hints, daily review, notes and self-recorded project milestones.
+- **Saved work:** separate local progress and drafts by language, versioned backups
+  and explicit legacy Python migration.
+
+Pip is a scripted guide. No AI model service is connected. Reviews and progress
+labels are product heuristics, not validated mastery probabilities.
+
+## Run locally
+
+Use a current Node.js LTS and Python 3.10+. The app has no npm dependencies to
+install. The Python reference verifier additionally needs local pandas.
+
+```bash
+python3 scripts/serve.py
+```
+
+Open `http://127.0.0.1:8000`. Use this header-aware server rather than opening
+`index.html` directly: the isolated runtimes need the supplied CORS headers.
+
+```bash
+npm run check
+npm test
+python3 tests/verify_curriculum.py
+python3 scripts/check_release.py
+python3 scripts/public_source.py
+python3 -m unittest discover -s tests -p 'test_release*.py'
+```
+
+See [testing](docs/TESTING.md) for optional browser checks and the distinction
+between automated results and outstanding manual acceptance.
+
+## Architecture
+
+Buildless HTML, CSS and JavaScript run on static hosting. Vendored Pyodide executes
+Python; SQLite executes SQL. Every attempt uses a fresh opaque-origin sandbox and
+disposable worker. Progress stays in browser storage; code is not uploaded to a
+server for evaluation. Permitted runtime requests still reach the host and may
+appear in its logs.
+
+| Source | Responsibility |
+| --- | --- |
+| `dist/app.js`, `dist/activity.js`, `dist/guide.js` | Navigation, focused questions, feedback and Pip |
+| `dist/engine.js`, `dist/progress.js`, `dist/tracks.js` | Scheduling, owned backups, migrations and track configuration |
+| `dist/runner.js`, `dist/python-worker.js` | Isolated execution transport, Python checks and tracing |
+| `dist/sql-engine.js`, `dist/sql-worker.js` | Bounded SQL execution and behavioural row checks |
+| `build_content.py`, `dist/sql-content.js` | Original curricula, reference solutions and synthetic fixtures |
+| `dist/runtime/`, `dist/licenses/` | Pinned runtimes and preserved notices |
+
+Read the [execution boundary](docs/EXECUTION_ISOLATION.md),
+[progress and backups](docs/PROGRESS_AND_TRACKS.md),
+[SQL runtime inventory](docs/SQL_RUNTIME_AUDIT.md) and
+[startup measurements](docs/STARTUP_PERFORMANCE.md) for engineering details.
+The [verification summary](audit/VERIFICATION_RESULTS.md) states what was tested;
+[release requirements](docs/RELEASE_CHECKLIST.md) identify what remains.
+
+## Development and licences
+
+Fieldwork was developed with substantial AI assistance. Product direction, AI
+contributions and verification limits are described in the
+[AI development note](docs/AI_ASSISTANCE.md).
+
+The [MIT licence](LICENSE) applies to original contributions. Third-party files
+retain their own terms, including Pyodide/hiwire MPL source access, Python/package
+notices, SQLite/toolchain notices, OFL fonts and icon licences. Preserve
+[third-party notices](THIRD_PARTY_NOTICES.md) when redistributing.
+See the [component inventory](audit/component-register.json) and
+[licensing review](audit/LICENSING_REVIEW.md).

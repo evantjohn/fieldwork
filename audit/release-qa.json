@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "date": "2026-11-23",
+  "candidate_sha256": "6cce444e4992e04b5eed1a613292343dd3d167aa192b2832b2d7aa0404903979",
+  "scope_frozen": true,
+  "final_bundle_created": false,
+  "gates": {
+    "actual_safari": {
+      "status": "pending",
+      "reason": "Actual Safari acceptance has not been completed."
+    },
+    "iphone": {
+      "status": "pending",
+      "reason": "Physical iPhone acceptance has not been completed."
+    },
+    "ipad": {
+      "status": "pending",
+      "reason": "Physical iPad acceptance has not been completed."
+    },
+    "android": {
+      "status": "pending",
+      "reason": "Physical Android acceptance has not been completed."
+    },
+    "keyboard": {
+      "status": "partial",
+      "reason": "Automated keyboard journeys exist; complete manual acceptance remains open."
+    },
+    "screen_reader": {
+      "status": "pending",
+      "reason": "Actual spoken screen-reader journeys have not been completed."
+    },
+    "network_recovery": {
+      "status": "partial",
+      "reason": "Local recovery tests exist; physical-device acceptance remains open."
+    },
+    "private_preview": {
+      "status": "pending",
+      "reason": "Documentation-corrected candidate has not been deployed and verified."
+    },
+    "preview_headers_privacy_integrity": {
+      "status": "pending",
+      "reason": "Final host privacy, headers, cache and integrity acceptance is incomplete."
+    },
+    "clean_acceptance": {
+      "status": "pending",
+      "reason": "Final clean end-to-end acceptance for this candidate remains open."
+    },
+    "owner_signing_identity": {
+      "status": "pending",
+      "reason": "Release-signing identity is not selected; no signed bundle created."
+    },
+    "known_limitations": {
+      "status": "passed",
+      "candidate_sha256": "6cce444e4992e04b5eed1a613292343dd3d167aa192b2832b2d7aa0404903979",
+      "evidence": {
+        "path": "docs/KNOWN_LIMITATIONS.md",
+        "sha256": "16f70d0400c4d32877895cfb64dde8463914af9c39589fcec6d7ad7e811fe0b5"
+      }
+    }
+  }
+}
