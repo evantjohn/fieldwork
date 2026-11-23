@@ -5,7 +5,13 @@ short exercises, useful feedback and later recall. It is a working release candi
 developed with AI assistance, with 75 Python exercises and a nine-query SQL foundation.
 Java is planned. Public launch awaits device, accessibility and final host acceptance.
 
-## The product problem
+## The problem and origin
+
+Fieldwork began with my own learning needs: familiarity with programming concepts
+did not always translate into lasting recall or confidence writing code independently.
+AI-assisted prototyping reinforced my wish to understand and adapt code myself.
+I wanted regular practice first, with the intention of making it freely accessible
+to others later.
 
 Completing a lesson does not establish that someone can explain unfamiliar code or
 solve a similar problem later. Fieldwork's design combines small executable tasks,

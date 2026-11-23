@@ -1,17 +1,43 @@
 # Fieldwork
 
-Small coding challenges that help learners practise understanding, debugging and
-writing code, with useful feedback and later recall.
+Fieldwork began as a way to turn programming concepts into regular, independent
+practice, using small challenges, feedback and later recall.
 
 **Working release candidate.** Python and a small SQL foundation run in the browser.
-Java is planned. Device, accessibility and final hosting acceptance remain open;
-there is no public live demo yet.
+Java is planned. The source repository is currently private and the QA preview is
+protected. Device, accessibility and final hosting acceptance remain open;
+there is no public live application yet.
 
 ![Fieldwork Home with a clear starting action and grouped navigation](docs/images/home.png)
 
 [Product case study](docs/PORTFOLIO_CASE_STUDY.md) ·
 [AI-assisted development](docs/AI_ASSISTANCE.md) ·
 [Known limitations](docs/KNOWN_LIMITATIONS.md)
+
+## Why I built Fieldwork
+
+I built Fieldwork because I wanted to turn familiarity with programming into
+confidence writing code independently. I work across AI, automation and analytics,
+and I’m completing a part-time MSc in Computer Science after originally studying
+law. Through my studies and earlier learning, I had encountered programming
+concepts, but recognising an idea did not always mean I could recall or apply it
+later.
+
+AI tools helped me prototype applications. I also wanted to understand code well
+enough to explain, write, debug and adapt it myself. Fieldwork became a clear,
+approachable place to practise regularly: small exercises to make a start, later
+reviews to revisit concepts, and hints and executable feedback to work through
+uncertainty. Python tracing, notes and project missions offer ways to inspect
+behaviour, explain ideas and bring several building blocks together. AI assisted
+development; Pip’s guidance is authored and no AI model is connected to the
+application.
+
+Python was the starting point, with SQL and eventually Java part of the broader
+learning direction. Building the platform also became practical product
+development: defining the problem, shaping the learning experience, improving
+usability, and working through testing and release considerations. I subsequently
+wanted to make it freely accessible so others with similar learning needs could
+potentially benefit.
 
 ## What it does
 
