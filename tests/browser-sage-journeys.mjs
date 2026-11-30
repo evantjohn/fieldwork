@@ -31,4 +31,22 @@ try{
  await check('Home does not mutate saved data; aliases and tool navigation retain access',async p=>{
   await seed(p);const before=await p.evaluate(()=>localStorage.getItem('fieldwork-python-v2'));await go(p,'home');assert.equal(await p.evaluate(()=>localStorage.getItem('fieldwork-python-v2')),before);await p.locator('.platform-tools>summary').click();await p.keyboard.press('Escape');assert.equal(await p.locator('.platform-tools').getAttribute('open'),null);assert(await p.locator('.platform-tools>summary').evaluate(e=>e===document.activeElement));await p.keyboard.press('Enter');await p.locator('#welcome-title').click();assert.equal(await p.locator('.platform-tools').getAttribute('open'),null);await p.locator('.platform-tools>summary').click();await p.locator('.platform-tools a[href="#notes"]').click();await p.locator('h1').filter({hasText:'Notes'}).waitFor();await go(p,'today');assert.equal(new URL(p.url()).hash,'#learning');await go(p,'get-started');assert.equal(new URL(p.url()).hash,'#start');
  });
+ for(const width of [1440,390])await check('chapter example keeps its line breaks and automatic help is described as automatic at '+width,async p=>{
+  await go(p,'start/python');await p.locator('[data-action="basics"]').click();await p.locator('.activity-concept[open]').waitFor();
+  const lines=(await p.locator('.activity-concept .activity-example code').innerText()).split('\n').filter(Boolean);assert(lines.length>=5,'example rendered as '+lines.length+' line(s)');
+  const help=await p.locator('.activity-concept small').textContent();assert(help.includes('because the help is open'));assert(!help.includes('Opening this help'));
+ },width);
+ await check('unknown and stale routes land on a real page without trapping Back',async p=>{
+  for(const [route,expected,heading] of [['no-such-page','#home','#welcome-title'],['chapter/no-such-chapter','#chapters','main h1'],['practice','#learning','main h1']]){
+   await go(p,'settings');const depth=await p.evaluate(()=>history.length);await p.evaluate(r=>{location.hash=r;},route);await p.waitForFunction(e=>location.hash===e,expected);await p.locator(heading).waitFor();
+   assert.equal(await p.evaluate(()=>history.length),depth+1,route+' added more than one history entry');
+   await p.goBack();await p.waitForFunction(()=>location.hash==='#settings');await p.locator('main h1').filter({hasText:'Settings'}).waitFor();
+  }
+ });
+ for(const width of [1440,390])await check('404 page uses the shared tokens, shows Pip and links Home at '+width,async p=>{
+  const response=await p.goto(base+'/404.html');assert.equal(response.status(),200);await p.locator('.not-found .pip').waitFor();
+  assert.equal(await p.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(246, 245, 242)');assert((await p.locator('h1').evaluate(e=>getComputedStyle(e).fontFamily)).includes('Manrope'));
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await shot(p,'not-found-'+width);
+  await p.getByRole('link',{name:'Go to Home'}).click();await p.locator('#welcome-title').waitFor();
+ },width);
 }finally{await writeFile(out+'/results.json',JSON.stringify({candidate_sha256:candidate,browser:name,version:browser.version(),scope:'Synthetic profiles; mobile viewport and keyboard events, not hardware/spoken-reader acceptance.',results},null,2)+'\n');await browser.close();}if(results.some(r=>r.status!=='passed'))process.exitCode=1;

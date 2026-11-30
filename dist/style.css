@@ -207,7 +207,7 @@ footer {display:flex;justify-content:space-between;gap:20px;margin:10px 40px 0;b
 .future-card details {margin-top:20px}
 details summary {cursor:pointer;color:var(--purple-dark);font-size:.9rem;line-height:1.7;min-height:38px}
 details p {margin-top:12px}
-details code {white-space:normal;overflow-wrap:anywhere}
+details :not(pre)>code {white-space:normal;overflow-wrap:anywhere}
 .back-row {display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:27px}
 .back-row>a {color:var(--purple-dark);font-size:.9rem}
 .back-row .text-button {font-size:.82rem;text-align:right}
