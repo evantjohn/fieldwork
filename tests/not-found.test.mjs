@@ -6,7 +6,7 @@ const page=await readFile(new URL('../dist/404.html',import.meta.url),'utf8');
 const dist=new URL('../dist/',import.meta.url);
 
 test('404 page uses the shared stylesheets and links Home',()=>{
- for(const sheet of ['/style.css','/tokens.css','/studio.css'])assert(page.includes(`href="${sheet}"`),'missing '+sheet);
+ for(const sheet of ['/tokens.css','/style.css'])assert(page.includes(`href="${sheet}"`),'missing '+sheet);
  assert.match(page,/<a class="button primary" href="\/">Go to Home<\/a>/);
  assert.match(page,/<title>[^<]*Fieldwork<\/title>/);
  assert.match(page,/<html lang="en">/);

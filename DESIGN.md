@@ -70,7 +70,7 @@ Pip supplies personality; neutral reading surfaces give the learner room to thin
 Colour choices are design judgments, not claims about improved learning.
 
 The buildless application remains the implementation authority. Shared roles live
-in `dist/tokens.css`; `dist/studio.css` adapts existing components and routes.
+in `dist/tokens.css`; every component and route is styled in `dist/style.css`.
 Legacy variable names such as `--purple` are compatibility aliases for forest
 roles, not a second palette. Preserve content, routes, accessibility and execution
 security when extending this system.
