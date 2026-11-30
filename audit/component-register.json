@@ -229,28 +229,6 @@
       "note": "2024a is declared by the dateutil embedded zoneinfo metadata; 2025b is declared by pytz. Source-code exceptions listed by IANA are preserved in the notices."
     },
     {
-      "name": "DM Sans",
-      "version": "google/fonts c30b221beb0c1da59d563feb91ec8656a1fa972a",
-      "licence": "OFL-1.1",
-      "source": "https://github.com/google/fonts/tree/c30b221beb0c1da59d563feb91ec8656a1fa972a/ofl/dmsans",
-      "notice_files": [
-        "dist/licenses/DM-Sans-OFL.txt"
-      ],
-      "scope": "font",
-      "note": "Unmodified TTF served locally, including variable weights."
-    },
-    {
-      "name": "Libre Caslon Display",
-      "version": "google/fonts c30b221beb0c1da59d563feb91ec8656a1fa972a",
-      "licence": "OFL-1.1",
-      "source": "https://github.com/google/fonts/tree/c30b221beb0c1da59d563feb91ec8656a1fa972a/ofl/librecaslondisplay",
-      "notice_files": [
-        "dist/licenses/Libre-Caslon-Display-OFL.txt"
-      ],
-      "scope": "font",
-      "note": "Unmodified TTF served locally."
-    },
-    {
       "name": "Lucide icons, including Feather-derived glyphs",
       "version": "c55aab36b553a7de50a0050e7042fd7b2d64664e",
       "licence": "ISC and MIT for the Feather-derived subset",

@@ -34,8 +34,7 @@ for item in retrieval:
 for path in ['LICENSE','THIRD_PARTY_NOTICES.md','dist/licenses.html','dist/privacy.html',
              'dist/Learning_Approach.md','dist/sample-waits.csv','dist/licenses/CPython-3.13.2.txt',
              'dist/licenses/CPython-incorporated-notices.txt','dist/licenses/Python-package-notices.txt',
-             'dist/licenses/Lucide-Feather.txt','dist/licenses/DM-Sans-OFL.txt',
-             'dist/licenses/Libre-Caslon-Display-OFL.txt']:
+             'dist/licenses/Lucide-Feather.txt','dist/licenses/Manrope-OFL.txt']:
     check((root/path).is_file(),'Missing distribution material: '+path)
 
 # A public clone legitimately has .git. Its presence cannot distinguish fresh
@@ -63,7 +62,7 @@ for file in owned:
 
 css=(root/'dist/style.css').read_text()
 check('fonts.googleapis.com' not in css and '@import' not in css,'Remote stylesheet or font import remains')
-check((root/'dist/fonts/DM-Sans.ttf').is_file() and (root/'dist/fonts/Libre-Caslon-Display.ttf').is_file(),'Local fonts missing')
+check((root/'dist/fonts/Manrope-latin.woff2').is_file(),'Local font missing')
 
 app=(root/'dist/app.js').read_text()
 check('private to you' not in app and 'Why do I sign in with ChatGPT?' not in app,'Private access copy remains')
