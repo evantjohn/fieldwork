@@ -27,10 +27,7 @@ code,pre {font-family:var(--mono)}
 .icon {width:22px;height:22px;flex-shrink:0;vertical-align:middle}
 .green {color:var(--green)}
 .muted {color:var(--muted);font-size:.88rem}
-.eyebrow,.small-label {font-size:.74rem;font-weight:650;letter-spacing:.095em;line-height:1.5;color:var(--text-secondary)}
-.eyebrow {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.eyebrow .icon {width:18px;height:18px}
-.eyebrow.green {color:var(--green)}
+.small-label {font-size:.8125rem;font-weight:650;line-height:1.5;color:var(--text-secondary)}
 .full {width:100%}
 
 /* The navigation explains what each space is for. */
@@ -172,7 +169,6 @@ footer {display:flex;justify-content:space-between;gap:20px;margin:10px 40px 0;b
 .page-heading h1 {margin:14px 0 18px}
 .page-heading p {font-size:1rem;line-height:1.85;max-width:68ch}
 .page-heading .text-link {margin-top:15px}
-.page-heading.compact h1 {font-size:2.65rem}
 .section-block {margin-top:35px}
 .journey-recommendation,.chapter-start {display:flex;align-items:center;gap:18px;background:#e6eee7;border:1px solid #e6eee7;border-radius:14px;padding:20px;margin-bottom:30px}
 .journey-recommendation>div,.chapter-start>div {flex:1}
@@ -186,21 +182,12 @@ footer {display:flex;justify-content:space-between;gap:20px;margin:10px 40px 0;b
 .legend-dot.practising {background:#c69965}
 .legend-dot.recalling {background:#b0c28c}
 .legend-dot.retained {background:#749577}
-.journey-card {display:flex;align-items:center;gap:22px;padding:26px;border:1px solid var(--line);border-radius:14px;background:var(--paper);margin:15px 0}
-.journey-card.recommended {background:#e6eee7;border-color:#e6eee7}
-.journey-number {width:45px;height:45px;display:grid;place-items:center;border-radius:50%;flex-shrink:0;color:#6c745e;background:#eeeee2;font:1.35rem var(--display)}
-.recommended .journey-number {background:var(--purple-pale);color:var(--purple-dark)}
-.journey-copy {flex:1;min-width:0}
-.journey-copy h2 {font-size:1.37rem;margin:9px 0 11px}
-.journey-copy p {font-size:.95rem;line-height:1.75}
 .chapter-meta {display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:17px;font-size:.8rem;color:#667056}
-.inline-pill {display:inline-flex;font-size:.66rem;letter-spacing:.04em;color:#30513f;background:#e6eee7;border-radius:20px;padding:4px 9px;line-height:1.4}
 .status-tag {display:inline-flex;font-size:.73rem;padding:5px 10px;border-radius:20px;background:#eae9dd;color:#656b53;line-height:1.35;white-space:nowrap}
 .status-tag.new {background:#e6eee7;color:#30513f}
 .status-tag.practising {background:#f3e3ce;color:#856137}
 .status-tag.recalling {background:#e5edda;color:#587140}
 .status-tag.retained {background:#deebdf;color:#406d44}
-.journey-card .button {font-size:.84rem;flex-shrink:0;max-width:200px}
 .future-card {background:var(--green-pale);border:1px solid #d5dfc7;border-radius:15px;padding:30px;margin-top:32px}
 .future-card h2 {margin:13px 0;font-size:1.4rem}
 .future-card p {font-size:.96rem;line-height:1.85;max-width:76ch}
@@ -361,7 +348,6 @@ details :not(pre)>code {white-space:normal;overflow-wrap:anywhere}
 
 /* Results lead to a next action; the detail stays available on demand. */
 .session-summary {max-width:800px;margin:0 auto;text-align:center;padding:5px 0 25px}
-.session-summary>.eyebrow {justify-content:center}
 .session-summary h1 {margin:17px 0 22px;font-size:2.9rem}
 .session-summary>p {font-size:1.02rem;line-height:1.85;max-width:65ch;margin:0 auto}
 .session-summary>p.summary-explainer {font-size:.87rem;margin:24px auto;color:#657357}
@@ -458,11 +444,10 @@ hr {border:0;border-top:1px solid var(--line);margin:29px 0}
 /* The research is a readable reference, away from the primary learning flow. */
 .research-lead {display:flex;gap:25px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0;margin:25px 0 30px}
 .big-quote {font:6rem/1 var(--display);color:#e6eee7}
-.research-lead h2 {font:400 2rem/1.25 var(--display);color:#5e6050;max-width:750px;margin-bottom:18px}
+.research-lead h2 {font:650 var(--type-section)/1.35 var(--display);color:var(--text-primary);max-width:750px;margin-bottom:18px}
 .research-lead p {font-size:1rem;line-height:1.9;max-width:80ch}
 .research-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .research-card {border:1px solid var(--line);background:var(--paper);border-radius:13px;padding:28px}
-.research-number {font:2rem var(--display);color:#3d6450}
 .research-card h2 {font-size:1.35rem;line-height:1.35;margin:15px 0}
 .research-card>p {font-size:.97rem;line-height:1.9}
 .design-choice {border-left:3px solid #e6eee7;padding:10px 0 10px 17px;margin:22px 0}
@@ -473,7 +458,7 @@ hr {border:0;border-top:1px solid var(--line);margin:29px 0}
 .table-wrap {max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;margin-top:20px}
 table {border-collapse:collapse;width:100%;text-align:left;font-size:.9rem;line-height:1.85}
 th,td {padding:18px 20px;border-bottom:1px solid var(--line);vertical-align:top}
-th {font-size:.75rem;letter-spacing:.06em;font-weight:650;color:#5d6a4e;background:#efefe4;text-transform:uppercase}
+th {font-size:.8125rem;font-weight:650;color:#5d6a4e;background:#efefe4}
 td {color:#616c55}
 td:first-child {font-weight:550;color:#47513e}
 .resource-table {border:1px solid var(--line);border-radius:12px;background:var(--paper);margin-bottom:35px}
@@ -549,8 +534,6 @@ td:first-child {font-weight:550;color:#47513e}
   .project-teaser {flex-wrap:wrap}
   .project-teaser>div {flex:1;min-width:220px}
   .project-teaser .text-link {max-width:none;margin:0 0 0 68px}
-  .journey-card {gap:16px;padding:23px}
-  .journey-card .button {max-width:155px;font-size:.8rem;padding:10px 12px}
   .journey-recommendation,.chapter-start {flex-wrap:wrap;gap:12px}
   .journey-recommendation>div,.chapter-start>div {min-width:220px}
   .journey-recommendation .button,.chapter-start .button {margin-left:90px}
@@ -621,11 +604,7 @@ td:first-child {font-weight:550;color:#47513e}
   .runtime-status {display:block}
   .run-button kbd {display:inline}
   .editor-toolbar .text-button {font-size:.85rem}
-  .page-heading h1,.page-heading.compact h1 {font-size:2.65rem}
-  .journey-card {flex-wrap:wrap}
-  .journey-card .button {max-width:none;margin-left:61px;font-size:.86rem}
-  .journey-number {align-self:flex-start}
-  .journey-copy {min-width:230px}
+  .page-heading h1{font-size:2.65rem}
   .exercise-card {padding:21px}
   .exercise-card h3 {font-size:1.15rem}
   .lab-grid,.notes-grid {grid-template-columns:1fr}
@@ -673,7 +652,6 @@ td:first-child {font-weight:550;color:#47513e}
   .home-welcome {grid-template-columns:minmax(0,1fr) 170px;gap:10px;margin-bottom:28px}
   .home-welcome h1 {font-size:2.65rem;margin-top:12px}
   .home-welcome>div>p {font-size:1rem}
-  .home-welcome .eyebrow {font-size:.7rem}
   .pip-welcome {min-height:0}
   .pip-hero {width:120px;margin:0}
   .pip-introduction {left:auto;max-width:170px;padding:10px 12px}
@@ -713,7 +691,7 @@ td:first-child {font-weight:550;color:#47513e}
   .stat>.icon {margin-bottom:13px;padding:10px}
   .stat strong {font-size:1.45rem}
   .stat span {font-size:.76rem;line-height:1.6}
-  .page-heading h1,.page-heading.compact h1 {font-size:2.55rem}
+  .page-heading h1{font-size:2.55rem}
   .page-heading p {font-size:1rem;line-height:1.8}
   .journey-recommendation,.chapter-start {padding:19px;gap:10px}
   .journey-recommendation>.pip-small,.chapter-start>.pip-small {width:64px}
@@ -722,15 +700,8 @@ td:first-child {font-weight:550;color:#47513e}
   .journey-recommendation p,.chapter-start p {font-size:.92rem}
   .chapter-start h2 {font-size:1.25rem}
   .journey-legend {gap:13px 18px;font-size:.77rem}
-  .journey-card {padding:22px;gap:15px}
-  .journey-number {width:34px;height:34px;font-size:1.1rem;margin-top:3px}
-  .journey-copy {min-width:200px}
-  .journey-copy h2 {font-size:1.35rem}
-  .journey-copy p {font-size:.95rem}
-  .journey-card .button {margin-left:49px;min-height:48px}
   .chapter-meta {font-size:.81rem;gap:13px}
   .status-tag {font-size:.75rem}
-  .inline-pill {font-size:.65rem}
   .future-card {padding:25px}
   .future-card h2 {font-size:1.35rem}
   .future-card p {font-size:.96rem}
@@ -849,7 +820,6 @@ td:first-child {font-weight:550;color:#47513e}
   .access-explainer p {font-size:.96rem}
   .research-lead {gap:14px;padding:24px 0}
   .big-quote {font-size:4.7rem}
-  .research-lead h2 {font-size:1.9rem}
   .research-lead p {font-size:.99rem}
   .research-card {padding:25px}
   .research-card h2 {font-size:1.4rem}
@@ -864,7 +834,6 @@ td:first-child {font-weight:550;color:#47513e}
   #guide-dialog {padding:23px;max-height:88svh}
   #guide-title {font-size:1.9rem}
   .guide-steps p {font-size:.96rem}
-  .dialog-heading .eyebrow {font-size:.67rem;letter-spacing:.07em}
   .guide-disclosure {font-size:.85rem}
   .skip-link {left:16px}
   #toast {left:50%;bottom:20px;max-width:90vw;font-size:.9rem;padding:14px 18px}
@@ -906,26 +875,15 @@ td:first-child {font-weight:550;color:#47513e}
   .project-teaser>div {min-width:0}
   .project-teaser h2 {font-size:1.2rem;line-height:1.35}
   .project-teaser p {font-size:.94rem}
-  .project-teaser .eyebrow {font-size:.67rem}
   .project-teaser .text-link {grid-column:2;margin-left:0;font-size:.88rem}
   .stat span {font-size:.73rem}
-  .page-heading h1,.page-heading.compact h1 {font-size:2.4rem}
-  .page-heading .eyebrow {font-size:.71rem}
+  .page-heading h1{font-size:2.4rem}
   .journey-recommendation>div,.chapter-start>div {min-width:160px}
   .journey-recommendation .pip-small,.chapter-start .pip-small {width:52px}
   .journey-recommendation,.chapter-start {gap:9px}
   .journey-recommendation .button,.chapter-start .button {margin-left:61px;padding:12px 14px;font-size:.87rem}
   .journey-recommendation strong {font-size:.97rem}
-  .chapter-start .eyebrow {font-size:.65rem}
-  .journey-card {padding:22px 19px;gap:13px}
-  .journey-copy {min-width:175px}
-  .journey-copy .eyebrow {font-size:.68rem;gap:6px}
-  .journey-copy h2 {font-size:1.24rem}
-  .journey-card .button {margin-left:47px;font-size:.87rem}
-  .journey-copy p {font-size:.95rem}
-  .journey-number {width:34px;height:34px}
   .chapter-meta {gap:10px;font-size:.78rem}
-  .inline-pill {font-size:.6rem}
   .journey-legend {gap:12px 16px;font-size:.75rem}
   .back-row>a {font-size:.83rem;min-width:83px}
   .back-row .text-button {font-size:.77rem;max-width:180px}
@@ -966,7 +924,6 @@ td:first-child {font-weight:550;color:#47513e}
   .parsons-row .icon-button {height:37px;width:37px}
   .parsons-row .line-index {font-size:.7rem}
   .session-summary h1 {font-size:2.4rem}
-  .session-summary .eyebrow {font-size:.72rem}
   .summary-details {padding:17px}
   .summary-counts .stat span {font-size:.7rem}
   .summary-results>div {gap:10px}
@@ -975,7 +932,6 @@ td:first-child {font-weight:550;color:#47513e}
   .mission {padding:21px 18px;gap:12px}
   .mission h2 {font-size:1.3rem}
   .mission-number {width:27px;height:27px;font-size:.78rem}
-  .mission .eyebrow {font-size:.7rem}
   .mission-actions .button {font-size:.85rem;text-align:left;justify-content:flex-start}
   .evidence-box {padding:14px}
   .reading-card {padding:23px}
@@ -988,13 +944,11 @@ td:first-child {font-weight:550;color:#47513e}
   .access-explainer h3 {font-size:1.1rem}
   .research-lead {gap:11px}
   .big-quote {font-size:4rem}
-  .research-lead h2 {font-size:1.75rem}
   .research-card {padding:24px}
   .resource-table table {min-width:590px}
   #guide-dialog {padding:22px;max-height:90svh}
   .dialog-heading>div {gap:3px}
   .dialog-heading .pip-small {width:52px}
-  .dialog-heading .eyebrow {font-size:.63rem}
   #guide-title {font-size:1.8rem}
   .guide-steps {padding-left:21px}
   .guide-nav-list>a {padding:14px;gap:12px}
@@ -1059,8 +1013,7 @@ a.language-pill:focus-visible{outline:3px solid var(--purple);outline-offset:3px
 .sidebar-bottom .nav-item strong {font-size:.77rem}
 .sidebar-bottom .nav-item small {font-size:.7rem}
 .sidebar .pip-help {margin-bottom:8px}
-.chapter-group-title {font-size:.8rem;letter-spacing:.07em;color:var(--green);margin:26px 0 13px}
-.journey-copy h3 {font-size:1.28rem;margin:6px 0 10px}
+.chapter-group-title {font-size:1.125rem;color:var(--text-primary);margin:32px 0 8px}
 .progress-explainer {border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:14px 18px;margin:0 0 20px;font-size:.85rem}
 .progress-explainer p {margin-top:12px;max-width:82ch;line-height:1.8}
 .chapter-connections {font-size:.88rem;margin:25px 0;line-height:1.8}

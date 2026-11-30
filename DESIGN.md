@@ -32,7 +32,7 @@ typography:
     fontSize: "1rem"
     lineHeight: 1.75
   code:
-    fontFamily: "ui-monospace, SFMono-Regular, Consolas, monospace"
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 rounded:
   control: "6px"
   surface: "12px"
@@ -102,10 +102,13 @@ container. Navigation wraps below 1150px. Below 760px it becomes a labelled menu
 with an inert background, contained scrolling, Escape dismissal and restored focus.
 The drawer starts below the 64px mobile header.
 
-Home is a platform-wide introduction with a compact heading, Pip, a concise
-explanation of the practice loop and one Get started action. A secondary Continue
-learning action uses actual saved work. No editor, assessment instructions or
-backup details appear on Home. Home, Get started and My learning share three
+Home is a platform-wide introduction with a compact heading, a concise
+explanation of the practice loop and one Get started action. Its one distinctive
+element is a read-only code sample; no editor. The sample is the code from the
+first Python exercise, read from the curriculum, on the code surface with Pip
+below it. It has no Run button and no window chrome. On phones it follows Get started, so the action
+stays on the first screen. A secondary Continue learning action uses actual saved
+work. No assessment instructions or backup details appear on Home. Home, Get started and My learning share three
 primary navigation destinations; learning tools sit in a dismissible disclosure.
 My learning retains the active language context and a language switch.
 

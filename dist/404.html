@@ -3,11 +3,13 @@
 <style>
 body{display:block;background:var(--surface-canvas)}
 .not-found{max-width:34rem;margin:0 auto;padding:var(--space-2xl) var(--space-md)}
-.not-found .not-found-brand{display:flex;align-items:center;gap:var(--space-sm);margin:0 0 var(--space-2xl);font-weight:700;color:var(--text-primary)}
+.not-found-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px 28px;background:var(--surface-paper);border-bottom:1px solid var(--line)}
+.not-found-header nav{display:flex;flex-wrap:wrap;gap:4px}
+@media(max-width:760px){.not-found-header{padding:10px 20px}}
 .not-found-pip{width:96px;height:96px;margin-bottom:var(--space-md)}
 .not-found-pip .pip{width:96px;height:96px}
 .not-found h1{margin:0 0 var(--space-sm)}
 .not-found p{margin:0 0 var(--space-lg);color:var(--text-muted)}
 </style></head>
-<body><main class="not-found"><p class="not-found-brand"><img src="/brand-mark.svg" width="32" height="32" alt="">Fieldwork</p><div class="not-found-pip"></div><h1>There’s no page at this address</h1><p>Check the address for a typo, or go to Home.</p><a class="button primary" href="/">Go to Home</a></main>
+<body><header class="not-found-header"><a class="brand" href="/"><img src="/brand-mark.svg" width="32" height="32" alt=""><span>Fieldwork</span></a><nav aria-label="Main navigation"><a class="nav-item" href="/#home"><strong>Home</strong></a><a class="nav-item" href="/#start"><strong>Get started</strong></a><a class="nav-item" href="/#learning"><strong>My learning</strong></a></nav></header><main class="not-found"><div class="not-found-pip"></div><h1>There’s no page at this address</h1><p>Check the address for a typo, or go to Home.</p><a class="button primary" href="/">Go to Home</a></main>
 <script type="module">import {mascot} from '/guide.js';document.querySelector('.not-found-pip').innerHTML=mascot('wave');</script></body></html>
