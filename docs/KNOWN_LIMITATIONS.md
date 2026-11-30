@@ -38,10 +38,20 @@ has 75 exercises; SQL is a nine-query foundation; Java is planned.
   may remove or separate saved work. Export backups. There is no cloud sync or
   collaborative editing; multiple tabs have normal local-storage last-writer behaviour.
 - **An uncached app needs a network connection.** It is not an installed offline app.
-- **Learning outcomes are unvalidated.** Review intervals and progress labels are
-  heuristics, using Europe/London dates. A starting check is not a diagnosis or
-  qualification; project milestones are self-recorded. No learner study has
-  established improved outcomes or faster navigation.
+- **Learning outcomes are unvalidated.** Fieldwork hasn't been evaluated as an
+  educational intervention, and no learner study has established improved outcomes
+  or faster navigation. Progress uses fixed review intervals (1, 3, 7, 14 and 30
+  days), fixed session sizes (2, 4 or 6 exercises for 5, 15 or 25 minutes) and fixed
+  thresholds for the Practising, Recalling and Retained labels. None of these has
+  been tested against learning outcomes. Dates use Europe/London. The starting check
+  recommends a chapter; it isn't a diagnosis or qualification. Project milestones
+  are self-recorded.
+- **Checks test specific requirements.** Each check runs the learner's code against
+  one stated requirement. Passing every check shows the code meets those
+  requirements; it doesn't prove the code is correct for all inputs.
+- **The curriculum is small.** Python's last three chapters introduce data analysis
+  with pandas and some AI engineering habits; they don't cover model training or
+  deployment. SQL is a nine-query foundation across three chapters. Java is planned.
 - **Browser isolation has limits.** Execution is for self-directed feedback, not
   tamper-proof grading. Browser memory and structured-clone allocation have no
   universal hard quota. Permitted runtime requests can reach hosting logs.
