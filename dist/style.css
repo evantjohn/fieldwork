@@ -1012,7 +1012,6 @@ a.language-pill:focus-visible{outline:3px solid var(--purple);outline-offset:3px
 .sidebar-bottom .nav-item {min-height:50px;padding:8px 12px}
 .sidebar-bottom .nav-item strong {font-size:.77rem}
 .sidebar-bottom .nav-item small {font-size:.7rem}
-.sidebar .pip-help {margin-bottom:8px}
 .chapter-group-title {font-size:1.125rem;color:var(--text-primary);margin:32px 0 8px}
 .progress-explainer {border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:14px 18px;margin:0 0 20px;font-size:.85rem}
 .progress-explainer p {margin-top:12px;max-width:82ch;line-height:1.8}

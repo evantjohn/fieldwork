@@ -10,7 +10,7 @@ async function go(p,route){await p.goto(base+'/#'+route);await p.locator('main h
 async function seed(p){await go(p,'home');await p.evaluate(async()=>{const {freshState,dayKey}=await import('./engine.js'),{getTrack}=await import('./tracks.js'),{saveProgress}=await import('./progress.js');const s=freshState();s.diagnostic={finished:true,results:[]};s.drafts['v-rate']='total=240\nlate=60\npercentage=late/total*100';s.sessions[dayKey()]={queue:[{id:'v-trace',reason:'Next step'},{id:'v-rate',reason:'Spaced recall'}],completed:['v-trace'],finished:false};saveProgress(localStorage,getTrack('python'),s);});await p.reload();}
 try{
  for(const width of [1440,390])await check('first visit introduces platform, then Python basics with authored explanation at '+width,async p=>{
-  await go(p,'home');assert((await p.locator('main').textContent()).includes('Python and SQL'));assert.equal(await p.locator('#code-editor,[data-action="diagnostic"],.home-trust').count(),0);assert.equal(await p.locator('.breadcrumb').textContent(),'Fieldwork/Home');assert.equal(await p.locator('.sidebar>.language-pill').count(),0);await shot(p,'home-'+width);if(width===390){await p.locator('[data-action="nav"]').focus();await p.keyboard.press('Enter');assert(await p.evaluate(()=>!!document.activeElement.closest('.sidebar')));await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>document.activeElement.dataset.action),'nav');}
+  await go(p,'home');assert((await p.locator('main').textContent()).includes('Python and SQL'));assert.equal(await p.locator('#code-editor,[data-action="diagnostic"],.home-trust').count(),0);assert.equal(await p.locator('.breadcrumb').count(),0,'top-level pages have no breadcrumb');assert.equal(await p.locator('.sidebar>.language-pill').count(),0);await shot(p,'home-'+width);if(width===390){await p.locator('[data-action="nav"]').focus();await p.keyboard.press('Enter');assert(await p.evaluate(()=>!!document.activeElement.closest('.sidebar')));await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>document.activeElement.dataset.action),'nav');}
   await p.locator('.welcome-actions a[href="#start"]').click();await p.locator('.start-languages').waitFor();await p.locator('.start-language[href="#start/python"]').click();await p.locator('[data-action="basics"]').waitFor();await shot(p,'start-python-'+width);await p.locator('[data-action="basics"]').click();await p.locator('.activity-concept[open]').waitFor();assert((await p.locator('.activity-concept').textContent()).includes('A variable is a name'));assert.equal(await p.locator('.activity-exit').getAttribute('href'),'#start/python');assert(await p.evaluate(()=>JSON.parse(localStorage.getItem('fieldwork-python-v2')).state.draftSupport['v-trace']));await shot(p,'beginner-'+width);await p.goBack();await p.locator('.start-routes').waitFor();assert.equal(new URL(p.url()).hash,'#start/python');assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  },width);
  await check('SQL selection uses its real explanation, query checks and separate draft',async p=>{
@@ -52,4 +52,33 @@ try{
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await shot(p,'not-found-'+width);
   await p.getByRole('link',{name:'Go to Home'}).click();await p.locator('#welcome-title').waitFor();
  },width);
+ await check('an unfinished starting check is offered as "Continue" everywhere, never as a fresh start',async p=>{
+  await go(p,'start/python');await p.locator('[data-action="diagnostic"]').click();await p.locator('#question-stage').waitFor();await p.locator('[data-action="skip"]').click();await p.locator('#question-stage').waitFor();
+  for(const [route,sel] of [['start/python','[data-action="diagnostic"]'],['learning','.focus-actions [data-action="diagnostic"]'],['chapters','.journey-recommendation [data-action="diagnostic"]'],['settings','[data-action="diagnostic"]']]){
+   await go(p,route);assert.equal((await p.locator(sel).textContent()).trim(),'Continue the starting check',route);
+   const text=await p.locator('main').innerText();assert(!/Take the starting check|Find my starting point/.test(text),route+' still offers a fresh start');
+  }
+  await go(p,'learning');assert.equal(await p.locator('.pip-introduction').count(),0,'Pip does not repeat the card while the check is unfinished');
+  assert((await p.locator('#next-step-title + p').textContent()).includes('You’re on question 2 of 8'));
+ });
+ await check('a finished starting check makes today’s practice the main action, with Retake as a link',async p=>{
+  await go(p,'start/python');await p.locator('[data-action="diagnostic"]').click();
+  for(let i=0;i<8&&!(await p.locator('.session-summary').count());i++){await p.locator('[data-action="skip"]').click();await p.locator('.session-summary, #question-stage').first().waitFor();}
+  await p.locator('.session-summary').waitFor();
+  for(const [route,primary] of [['start/python','.start-routes .button.primary'],['learning','.focus-actions .button.primary'],['chapters','.journey-recommendation .button.primary']]){
+   await go(p,route);assert.equal(await p.locator(primary).count(),1,route+' has one main action');
+   assert.equal((await p.locator(primary).textContent()).trim(),'Start today’s practice',route);
+  }
+  for(const route of ['start/python','settings']){
+   await go(p,route);const retake=p.locator('[data-action="diagnostic"]');
+   assert.equal((await retake.textContent()).trim(),'Retake the starting check',route);
+   assert.equal(await retake.getAttribute('class'),'link-button',route+' shows Retake as a link');
+  }
+ });
+ await check('only nested pages show a breadcrumb',async p=>{
+  for(const route of ['home','start','learning','settings'])
+   {await go(p,route);assert.equal(await p.locator('.breadcrumb').count(),0,route);}
+  await go(p,'chapter/values');assert.equal((await p.locator('.breadcrumb').innerText()).replace(/\s+/g,' '),'Chapters / Values & text');
+  await p.locator('.breadcrumb a').click();await p.locator('main h1').filter({hasText:'Chapters'}).waitFor();
+ });
 }finally{await writeFile(out+'/results.json',JSON.stringify({candidate_sha256:candidate,browser:name,version:browser.version(),scope:'Synthetic profiles; mobile viewport and keyboard events, not hardware/spoken-reader acceptance.',results},null,2)+'\n');await browser.close();}if(results.some(r=>r.status!=='passed'))process.exitCode=1;
