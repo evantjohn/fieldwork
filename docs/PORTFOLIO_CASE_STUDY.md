@@ -41,7 +41,7 @@ all code was written manually or independently certified. See [AI assistance](AI
 | SQL | Nine queries across three chapters, a four-query starting check and real SQLite execution over disposable invented fixtures |
 | Learning support | Authored hints, daily practice, review queues, notes and self-recorded project milestones |
 | Saved work | Local progress and drafts, separate language namespaces, versioned owned backups and legacy Python migration |
-| Interface | Cream, purple and sage design, shared scripted Pip guide and focused one-question flow |
+| Interface | Muted-sage Studio design, warm neutral surfaces, shared scripted Pip guide and focused one-question flow |
 
 ![Python exercise with focused prompt and authored guidance](images/python-exercise.png)
 

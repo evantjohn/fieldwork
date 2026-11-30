@@ -27,6 +27,8 @@ node tests/browser-isolation.mjs
 node tests/browser-matrix.mjs
 node tests/browser-ux.mjs
 node tests/browser-ux-matrix.mjs
+node tests/browser-ui-audit.mjs
+node tests/browser-sage-journeys.mjs
 ```
 
 Set `FIELDWORK_PLAYWRIGHT_MODULE` for an external module installation. An installed
@@ -40,20 +42,79 @@ interpreter failure and refresh. Run `scripts/qa_slow_server.py` on port 8001 fo
 its real byte-throttled HTTP cases. `browser-performance-matrix.mjs` measures first
 use separately from repeated fresh interpreters.
 
+`browser-ui-audit.mjs` checks the Home/workspace audit fixes: drawer and arranged-code
+keyboard focus, forced-colour selection, optional supported concept help, short
+mobile entry choices, track-specific editor names, stable/expandable editing, full
+errors, fixture tables and authored success feedback. It also checks all 70 checked
+code/debug editors plus both Playgrounds for accessible names, resolved ARIA
+references, shortcut contrast and keyboard exit, at desktop/mobile widths; both
+Playgrounds execute real code and retain drafts after reload. It uses fresh profiles and
+writes screenshots/results outside the repository by default; override with
+`FIELDWORK_UI_AUDIT_OUTPUT`. These are automated semantic and viewport checks.
+
+`browser-sage-journeys.mjs` exercises the separated Home/Get started/My learning
+entry journey, authored beginner support, real Python/SQL starting routes, daily
+session resumption, standalone drafts, cross-track Continue, keyboard navigation,
+Back behaviour and non-mutating Home reads. Set `FIELDWORK_SAGE_OUTPUT` for its
+local screenshots/results. All records are synthetic; viewport checks do not
+replace hardware or spoken screen-reader observation.
+
 Generated browser and hosting reports are local working output and ignored by
 Git. Publish a reviewed, dated summary rather than credentials, authentication
 state, machine paths or raw operator records. `scripts/public_source.py` checks
 tracked files in a Git checkout, and approved publication paths in an export.
 New public documents require an explicit publication-policy change.
 
-## Release evidence
+## Release evidence and independent workflows
 
-`python3 scripts/release_candidate.py` checks product bytes against the recorded
-fingerprint. After a reviewed release fix, `--freeze` records the new candidate;
-this does not mark tests or manual acceptance as passed. Evidence from older
-fingerprints remains historical. `scripts/release_gate.py` intentionally fails
-while required acceptance is incomplete. The bundle builder validates gates,
-publication paths and file hashes before it can package or sign.
+`python3 scripts/release_candidate.py` checks frozen product bytes. After a reviewed
+product fix, `--freeze` records the new candidate; it does not mark checks passed.
+Workflow scripts/docs are outside the product fingerprint; changing them does not
+turn historical browser/device/host results into current evidence.
 
+```bash
+python3 scripts/release_gate.py --workflow public_website
+python3 scripts/release_gate.py --workflow protected_preview
+python3 scripts/release_gate.py --workflow signed_archive
+```
+
+The default is public_website. The public gate retains security, execution,
+accessibility, recovery, progress, migration/restore and anonymous-host acceptance.
+It has no preview-login or signing prerequisite. The protected-preview workflow
+checks protection and preview acceptance. The optional archive workflow checks
+shared product evidence and owner identity; only its builder can create/sign files.
+Prospective-learner feedback is recommended and non-blocking. The approved support
+matrix is recorded in the website gates; no additional combinations are inferred. Full policy and current
+evidence are in [release requirements](RELEASE_CHECKLIST.md).
+
+```bash
+python3 scripts/verify_host.py --workflow public_website --url <public-origin>
+python3 scripts/verify_host.py --workflow protected_preview --url <preview-origin>
+```
+
+Use bare HTTPS origins and keep auth state/raw output outside public source. Public
+mode rejects auth state and tests anonymous assets. Protected mode may use the
+existing operator-only `--storage-state` option; `verify_preview.py` retains that
+protected default for compatibility. `verify_preview_access.py` checks only the
+private preview's Access/vendor exception; never apply its denial or optional
+empty-production expectations to the public website.
+
+Host reports identify the workflow and distinguish FAIL from unavailable/NOT TESTED.
+The host checker compares actual bytes, MIME, CORS, cache and security headers,
+including CSP matching the shipped header configuration. It records absent CSP
+headers explicitly: Fieldwork's execution CSP also lives inside the sandbox and
+requires the separate actual-browser boundary/acceptance checks. A mocked host
+unit test is not hosted acceptance. No tool here deploys or grants access.
+
+The schema-2 ledger binds passing evidence to a workflow/candidate/hash. Preview
+host proof or credentialed requests cannot pass the public-host gate. Missing,
+FAIL, PARTIAL, UNAVAILABLE and NOT TESTED required checks all block. The archive
+builder also validates scope, notices and file hashes before packaging/signing.
 Automated checks cannot establish spoken screen-reader usability, physical-device
-behaviour or learning gains. Keep those requirements open until actually tested.
+behaviour or learning gains; leave them open until actually tested.
+
+The release-recovery suite accepts FIELDWORK_BROWSER / FIELDWORK_BROWSER_PATH and
+FIELDWORK_RELEASE_REPORT, matching the other local browser runners. It now asserts
+that Escape then Tab explicitly focuses the enabled Run or Stop button, rather
+than relying on a browser preference that may skip buttons (as observed in actual
+Mac Safari). Ordinary Tab still indents and Shift+Tab retains reverse navigation.

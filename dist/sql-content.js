@@ -1,15 +1,16 @@
 // Original Fieldwork lessons and entirely invented library data. No real members.
-export const SQL_FIXTURE=`
-CREATE TABLE members(id INTEGER PRIMARY KEY, name TEXT NOT NULL, town TEXT NOT NULL);
-CREATE TABLE books(id INTEGER PRIMARY KEY, title TEXT NOT NULL, genre TEXT NOT NULL, pages INTEGER NOT NULL, borrower_id INTEGER REFERENCES members(id));
-INSERT INTO members VALUES(1,'Ari','Oakford'),(2,'Bo','Willowby'),(3,'Cam','Oakford');
-INSERT INTO books VALUES
- (1,'Small Worlds','Fiction',120,1),
- (2,'River Maps','Travel',200,NULL),
- (3,'Quiet Signals','Fiction',180,2),
- (4,'Garden Notes','Nature',200,1),
- (5,'Far Shores','Travel',240,NULL),
- (6,'Night Windows','Fiction',120,NULL);`;
+// Displayed fixtures and executable setup share the same authored rows.
+export const SQL_TABLES=[
+ {name:'members',columns:['id','name','town'],definition:'id INTEGER PRIMARY KEY, name TEXT NOT NULL, town TEXT NOT NULL',rows:[
+  [1,'Ari','Oakford'],[2,'Bo','Willowby'],[3,'Cam','Oakford']]},
+ {name:'books',columns:['id','title','genre','pages','borrower_id'],definition:'id INTEGER PRIMARY KEY, title TEXT NOT NULL, genre TEXT NOT NULL, pages INTEGER NOT NULL, borrower_id INTEGER REFERENCES members(id)',rows:[
+  [1,'Small Worlds','Fiction',120,1],[2,'River Maps','Travel',200,null],
+  [3,'Quiet Signals','Fiction',180,2],[4,'Garden Notes','Nature',200,1],
+  [5,'Far Shores','Travel',240,null],[6,'Night Windows','Fiction',120,null]]}
+];
+const sqlLiteral=value=>value===null?'NULL':typeof value==='number'?String(value):"'"+value.replaceAll("'","''")+"'";
+export const SQL_FIXTURE=SQL_TABLES.map(table=>`CREATE TABLE ${table.name}(${table.definition});
+INSERT INTO ${table.name} VALUES${table.rows.map(row=>'('+row.map(sqlLiteral).join(',')+')').join(',')};`).join('\n');
 export const STAGES=[
  {id:'queries',title:'Ask a table',tag:'SQL FOUNDATIONS',description:'Choose columns, filter rows and request a deliberate order.',lesson:'SELECT chooses result columns. FROM names the table. WHERE keeps rows that meet a condition. ORDER BY requests an order; without it, row order is unspecified.',goal:'Explain which rows and columns a query returns.',example:"SELECT title, pages FROM books WHERE pages > 150 ORDER BY pages, title;"},
  {id:'summaries',title:'Summarise and notice gaps',tag:'COUNTS & NULL',description:'Count rows, group values and handle missing values deliberately.',lesson:'COUNT(*) counts rows. GROUP BY builds a summary per group. NULL means missing or unknown: test it with IS NULL, rather than = NULL. COUNT(column) skips NULL values.',goal:'Describe a summary without losing duplicates or missing values.',example:"SELECT genre, COUNT(*) AS book_count FROM books GROUP BY genre;"},
@@ -24,13 +25,13 @@ export const TASKS=[
   {hints:['SELECT names the columns, separated by commas.','The table is called books.'],explanation:'Selecting columns does not remove repeated values. The result still has one row per book.'}),
  query('sql-where','queries','Keep longer books','Return title and pages for books with more than 180 pages. A book with exactly 180 pages should be excluded. No particular order is required.',
   'SELECT title, pages FROM books WHERE pages > 180;', ['title','pages'],[['River Maps',200],['Garden Notes',200],['Far Shores',240]],
-  {hints:['WHERE controls which rows stay.','More than means >, so 180 itself is excluded.']}),
+  {hints:['WHERE controls which rows stay.','More than means >, so 180 itself is excluded.'],explanation:'WHERE keeps only rows for which the condition is true. Using > 180 excludes the book with exactly 180 pages.'}),
  query('sql-order','queries','Make the order explicit','Return title and pages for every book, sorted by pages from largest to smallest. Break page-count ties by title in alphabetical order.',
   'SELECT title, pages FROM books ORDER BY pages DESC, title ASC;', ['title','pages'],[['Far Shores',240],['Garden Notes',200],['River Maps',200],['Quiet Signals',180],['Night Windows',120],['Small Worlds',120]],
   {ordered:true,hints:['ORDER BY can name more than one column.','Use DESC for the page count, then title ASC for ties.'],explanation:'The second sort key makes tied page counts predictable. This question checks row order deliberately.'}),
  query('sql-count','summaries','Count the books','Return one row with the total number of books in a column named book_count.',
   'SELECT COUNT(*) AS book_count FROM books;', ['book_count'],[[6]],
-  {hints:['COUNT(*) counts rows, including rows containing NULL.','Give the result its requested name with AS.']}),
+  {hints:['COUNT(*) counts rows, including rows containing NULL.','Give the result its requested name with AS.'],explanation:'COUNT(*) counts all six book rows, including those with a missing borrower. AS names the result column book_count.'}),
  query('sql-group','summaries','Count each genre','Return genre and book_count, with one row per genre. No particular row order is required.',
   'SELECT genre, COUNT(*) AS book_count FROM books GROUP BY genre;', ['genre','book_count'],[['Fiction',3],['Travel',2],['Nature',1]],
   {hints:['Group rows by genre before counting each group.','Use COUNT(*) AS book_count.'],explanation:'GROUP BY forms three groups. Fiction has three books, Travel has two, and Nature has one.'}),

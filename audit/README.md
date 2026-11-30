@@ -8,8 +8,10 @@ redistribute Fieldwork. Start with [verification](VERIFICATION_RESULTS.md),
 - Embedded-notice and upstream-retrieval records preserve attribution provenance.
 - `upstream/` and `tooling/` retain source excerpts and notices used in the inventory.
 - `startup-performance.json` contains the descriptive local benchmark samples.
-- Candidate, release-gate and file-register records distinguish the inspected bytes
-  from an approved public launch.
+- Candidate and file-register records identify inspected bytes. The schema-2
+  release ledger separates shared product checks from public_website,
+  protected_preview and optional signed_archive acceptance; one workflow's PASS
+  never implies approval of the others. See [workflow requirements](../docs/RELEASE_CHECKLIST.md).
 
 Internal working notes and generated QA/hosting reports are not publication inputs.
 Public summaries identify the tested versions, conditions and remaining limitations.

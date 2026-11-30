@@ -1,4 +1,4 @@
-"""Build/sign only after every required gate passes; never generate signing keys."""
+"""Build/sign only after the optional archive workflow passes; never generate signing keys."""
 from pathlib import Path
 import argparse,hashlib,json,subprocess,tempfile,zipfile,shutil
 from release_candidate import ROOT
@@ -11,14 +11,14 @@ PUBLIC_DIRS={'dist','docs','audit','scripts','tests'}
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--signing-key',type=Path)
     parser.add_argument('--output',type=Path,default=ROOT/'release-output');args=parser.parse_args()
-    errors=failures()
+    errors=failures(workflow='signed_archive')
     if errors:raise SystemExit('RELEASE BLOCKED; no archive/signature created:\n'+'\n'.join(errors))
     if args.signing_key is None:raise SystemExit('An owner-approved signing key is required; no key will be generated.')
     # Check publication inputs and notices again, after all manual/device evidence.
     subprocess.run(['python3',str(ROOT/'scripts/check_release.py')],cwd=ROOT,check=True)
     fingerprint=subprocess.check_output(['ssh-keygen','-lf',str(args.signing_key)],text=True).split()[1]
     status=json.loads((ROOT/'audit/release-qa.json').read_text())
-    approval=status['gates']['owner_signing_identity']
+    approval=status['workflows']['signed_archive']['gates']['owner_signing_identity']
     if approval.get('public_key_fingerprint')!=fingerprint:raise SystemExit('Signing key does not match the approved identity.')
     register=json.loads((ROOT/'audit/file-register.json').read_text())
     entries=register['files']

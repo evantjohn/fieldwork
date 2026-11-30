@@ -1,38 +1,141 @@
-"""Meaningful fail-closed release invariants; all fixtures are temporary/invented."""
-import hashlib,json,subprocess,sys,tempfile,unittest
+"""Independent fail-closed workflows; every fixture is temporary and invented."""
+import hashlib,json,subprocess,sys,tempfile,unittest,contextlib,io
+from unittest.mock import patch
+from email.message import Message
+from urllib.parse import urlsplit
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from release_candidate import snapshot
-from release_gate import failures,REQUIRED
+from release_gate import failures,SHARED_REQUIRED,WORKFLOW_REQUIRED
+from verify_host import parse_options,main as verify_host
+from serve import response_headers
 
 class ReleaseGateTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.root=Path(self.temp.name)
         (self.root/'dist').mkdir();(self.root/'audit').mkdir()
         for path in ['dist/index.html','build_content.py','LICENSE','THIRD_PARTY_NOTICES.md']:(self.root/path).write_text('QA fixture')
-        self.frozen=snapshot(self.root);(self.root/'audit/release-candidate.json').write_text(json.dumps(self.frozen))
-        self.proof=self.root/'audit/proof.txt';self.proof.write_text('Synthetic QA evidence')
-        self.status={'candidate_sha256':self.frozen['candidate_sha256'],'gates':{name:{'status':'passed','candidate_sha256':self.frozen['candidate_sha256'],'evidence':{'path':'audit/proof.txt','sha256':hashlib.sha256(self.proof.read_bytes()).hexdigest()}} for name in REQUIRED}}
+        self.frozen=snapshot(self.root);self.candidate=self.frozen['candidate_sha256']
+        (self.root/'audit/release-candidate.json').write_text(json.dumps(self.frozen))
+        def record(name,workflow=None):
+            proof={'candidate_sha256':self.candidate,'workflow':workflow,'overall':'passed','credentials_sent':workflow=='protected_preview'}
+            path=self.root/'audit'/(str(workflow)+'-'+name+'.json');path.write_text(json.dumps(proof))
+            row={'status':'passed','candidate_sha256':self.candidate,'evidence':{'path':str(path.relative_to(self.root)),'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}}
+            if workflow:row['workflow']=workflow
+            if name=='owner_signing_identity':row['public_key_fingerprint']='SHA256:synthetic-owner-fixture'
+            return row
+        self.status={'schema':2,'candidate_sha256':self.candidate,'shared_checks':{n:record(n) for n in SHARED_REQUIRED},'workflows':{w:{'gates':{n:record(n,w) for n in names}} for w,names in WORKFLOW_REQUIRED.items()}}
         self.write_status()
     def tearDown(self):self.temp.cleanup()
     def write_status(self):(self.root/'audit/release-qa.json').write_text(json.dumps(self.status))
-    def test_complete_current_evidence_passes(self):self.assertEqual(failures(self.root),[])
-    def test_pending_unavailable_or_omitted_required_gate_blocks(self):
-        for value in ['pending','blocked','unavailable']:
-            self.status['gates']['iphone']['status']=value;self.write_status();self.assertTrue(any('iphone' in e for e in failures(self.root)))
-        del self.status['gates']['iphone'];self.write_status();self.assertTrue(any('iphone' in e for e in failures(self.root)))
+    def gates(self,workflow='public_website'):return self.status['workflows'][workflow]['gates']
+    def test_complete_current_evidence_passes_each_workflow(self):
+        for workflow in WORKFLOW_REQUIRED:self.assertEqual(failures(self.root,workflow),[],workflow)
+    def test_public_launch_does_not_require_preview_or_signed_archive(self):
+        self.status['workflows']['protected_preview']['gates']={}
+        self.status['workflows']['signed_archive']['gates']={};self.write_status()
+        self.assertEqual(failures(self.root),[])
+        self.assertTrue(failures(self.root,'protected_preview'));self.assertTrue(failures(self.root,'signed_archive'))
+    def test_optional_archive_is_independent_but_still_requires_approved_identity(self):
+        self.status['workflows']['public_website']['gates']={};self.status['workflows']['protected_preview']['gates']={};self.write_status()
+        self.assertEqual(failures(self.root,'signed_archive'),[])
+        self.gates('signed_archive')['owner_signing_identity']['status']='not_tested';self.write_status()
+        self.assertTrue(any('owner_signing_identity' in e for e in failures(self.root,'signed_archive')))
+    def test_archive_identity_requires_its_approved_public_key_fingerprint(self):
+        del self.gates('signed_archive')['owner_signing_identity']['public_key_fingerprint'];self.write_status()
+        self.assertTrue(any('fingerprint is missing' in e for e in failures(self.root,'signed_archive')))
+    def test_preview_is_independent_of_public_hardware_and_signing(self):
+        self.status['workflows']['public_website']['gates']={};self.status['workflows']['signed_archive']['gates']={};self.write_status()
+        self.assertEqual(failures(self.root,'protected_preview'),[])
+    def test_feedback_and_matrix_metadata_cannot_bypass_gates(self):
+        self.status['recommended_feedback']={'status':'failed'};self.status['support_matrix']={'required':[]};self.write_status();self.assertEqual(failures(self.root),[])
+        del self.gates()['iphone'];self.write_status();self.assertTrue(any('iphone' in e for e in failures(self.root)))
+    def test_approved_browser_and_spoken_reader_combinations_remain_required(self):
+        for name in ['desktop_chrome','desktop_firefox','actual_safari','iphone','ipad','android','voiceover_safari','talkback_chrome']:
+            self.gates()[name]['status']='not_tested';self.write_status()
+            self.assertTrue(any(name in error for error in failures(self.root)))
+            self.gates()[name]['status']='passed'
+    def test_pending_partial_failed_unavailable_or_omitted_blocks(self):
+        for value in ['not_tested','pending','partial','failed','blocked','unavailable']:
+            self.gates()['iphone']['status']=value;self.write_status();self.assertTrue(any('iphone' in e for e in failures(self.root)))
+        del self.gates()['iphone'];self.write_status();self.assertTrue(any('iphone' in e for e in failures(self.root)))
+    def test_shared_security_execution_and_progress_apply_to_every_workflow(self):
+        for name in SHARED_REQUIRED:
+            self.status['shared_checks'][name]['status']='failed';self.write_status()
+            for workflow in WORKFLOW_REQUIRED:self.assertTrue(any(name in e for e in failures(self.root,workflow)))
+            self.status['shared_checks'][name]['status']='passed'
+    def test_protected_report_or_credentials_cannot_satisfy_public_host(self):
+        self.gates()['public_host_privacy_integrity']=self.gates('protected_preview')['preview_host_privacy_integrity'];self.write_status()
+        self.assertTrue(any('workflow' in e or 'credential' in e for e in failures(self.root)))
+    def test_copying_workflow_label_does_not_turn_preview_host_proof_public(self):
+        row=dict(self.gates('protected_preview')['preview_host_privacy_integrity']);row['workflow']='public_website'
+        self.gates()['public_host_privacy_integrity']=row;self.write_status();self.assertTrue(any('host report' in e for e in failures(self.root)))
+    def test_public_report_with_credentials_is_rejected(self):
+        row=self.gates()['public_host_privacy_integrity'];p=self.root/row['evidence']['path'];report=json.loads(p.read_text());report['credentials_sent']=True;p.write_text(json.dumps(report));row['evidence']['sha256']=hashlib.sha256(p.read_bytes()).hexdigest();self.write_status()
+        self.assertTrue(any('credential-free' in e for e in failures(self.root)))
     def test_product_change_or_missing_input_blocks(self):
         (self.root/'dist/index.html').write_text('Changed');self.assertTrue(any('bytes changed' in e for e in failures(self.root)))
         (self.root/'LICENSE').unlink();self.assertTrue(any('incomplete' in e for e in failures(self.root)))
     def test_stale_candidate_and_modified_evidence_block(self):
-        self.status['gates']['keyboard']['candidate_sha256']='older';self.write_status();self.assertTrue(any('stale' in e for e in failures(self.root)))
-        self.proof.write_text('Changed proof');self.assertTrue(any('evidence changed' in e for e in failures(self.root)))
+        row=self.gates()['keyboard'];row['candidate_sha256']='older';self.write_status();self.assertTrue(any('stale' in e for e in failures(self.root)))
+        (self.root/row['evidence']['path']).write_text('Changed proof');self.assertTrue(any('evidence changed' in e for e in failures(self.root)))
     def test_evidence_cannot_escape_tree(self):
-        self.status['gates']['keyboard']['evidence']['path']='../private.txt';self.write_status();self.assertTrue(any('invalid evidence path' in e for e in failures(self.root)))
-    def test_actual_blocked_release_cannot_emit_archive_or_signature(self):
+        self.gates()['keyboard']['evidence']['path']='../private.txt';self.write_status();self.assertTrue(any('invalid evidence path' in e for e in failures(self.root)))
+    def test_legacy_flat_or_malformed_ledgers_do_not_silently_pass(self):
+        self.status={'schema':1,'gates':{}};self.write_status();self.assertTrue(any('schema' in e for e in failures(self.root)))
+        self.status={'schema':2,'workflows':[],'shared_checks':[]};self.write_status();self.assertTrue(failures(self.root))
+    def test_unknown_workflow_is_rejected(self):
+        with self.assertRaises(ValueError):failures(self.root,'unknown')
+    def test_actual_blocked_archive_cannot_emit_archive_or_signature(self):
         target=self.root/'must-not-exist'
         result=subprocess.run([sys.executable,str(ROOT/'scripts/build_release_bundle.py'),'--output',str(target)],capture_output=True,text=True)
         self.assertNotEqual(result.returncode,0);self.assertIn('RELEASE BLOCKED',result.stderr);self.assertFalse(target.exists())
+
+class HostModeTests(unittest.TestCase):
+    def test_public_is_default_and_has_no_auth_state(self):
+        args=parse_options(['--url','https://site.invalid']);self.assertEqual(args.workflow,'public_website');self.assertIsNone(args.storage_state)
+    def test_public_rejects_auth_state_before_any_network_or_file_access(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):parse_options(['--url','https://site.invalid','--storage-state','does-not-exist.json'])
+    def test_preview_accepts_explicit_operator_state(self):
+        args=parse_options(['--workflow','protected_preview','--url','https://qa.invalid','--storage-state','operator-state.json']);self.assertEqual(args.workflow,'protected_preview')
+    def test_preview_compatibility_default_is_not_public(self):
+        self.assertEqual(parse_options(['--url','https://qa.invalid'],default_workflow='protected_preview').workflow,'protected_preview')
+
+    def test_mock_anonymous_host_can_pass_without_preview_authentication(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output=Path(directory)/'report.json';cookies=[]
+            class Response:
+                code=200
+                def __init__(self,request):
+                    path=urlsplit(request.full_url).path;self.body=(ROOT/'dist'/path.lstrip('/')).read_bytes();self.headers=Message()
+                    for key,value in response_headers(path,(ROOT/'dist/_headers').read_text()).items():self.headers[key]=value
+                    self.headers['Content-Type']='application/wasm' if path.endswith('.wasm') else 'text/javascript' if path.endswith('.js') else 'application/octet-stream'
+                    cookies.append(request.get_header('Cookie'))
+                def read(self):return self.body
+                def close(self):pass
+            class Opener:
+                def open(self,request,timeout):return Response(request)
+            with patch('verify_host.build_opener',return_value=Opener()),contextlib.redirect_stdout(io.StringIO()):
+                verify_host(['--url','https://site.invalid','--output',str(output)])
+            report=json.loads(output.read_text());self.assertEqual(report['overall'],'passed');self.assertEqual(report['workflow'],'public_website');self.assertFalse(report['credentials_sent']);self.assertTrue(all(c is None for c in cookies))
+    def test_mock_access_wall_fails_anonymous_public_acceptance(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output=Path(directory)/'report.json'
+            class Response:
+                code=403;headers=Message()
+                def read(self):return b'<html>Cloudflare Access</html>'
+                def close(self):pass
+            class Opener:
+                def open(self,request,timeout):return Response()
+            with patch('verify_host.build_opener',return_value=Opener()),contextlib.redirect_stdout(io.StringIO()),self.assertRaises(SystemExit):
+                verify_host(['--url','https://site.invalid','--output',str(output)])
+            self.assertEqual(json.loads(output.read_text())['overall'],'failed')
+    def test_unavailable_mock_host_is_not_counted_as_pass_or_confirmed_product_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output=Path(directory)/'report.json'
+            with patch('verify_host.build_opener',side_effect=OSError('Synthetic unavailable network')),contextlib.redirect_stdout(io.StringIO()),self.assertRaises(SystemExit):
+                verify_host(['--url','https://site.invalid','--output',str(output)])
+            self.assertEqual(json.loads(output.read_text())['overall'],'not_tested')
 
 if __name__=='__main__':unittest.main()

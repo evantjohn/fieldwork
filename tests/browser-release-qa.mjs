@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 const engines=await import(process.env.FIELDWORK_PLAYWRIGHT_MODULE || 'playwright');
-const browser=await engines.chromium.launch({channel:'chrome',headless:true});
+const browserName=process.env.FIELDWORK_BROWSER||'chrome';
+const engine=browserName==='chrome'?engines.chromium:engines[browserName];
+const browser=await engine.launch({headless:true,...(browserName==='chrome'?{channel:'chrome'}:{}),...(process.env.FIELDWORK_BROWSER_PATH?{executablePath:process.env.FIELDWORK_BROWSER_PATH}:{})});
 const base=process.env.FIELDWORK_QA_URL || 'http://127.0.0.1:8000';
 const slowBase=process.env.FIELDWORK_SLOW_QA_URL || 'http://127.0.0.1:8001';
 const candidate=JSON.parse(await readFile('audit/release-candidate.json','utf8')).candidate_sha256;
@@ -33,6 +35,13 @@ try{
   assert.equal(await page.evaluate(()=>document.activeElement?.dataset.action),'run');
   await page.keyboard.press('Shift+Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),'code-editor');
   assert((await page.locator('#code-editor').getAttribute('aria-describedby')).includes('editor-shortcuts'));
+ });
+ await check('Escape then Tab explicitly focuses Run or Stop, independent of native button tab preferences',async(page,context)=>{
+  await page.goto(base+'/#lab');await page.locator('#code-editor').focus();
+  await page.evaluate(()=>{window.qaEscapedTab=false;document.addEventListener('keydown',e=>{if(e.key==='Tab'&&e.target.id==='code-editor')window.qaEscapedTab=e.defaultPrevented;});});
+  await page.keyboard.press('Escape');await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.dataset.action),'run');assert(await page.evaluate(()=>window.qaEscapedTab),'app must explicitly focus rather than rely on native Tab policy');
+  await context.route('**/runtime/pyodide.asm.wasm',async route=>{await new Promise(resolve=>setTimeout(resolve,1500));await route.continue().catch(()=>{});});
+  await page.locator('#code-editor').fill('print(42)');await page.locator('[data-action="run"]').click();await page.locator('#code-editor').focus();await page.keyboard.press('Escape');await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.dataset.action),'stop');await page.keyboard.press('Enter');await settle(page,'Stopped safely');
  });
  await check('keyboard-only first-time Python and SQL starting checks',async page=>{
   await page.goto(base+'/#today');assert.equal(await page.locator('[data-action="select-track"]').count(),0);
@@ -101,6 +110,6 @@ try{
 }finally{
  await browser.close();
  execFileSync('python3',['scripts/release_candidate.py']);
- await writeFile('audit/release-local-qa.json',JSON.stringify({date:new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),candidate_sha256:candidate,browser:'Chrome',scope:'Local preliminary QA; keyboard navigation uses keyboard events and scripted text entry. Live-region DOM checks are not actual screen-reader verification. Slow server uses 128 KiB/s per response and 250 ms/request; no real device or production host is claimed.',results},null,2)+'\n');
+ await writeFile(process.env.FIELDWORK_RELEASE_REPORT||'audit/release-local-qa.json',JSON.stringify({date:new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),candidate_sha256:candidate,browser:browserName,version:browser.version(),scope:'Local preliminary QA; keyboard navigation uses keyboard events and scripted text entry. Live-region DOM checks are not actual screen-reader verification. Slow server uses 128 KiB/s per response and 250 ms/request; no real device or production host is claimed.',results},null,2)+'\n');
 }
 if(results.some(r=>r.status!=='passed'))process.exitCode=1;

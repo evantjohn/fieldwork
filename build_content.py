@@ -119,9 +119,76 @@ code('f-optional','functions','A useful optional argument','Write above(waits, t
 predict('r-specific','reliability','Catch the right thing','What happens?','try:\n    result = 8 / 0\nexcept ValueError:\n    result = None\nprint(result)',['Prints None','Prints 0','Raises ZeroDivisionError'],2,'This operation raises ZeroDivisionError. except ValueError does not catch it. Catch the specific error you intend to handle, or guard the denominator.')
 code('io-lines','files','Read a small text file','Write nonempty_lines(path). Read the UTF-8 text file and return a list of stripped lines, excluding lines that become empty. The file lives in the browser virtual filesystem.','def nonempty_lines(path):\n    pass\n','def nonempty_lines(path):\n    with open(path, encoding="utf-8") as handle:\n        return [line.strip() for line in handle if line.strip()]',[('Strip and skip blanks',"nonempty_lines('/tmp/fieldwork_lines.txt') == ['ENT','Eyes']"),('Empty file',"nonempty_lines('/tmp/fieldwork_empty.txt') == []")],['A file handle can be iterated one line at a time.','Strip each line and keep it only when the stripped value is not empty.'],setup='with open("/tmp/fieldwork_lines.txt", "w", encoding="utf-8") as f:\n    f.write(" ENT \\n\\n Eyes\\n")\nwith open("/tmp/fieldwork_empty.txt", "w", encoding="utf-8") as f:\n    f.write("")')
 
+# Authored success explanations: describe the idea each coding task checks.
+explanations = {
+  "v-rate": "Dividing late by total gives the fraction that is late. Multiplying by 100 expresses it as a percentage: 60 / 240 × 100 is 25, without rounding.",
+  "v-convert": "The inputs are strings, so + would join their text. Converting each to an integer makes + add their numeric values.",
+  "v-label": "An f-string inserts the supplied name and week count into the requested text. The punctuation and spaces are part of the returned string.",
+  "v-clean": "strip removes surrounding whitespace and lower changes letter case. Neither operation removes spaces inside the name.",
+  "v-split": "Splitting on whitespace separates the label into words. The second item holds the lower-bound number as text; int converts it for arithmetic.",
+  "d-over": "A strict greater-than comparison excludes 18 itself. The function returns the comparison's Boolean result.",
+  "d-safe": "The zero-total case must be handled before division. Returning None distinguishes an undefined rate from a real zero rate.",
+  "d-eligibility": "The rule accepts either urgency or a wait over 18 weeks. or is true when at least one of those conditions is true.",
+  "d-debug": "Membership compares the supplied status with each allowed string. A bare non-empty string after or would be truthy regardless of the status.",
+  "d-classify": "The first matching branch decides the band. After weeks up to 6 have returned, the next branch only needs to test the upper limit of 18.",
+  "l-count": "The accumulator increases only for values strictly above the supplied threshold. Starting it at zero also makes an empty input return zero.",
+  "l-total": "The accumulator starts before the loop and adds each wait once. Returning after the loop includes every item, including none for an empty input.",
+  "l-filter": "Each qualifying wait is appended to a new list. Visiting the input in order preserves the order of the selected values.",
+  "l-debug": "A return inside the loop would stop after the first item. Returning after the loop lets every value contribute to the total.",
+  "l-first": "Returning from inside the matching branch stops at the first long wait. The final None is reached only when no value matches.",
+  "c-copy": "Combining the input list with a new one-item list creates a new list. The caller's original list is left unchanged.",
+  "c-lookup": "Dictionary get returns the stored total when the key exists and the supplied default when it does not. A missing specialty therefore gives zero without a KeyError.",
+  "c-group": "Each specialty is a dictionary key with a running total. Repeated specialties add to the same key instead of overwriting earlier counts.",
+  "c-unique": "A set keeps each provider only once. Repeated records therefore do not create repeated provider names in the result.",
+  "c-sort": "Sorting the names by their associated totals, in descending order, puts the largest totals first. Slicing then limits the returned names to n.",
+  "c-filter": "The condition tests the part field for each record. Keeping only Part_2 records excludes other pathway parts without changing the retained records.",
+  "f-mean": "The mean is the sum divided by the number of waits. An empty input has no mean here, so None avoids division by zero.",
+  "f-default": "Default arguments are created once when a function is defined. Using None and creating a list inside the function gives each omitted-list call its own list, while retaining an explicitly supplied list.",
+  "f-bands": "Checking the Gt prefix before reading the numeric band separates the relevant columns from other names. Comparing the parsed number includes bands beginning at 18 or above.",
+  "f-compose": "Count and total are computed from the same input, then used to build the summary. Guarding the mean when count is zero represents an undefined mean with None.",
+  "f-scope": "The calculation uses the supplied count parameter. Reading a global total instead would make the answer depend on unrelated state outside the function.",
+  "r-parse": "int converts valid integer text and raises ValueError for invalid integer text. Catching that specific error produces None for the expected failure case.",
+  "r-validate": "The contract allows only non-negative integers. Checking the exact type excludes Boolean values, which Python otherwise treats as a kind of integer.",
+  "r-test": "Testing both 18 and 19 checks the threshold boundary. These assertions distinguish a strict greater-than rule from one that incorrectly includes 18.",
+  "r-average": "A pooled rate divides the combined late count by the combined total. Averaging row rates directly would give small and large groups equal weight; a zero combined total has no defined rate.",
+  "io-json": "JSON parsing converts the text into Python values. The total is then read by its dictionary key rather than by a position in the original text.",
+  "io-csv": "DictReader uses the header names to identify each field. CSV values are text, so the total field must be converted before the values are summed.",
+  "io-write": "Opening with w writes the requested file, replacing existing content. The with block closes the handle, and UTF-8 makes the text encoding explicit.",
+  "io-roundtrip": "JSON serialisation produces text that can be decoded again. Sorting dictionary keys makes the output order reproducible across dictionaries with different insertion orders.",
+  "o-class": "Assigning total on self inside __init__ gives each counter its own state. Adding to one instance does not change another instance's total.",
+  "o-comp": "The condition selects waits above 18, and the expression doubles each selected value. The result is a new list in the input's order.",
+  "o-generator": "yield supplies a matching value when the generator is advanced. It can produce long waits one at a time rather than building the entire result list first.",
+  "o-zip": "zip pairs corresponding actual and predicted values. Each unequal pair contributes one to the mismatch count.",
+  "pd-filter": "The column comparison builds a Boolean mask. Indexing the DataFrame with that mask keeps only the rows whose pathway part is Part_2.",
+  "pd-group": "Removing the precomputed Total row avoids counting the summary as another specialty. Grouping and summing then combines the remaining records for each specialty.",
+  "pd-axis": "Selecting the two band columns limits what is added. Summing with axis=1 adds across those columns for each row rather than down the rows.",
+  "pd-missing": "isna identifies missing entries without treating zero as missing. Summing the Boolean mask counts those missing total values.",
+  "pd-rate": "Late counts and totals are summed within each specialty before division. This weights the rate by the actual totals; a specialty with a zero total receives None.",
+  "ml-accuracy": "Accuracy counts matching actual and predicted labels and divides by the number of examples. With no examples, the exercise returns None rather than claiming a measured accuracy.",
+  "ml-baseline": "Always predicting the most common binary label gets its count correct. Dividing that count by the number of labels gives the majority baseline's accuracy; empty input gives None.",
+  "ml-precision": "Precision divides true positives by all positive predictions. If there are no positive predictions, the denominator is zero and the exercise returns None.",
+  "ml-recall": "Recall divides true positives by all actual positives. It measures how many actual positives were found; if there are none, this exercise returns None.",
+  "ai-validate": "The dictionary check makes field access safe. The label, numeric type and range checks enforce the contract, with an exact numeric type check excluding Boolean confidence values.",
+  "ai-evaluate": "Pairwise matches give the correct count, and the input length gives the total. Accuracy is their ratio when examples exist, and None for an empty evaluation.",
+  "ai-normalise": "Trimming whitespace and lowercasing make the accepted labels consistent. Membership validation then returns only yes or no, with None for any other label.",
+  "ai-cost": "Each token count is multiplied by its own hypothetical per-million rate. Dividing their sum by one million converts the price units to a total cost.",
+  "v-format": "The .1% format converts a fraction to percentage text and displays one decimal place. This controls the returned string's representation, including its percent sign.",
+  "l-range": "range excludes its stop value, so stopping at n + 1 includes n. Starting the total at zero also handles n = 0 without adding any values.",
+  "l-enumerate": "enumerate provides each zero-based position alongside its value. Collecting the position, rather than the wait itself, returns where the long waits occur.",
+  "l-while": "The loop appends the current n and then decreases it. That change eventually makes n > 0 false, preventing an endless loop.",
+  "l-skip": "Checking for None before arithmetic avoids adding a missing value. continue skips that iteration while allowing a real zero to contribute normally.",
+  "c-slice": "A negative slice start counts back from the end and keeps the original order. Zero needs a separate case because -0 is 0, which would otherwise select the whole list.",
+  "c-tuple": "Unpacking gives each of the tuple's two values a name. The returned f-string uses those values in the requested sentence.",
+  "c-frequency": "Each status is a dictionary key whose count increases on every occurrence. A default of zero handles the first occurrence without a separate initialisation branch.",
+  "f-optional": "The default threshold is used only when the caller omits it. Comparing against the parameter allows both positional and keyword overrides to change the filter.",
+  "io-lines": "Iterating the file reads its lines, and strip removes surrounding whitespace. Keeping only non-empty stripped lines excludes blank lines; the with block closes the file."
+}
+
 # A small diagnostic spans core skills; it informs the recommendation without claiming retention.
 diag=['v-trace','d-edge','l-count','c-lookup','f-mean','r-test','io-json','pd-filter']
 for task in tasks:
+ if task['type'] in ('code', 'debug'):
+  task['explanation'] = explanations[task['id']]
  if task['type'] == 'parsons': task['acceptedOrders'] = [list(range(len(task['lines']))), [1, 0] + list(range(2, len(task['lines'])))]
  if task.get('packages') and 'pandas' in task['packages'] and not task['solution'].startswith('import pandas'):
   task['solution'] = 'import pandas as pd\n' + task['solution']

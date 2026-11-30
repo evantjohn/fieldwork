@@ -54,3 +54,7 @@ register. The public licence page links these notices and corresponding sources.
 No sql.js, contributed extension-functions.c, Java compiler or class library is
 shipped. Original SQL lessons and invented fixtures are Fieldwork contributions;
 that does not relicense SQLite or its compiled support.
+
+## Manrope UI font
+
+Manrope is self-hosted under SIL OFL-1.1. Upstream Google Fonts revision `83c62e30d87daa70216dab6b984d00d20d96d585`; exact shipped WOFF2 hash is recorded in the component register. [Full notice](dist/licenses/Manrope-OFL.txt). Existing DM Sans and Libre Caslon files and notices remain for compatibility; the Studio interface uses Manrope.
