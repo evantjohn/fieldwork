@@ -4,8 +4,7 @@ Fieldwork began as a way to turn programming concepts into regular, independent
 practice, using small challenges, feedback and later recall.
 
 **Working release candidate.** Python and a small SQL foundation run in the browser.
-Java is planned. The source repository is currently private and the QA preview is
-protected. Device, accessibility and final hosting acceptance remain open;
+Java is planned. The QA preview is protected. Device, accessibility and final hosting acceptance remain open;
 there is no public live application yet.
 
 ![Fieldwork Home with a clear starting action and grouped navigation](docs/images/home.png)
