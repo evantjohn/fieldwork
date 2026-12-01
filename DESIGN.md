@@ -1,5 +1,5 @@
 ---
-name: FieldWork Studio
+name: Fieldwork Studio
 description: A calm place to practise programming, with sage Pip and clear next steps.
 colors:
   primary: "#3d6450"
@@ -32,7 +32,7 @@ typography:
     fontSize: "1rem"
     lineHeight: 1.75
   code:
-    fontFamily: "ui-monospace, SFMono-Regular, Consolas, monospace"
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 rounded:
   control: "6px"
   surface: "12px"
@@ -59,18 +59,18 @@ components:
     rounded: "{rounded.surface}"
 ---
 
-# Design System: FieldWork Studio
+# Design System: Fieldwork Studio
 
 ## Overview
 
-The owner selected muted-sage Studio for the real application on 24 November
-2026. This supersedes earlier purple requirements and the unselected colour
-studies. The interface is welcoming, restrained and built around practising code.
+The application uses muted-sage Studio, chosen on 24 November 2026 in place of
+the earlier purple identity and the other colour studies. The interface is
+welcoming, restrained and built around practising code.
 Pip supplies personality; neutral reading surfaces give the learner room to think.
 Colour choices are design judgments, not claims about improved learning.
 
 The buildless application remains the implementation authority. Shared roles live
-in `dist/tokens.css`; `dist/studio.css` adapts existing components and routes.
+in `dist/tokens.css`; every component and route is styled in `dist/style.css`.
 Legacy variable names such as `--purple` are compatibility aliases for forest
 roles, not a second palette. Preserve content, routes, accessibility and execution
 security when extending this system.
@@ -102,10 +102,13 @@ container. Navigation wraps below 1150px. Below 760px it becomes a labelled menu
 with an inert background, contained scrolling, Escape dismissal and restored focus.
 The drawer starts below the 64px mobile header.
 
-Home is a platform-wide introduction with a compact heading, Pip, a concise
-explanation of the practice loop and one Get started action. A secondary Continue
-learning action uses actual saved work. No editor, assessment instructions or
-backup details appear on Home. Home, Get started and My learning share three
+Home is a platform-wide introduction with a compact heading, a concise
+explanation of the practice loop and one Get started action. Its one distinctive
+element is a read-only code sample; no editor. The sample is the code from the
+first Python exercise, read from the curriculum, on the code surface with Pip
+below it. It has no Run button and no window chrome. On phones it follows Get started, so the action
+stays on the first screen. A secondary Continue learning action uses actual saved
+work. No assessment instructions or backup details appear on Home. Home, Get started and My learning share three
 primary navigation destinations; learning tools sit in a dismissible disclosure.
 My learning retains the active language context and a language switch.
 

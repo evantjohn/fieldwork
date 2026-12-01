@@ -26,8 +26,6 @@ Pyodide is MPL-2.0 licensed. Its exact 0.28.3 source, build files and CPython pa
 | pytz | 2025.2 | MIT |
 | six | 1.17.0 | MIT |
 | IANA timezone data | 2024a and 2025b | Public domain for timezone data; see distribution notices |
-| DM Sans | google/fonts c30b221beb0c1da59d563feb91ec8656a1fa972a | OFL-1.1 |
-| Libre Caslon Display | google/fonts c30b221beb0c1da59d563feb91ec8656a1fa972a | OFL-1.1 |
 | Lucide icons, including Feather-derived glyphs | c55aab36b553a7de50a0050e7042fd7b2d64664e | ISC and MIT for the Feather-derived subset |
 
 ## Complete notices
@@ -57,4 +55,4 @@ that does not relicense SQLite or its compiled support.
 
 ## Manrope UI font
 
-Manrope is self-hosted under SIL OFL-1.1. Upstream Google Fonts revision `83c62e30d87daa70216dab6b984d00d20d96d585`; exact shipped WOFF2 hash is recorded in the component register. [Full notice](dist/licenses/Manrope-OFL.txt). Existing DM Sans and Libre Caslon files and notices remain for compatibility; the Studio interface uses Manrope.
+Manrope is self-hosted under SIL OFL-1.1. Upstream Google Fonts revision `83c62e30d87daa70216dab6b984d00d20d96d585`; exact shipped WOFF2 hash is recorded in the component register. [Full notice](dist/licenses/Manrope-OFL.txt).

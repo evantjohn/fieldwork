@@ -1,4 +1,4 @@
-/* FieldWork · muted-sage Studio. Shared semantic roles; original selectors use aliases. */
+/* Fieldwork: muted-sage Studio. Shared semantic roles; original selectors use aliases. */
 @font-face{font-family:Manrope;src:url('./fonts/Manrope-latin.woff2') format('woff2');font-style:normal;font-weight:200 800;font-display:swap}
 :root{
  --surface-canvas:#f6f5f2;--surface-paper:#fff;--surface-subtle:#eff1ec;
@@ -9,7 +9,7 @@
  --control-radius:6px;--surface-radius:12px;--control-height:48px;
  --space-xs:4px;--space-sm:8px;--space-md:16px;--space-lg:24px;--space-xl:32px;--space-2xl:48px;
  --type-title:2rem;--type-section:1.375rem;--type-body:1rem;--type-small:.875rem;
- --font-ui:Manrope,Arial,sans-serif;--font-code:ui-monospace,SFMono-Regular,Consolas,monospace;
+ --font-ui:Manrope,Arial,sans-serif;--font-code:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
  --bg:var(--surface-canvas);--paper:var(--surface-paper);--ink:var(--text-primary);--muted:var(--text-muted);
  --line:var(--border-default);--purple:var(--brand-action);--purple-dark:var(--brand-hover);--purple-pale:var(--brand-selected);
  --green:var(--success-ink);--green-pale:var(--success-surface);--text-secondary:var(--text-muted);--text-secondary-purple:var(--brand-hover);
