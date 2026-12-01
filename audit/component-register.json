@@ -1,11 +1,11 @@
 {
-  "review_date": "2026-11-23",
+  "review_date": "2026-11-24",
   "candidate": "Public source release candidate; application launch pending",
   "scope": "Known shipped files and build-source incorporated notices; not a symbol-level binary attribution proof or complete industry SBOM.",
   "components": [
     {
       "name": "Fieldwork original contributions",
-      "version": "public-content-review-2026-11-23",
+      "version": "local-entry-hierarchy-2026-11-24",
       "licence": "MIT (original contributions only)",
       "source": "Authored within this project; no old private Git history included",
       "notice_files": [
@@ -284,6 +284,18 @@
         "dist/licenses/Emscripten-5.0.1-dlmalloc.txt"
       ],
       "scope": "Compiled support in SQLite WASM; conservative notice inventory, not symbol-level proof"
+    },
+    {
+      "name": "Manrope",
+      "version": "Google Fonts WOFF2, SHA-256 8bd97e6bbbc1f602a8f791530eed1064c9a357d5731bbc76e3fc587fb068728f",
+      "licence": "SIL Open Font License 1.1",
+      "source": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&display=swap",
+      "upstream_commit": "83c62e30d87daa70216dab6b984d00d20d96d585",
+      "notice_files": [
+        "dist/licenses/Manrope-OFL.txt"
+      ],
+      "scope": "Self-hosted UI font; no remote browser font requests",
+      "note": "Exact Latin WOFF2 bytes reused from audited local Studio exploration; original upstream metadata and licence at https://raw.githubusercontent.com/google/fonts/83c62e30d87daa70216dab6b984d00d20d96d585/ofl/manrope/OFL.txt"
     }
   ],
   "development_tools": [
@@ -316,7 +328,17 @@
       "source": "https://github.com/microsoft/playwright/tree/v1.56.1/browser_patches",
       "notice_files": [],
       "scope": "Development-only browser environments; binaries and bundled upstream notices remain outside public source",
-      "note": "Playwright archives from cdn.playwright.dev, versions selected by Playwright 1.56.1 browsers.json. WebKit test build is not actual Safari."
+      "note": "Playwright archives from cdn.playwright.dev, versions selected by Playwright 1.56.1 browsers.json. WebKit test build is not actual Safari.",
+      "current_session": {
+        "date": "2026-11-24",
+        "chrome": "159.0.8154.13",
+        "actual_safari": "26.2 (21623.1.14.11.9)",
+        "firefox": "142.0.1, Playwright build 1495, macOS arm64 QA build",
+        "firefox_archive_source": "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1495/firefox-mac-arm64.zip",
+        "firefox_archive_sha256": "45a546ae453d465f388b4f35c29442a3cc4ae5e6514fc7f01eb1647b81626332",
+        "note": "Development-only temporary installation; archive CRC checked after the Node extractor stalled, then the same archive was extracted with the system unzip tool. No browser binaries/notices redistributed; no latest-stable-version claim.",
+        "os": "macOS 26.2 (25C56)"
+      }
     },
     {
       "name": "Wrangler",

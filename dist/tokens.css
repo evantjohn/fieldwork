@@ -1,0 +1,19 @@
+/* FieldWork · muted-sage Studio. Shared semantic roles; original selectors use aliases. */
+@font-face{font-family:Manrope;src:url('./fonts/Manrope-latin.woff2') format('woff2');font-style:normal;font-weight:200 800;font-display:swap}
+:root{
+ --surface-canvas:#f6f5f2;--surface-paper:#fff;--surface-subtle:#eff1ec;
+ --surface-code:#252a2e;--text-primary:#29332e;--text-muted:#606b64;--text-code:#f4f5f2;
+ --border-default:#d5d9d3;--brand-action:#3d6450;--brand-hover:#30513f;--brand-selected:#e6eee7;
+ --focus-ring:#a34e19;--success-ink:#274b35;--success-surface:#e9f2e6;
+ --warning-ink:#6c4b19;--warning-surface:#fbf1df;--error-ink:#813b30;--error-surface:#f9ece7;
+ --control-radius:6px;--surface-radius:12px;--control-height:48px;
+ --space-xs:4px;--space-sm:8px;--space-md:16px;--space-lg:24px;--space-xl:32px;--space-2xl:48px;
+ --type-title:2rem;--type-section:1.375rem;--type-body:1rem;--type-small:.875rem;
+ --font-ui:Manrope,Arial,sans-serif;--font-code:ui-monospace,SFMono-Regular,Consolas,monospace;
+ --bg:var(--surface-canvas);--paper:var(--surface-paper);--ink:var(--text-primary);--muted:var(--text-muted);
+ --line:var(--border-default);--purple:var(--brand-action);--purple-dark:var(--brand-hover);--purple-pale:var(--brand-selected);
+ --green:var(--success-ink);--green-pale:var(--success-surface);--text-secondary:var(--text-muted);--text-secondary-purple:var(--brand-hover);
+ --text-on-code:#b8c3bb;--sans:var(--font-ui);--display:var(--font-ui);--mono:var(--font-code);
+ font-size:16px;color-scheme:light;
+}
+:root[data-text-size=large]{font-size:19px}

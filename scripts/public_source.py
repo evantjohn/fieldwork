@@ -2,7 +2,7 @@
 from pathlib import Path, PurePosixPath
 import json,re,subprocess
 
-ROOT_FILES={'AGENTS.md','README.md','LICENSE','THIRD_PARTY_NOTICES.md','package.json','build_content.py','.gitignore'}
+ROOT_FILES={'AGENTS.md','DESIGN.md','README.md','LICENSE','THIRD_PARTY_NOTICES.md','package.json','build_content.py','.gitignore'}
 DOCS={'AI_ASSISTANCE.md','EXECUTION_ISOLATION.md','KNOWN_LIMITATIONS.md',
       'LANGUAGE_PLAN.md','PORTFOLIO_CASE_STUDY.md','PROGRESS_AND_TRACKS.md',
       'RELEASE_CHECKLIST.md','SQL_RUNTIME_AUDIT.md','STARTUP_PERFORMANCE.md','TESTING.md'}
@@ -25,7 +25,7 @@ def is_public_path(value):
         return (len(path.parts)==2 and path.name in DOCS) or (len(path.parts)==3 and path.parts[1]=='images' and path.name in IMAGES)
     if base=='audit':
         return (len(path.parts)==2 and path.name in AUDITS) or (len(path.parts)>=3 and path.parts[1] in {'upstream','tooling'})
-    if base=='dist':return path.suffix in {'.html','.js','.css','.md','.csv','.txt','.json','.ttf','.wasm','.zip','.whl','.svg'} or path.name=='_headers'
+    if base=='dist':return path.suffix in {'.html','.js','.css','.md','.csv','.txt','.json','.ttf','.woff2','.wasm','.zip','.whl','.svg'} or path.name=='_headers'
     if base=='scripts':return len(path.parts)==2 and path.suffix in {'.py','.mjs'}
     if base=='tests':return path.suffix in {'.py','.mjs'} or (len(path.parts)==3 and path.parts[1]=='fixtures' and path.name in {'QA-legacy-python-v1.json','QA-sql-v2.json'})
     return False

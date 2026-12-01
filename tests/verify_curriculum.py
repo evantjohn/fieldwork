@@ -8,6 +8,7 @@ tasks = json.loads(content.split('export const TASKS = ',1)[1].split(';\nexport 
 checked = 0
 for task in tasks:
     if task['type'] in ('code', 'debug'):
+        assert task.get('explanation', '').strip(), (task['id'], 'Missing authored success explanation')
         namespace = {'__name__': '__main__'}
         exec(task.get('setup', ''), namespace)
         exec(compile(task['solution'], task['id'], 'exec'), namespace)

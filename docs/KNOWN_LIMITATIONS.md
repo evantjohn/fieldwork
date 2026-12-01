@@ -3,12 +3,33 @@
 Fieldwork is a working release candidate, not a completed public launch. Python
 has 75 exercises; SQL is a nine-query foundation; Java is planned.
 
+- **Release workflows are separate.** Public website launch does not require a
+  signed ZIP or preview-login restrictions. Protected staging and the optional
+  signed archive have their own checks. Prospective-learner orientation is
+  recommended feedback, not a blocker. The support matrix was approved on 24 November 2026; the ledger records its
+  desktop browser and named VoiceOver/Safari and TalkBack/Chrome combinations.
+- **Studio integration is local.** The chosen sage interface and separated entry journeys have local Chrome/Firefox evidence in the verification summary. Earlier native Safari and host evidence does not certify the revised interface. No deployment was performed.
 - **Acceptance is incomplete.** Actual Safari, physical iPhone/iPad/Android, spoken
   screen-reader journeys, remaining host/privacy/cache acceptance and final clean
   end-to-end acceptance are still required. Playwright WebKit is not actual Safari.
-- **SQL accessibility label.** The shared SQL exercise textarea currently has the
-  accessible name “Python code editor.” SQL Playground has the correct name.
-  Correct the exercise label and repeat affected QA before launch.
+- **Accessibility acceptance remains open.** The local Home/workspace repairs fix
+  the reported SQL editor name, focus, contrast and selected-answer defects.
+  Automated Chrome/Firefox keyboard and Chrome forced-colour/semantic checks do not replace
+  spoken screen-reader or physical-device acceptance.
+- **Playground accessibility repairs require final acceptance.** The Python
+  Playground editor name and both Playground shortcut-text contrasts were repaired
+  locally on 24 November 2026. Chrome checks cover all 70 code/debug exercise
+  editors plus both Playgrounds, at desktop and mobile widths. These do not replace
+  actual spoken screen-reader or physical-device acceptance.
+- **Actual Safari acceptance is partial.** Native Safari 26.2 (21623.1.14.11.9) checks on the earlier keyboard-corrected candidate passed
+  Python coding checks including pandas, all four SQL starting queries, editor
+  Escape/Tab focus and SQL backup export. The first two Python prediction questions
+  were tested only on an earlier fingerprint. Import/restore acceptance remains
+  incomplete: native automation stopped responding in the file picker. This is an
+  incomplete check, not an established application failure. Safari WebDriver session
+  creation is blocked because Allow remote automation is disabled; no security
+  setting was changed. Earlier Stop/timeout Safari results are historical, not a
+  new current-candidate pass.
 - **Python preparation takes time.** Historical local Firefox measurements recorded
   pandas first use at 16.90 seconds and repeat median at 16.47 seconds. Fresh
   interpreters preserve isolation but retain startup cost. Stop remains available

@@ -428,5 +428,13 @@
     "sha256": "0613408568889f5739e5ae252b722a2659c02002839ad970a63dc5e9174b27cf",
     "status": "retrieved",
     "retrieved": "2026-11-12"
+  },
+  {
+    "component": "Manrope Latin WOFF2",
+    "url": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&display=swap",
+    "path": "dist/fonts/Manrope-latin.woff2",
+    "status": "retrieved",
+    "sha256": "8bd97e6bbbc1f602a8f791530eed1064c9a357d5731bbc76e3fc587fb068728f",
+    "note": "Retrieved for the audited local Studio studies on24November2026, promoted byte-for-byte without a new download; upstream licence/source revision is in component-register.json."
   }
 ]

@@ -1,61 +1,174 @@
 {
-  "schema": 1,
-  "date": "2026-11-23",
-  "candidate_sha256": "6cce444e4992e04b5eed1a613292343dd3d167aa192b2832b2d7aa0404903979",
+  "schema": 2,
+  "date": "2026-11-24",
+  "candidate_sha256": "e7316c12092ffc4ebe2021e834808f47c7d658ee7c5a383312bb50c4d9a2e74e",
   "scope_frozen": true,
   "final_bundle_created": false,
-  "gates": {
-    "actual_safari": {
-      "status": "pending",
-      "reason": "Actual Safari acceptance has not been completed."
+  "shared_checks": {
+    "execution_security": {
+      "status": "passed",
+      "candidate_sha256": "e7316c12092ffc4ebe2021e834808f47c7d658ee7c5a383312bb50c4d9a2e74e",
+      "evidence": {
+        "path": "audit/VERIFICATION_RESULTS.md",
+        "sha256": "2fc0e4095a169e88cf0e4fcde2b311350731f02a387b17ab592c6c62f6e3f730"
+      },
+      "reason": "Current-candidate local regression and reviewed distribution evidence, 24 November 2026; not a device, spoken-reader or hosted pass."
     },
-    "iphone": {
-      "status": "pending",
-      "reason": "Physical iPhone acceptance has not been completed."
+    "python_sql_execution": {
+      "status": "passed",
+      "candidate_sha256": "e7316c12092ffc4ebe2021e834808f47c7d658ee7c5a383312bb50c4d9a2e74e",
+      "evidence": {
+        "path": "audit/VERIFICATION_RESULTS.md",
+        "sha256": "2fc0e4095a169e88cf0e4fcde2b311350731f02a387b17ab592c6c62f6e3f730"
+      },
+      "reason": "Current-candidate local regression and reviewed distribution evidence, 24 November 2026; not a device, spoken-reader or hosted pass."
     },
-    "ipad": {
-      "status": "pending",
-      "reason": "Physical iPad acceptance has not been completed."
+    "progress_migration_restore": {
+      "status": "passed",
+      "candidate_sha256": "e7316c12092ffc4ebe2021e834808f47c7d658ee7c5a383312bb50c4d9a2e74e",
+      "evidence": {
+        "path": "audit/VERIFICATION_RESULTS.md",
+        "sha256": "2fc0e4095a169e88cf0e4fcde2b311350731f02a387b17ab592c6c62f6e3f730"
+      },
+      "reason": "Current-candidate local regression and reviewed distribution evidence, 24 November 2026; not a device, spoken-reader or hosted pass."
     },
-    "android": {
-      "status": "pending",
-      "reason": "Physical Android acceptance has not been completed."
-    },
-    "keyboard": {
-      "status": "partial",
-      "reason": "Automated keyboard journeys exist; complete manual acceptance remains open."
-    },
-    "screen_reader": {
-      "status": "pending",
-      "reason": "Actual spoken screen-reader journeys have not been completed."
-    },
-    "network_recovery": {
-      "status": "partial",
-      "reason": "Local recovery tests exist; physical-device acceptance remains open."
-    },
-    "private_preview": {
-      "status": "pending",
-      "reason": "Documentation-corrected candidate has not been deployed and verified."
-    },
-    "preview_headers_privacy_integrity": {
-      "status": "pending",
-      "reason": "Final host privacy, headers, cache and integrity acceptance is incomplete."
-    },
-    "clean_acceptance": {
-      "status": "pending",
-      "reason": "Final clean end-to-end acceptance for this candidate remains open."
-    },
-    "owner_signing_identity": {
-      "status": "pending",
-      "reason": "Release-signing identity is not selected; no signed bundle created."
+    "distribution_review": {
+      "status": "passed",
+      "candidate_sha256": "e7316c12092ffc4ebe2021e834808f47c7d658ee7c5a383312bb50c4d9a2e74e",
+      "evidence": {
+        "path": "audit/VERIFICATION_RESULTS.md",
+        "sha256": "2fc0e4095a169e88cf0e4fcde2b311350731f02a387b17ab592c6c62f6e3f730"
+      },
+      "reason": "Current-candidate local regression and reviewed distribution evidence, 24 November 2026; not a device, spoken-reader or hosted pass."
     },
     "known_limitations": {
       "status": "passed",
-      "candidate_sha256": "6cce444e4992e04b5eed1a613292343dd3d167aa192b2832b2d7aa0404903979",
+      "candidate_sha256": "e7316c12092ffc4ebe2021e834808f47c7d658ee7c5a383312bb50c4d9a2e74e",
       "evidence": {
         "path": "docs/KNOWN_LIMITATIONS.md",
-        "sha256": "16f70d0400c4d32877895cfb64dde8463914af9c39589fcec6d7ad7e811fe0b5"
+        "sha256": "8178e131e4f675fa95565bb9973df332039fe4327049f68edb2194092fce0ca6"
       }
     }
+  },
+  "workflows": {
+    "public_website": {
+      "purpose": "Free anonymous static website; no preview login or signed ZIP prerequisite.",
+      "gates": {
+        "actual_safari": {
+          "status": "partial",
+          "reason": "Actual Safari 26.2 native current-candidate Python/pandas, SQL starting queries, editor focus and backup export passed. Import/restore incomplete after native automation timed out; WebDriver remote automation disabled.",
+          "workflow": "public_website"
+        },
+        "iphone": {
+          "status": "not_tested",
+          "reason": "Physical iPhone acceptance has not been completed.",
+          "workflow": "public_website"
+        },
+        "ipad": {
+          "status": "not_tested",
+          "reason": "Physical iPad acceptance has not been completed.",
+          "workflow": "public_website"
+        },
+        "android": {
+          "status": "not_tested",
+          "reason": "Physical Android acceptance has not been completed.",
+          "workflow": "public_website"
+        },
+        "keyboard": {
+          "status": "partial",
+          "reason": "Chrome/Firefox scripted first-time and editor journeys passed; native Safari SQL and editor focus observed. Full human keyboard acceptance remains open.",
+          "workflow": "public_website"
+        },
+        "network_recovery": {
+          "status": "partial",
+          "reason": "Current Chrome/Firefox interrupted loading, interpreter failure, refresh and throttled cancellation passed locally; physical-device coverage remains open.",
+          "workflow": "public_website"
+        },
+        "clean_acceptance": {
+          "status": "not_tested",
+          "reason": "Final clean end-to-end acceptance for this candidate remains open.",
+          "workflow": "public_website"
+        },
+        "public_host_privacy_integrity": {
+          "status": "not_tested",
+          "reason": "Anonymous public-host privacy, headers, CSP/CORS, cache and asset integrity have not been verified for this candidate.",
+          "workflow": "public_website"
+        },
+        "desktop_chrome": {
+          "status": "passed",
+          "workflow": "public_website",
+          "reason": "Chrome 159.0.8154.13: 15 focused, 9 UX, 9 keyboard/recovery and 22 isolation/visitor groups passed.",
+          "candidate_sha256": "e7316c12092ffc4ebe2021e834808f47c7d658ee7c5a383312bb50c4d9a2e74e",
+          "evidence": {
+            "path": "audit/VERIFICATION_RESULTS.md",
+            "sha256": "2fc0e4095a169e88cf0e4fcde2b311350731f02a387b17ab592c6c62f6e3f730"
+          }
+        },
+        "desktop_firefox": {
+          "status": "passed",
+          "workflow": "public_website",
+          "reason": "Firefox 142.0.1 build 1495: 9 UX, 9 keyboard/recovery and 22 isolation/visitor groups passed; exact installed QA build, not a latest-version claim.",
+          "candidate_sha256": "e7316c12092ffc4ebe2021e834808f47c7d658ee7c5a383312bb50c4d9a2e74e",
+          "evidence": {
+            "path": "audit/VERIFICATION_RESULTS.md",
+            "sha256": "2fc0e4095a169e88cf0e4fcde2b311350731f02a387b17ab592c6c62f6e3f730"
+          }
+        },
+        "voiceover_safari": {
+          "status": "not_tested",
+          "workflow": "public_website",
+          "reason": "Approved VoiceOver + Safari spoken journey on one Apple device has not been performed."
+        },
+        "talkback_chrome": {
+          "status": "not_tested",
+          "workflow": "public_website",
+          "reason": "Approved TalkBack + Chrome spoken journey on physical Android has not been performed."
+        }
+      }
+    },
+    "protected_preview": {
+      "purpose": "Owner-authorized protected staging only; access restrictions do not apply to public launch.",
+      "gates": {
+        "protected_access": {
+          "status": "not_tested",
+          "reason": "Local interface-corrected candidate has not been deployed and verified.",
+          "workflow": "protected_preview"
+        },
+        "preview_host_privacy_integrity": {
+          "status": "not_tested",
+          "reason": "Final host privacy, headers, cache and integrity acceptance is incomplete.",
+          "workflow": "protected_preview"
+        },
+        "preview_acceptance": {
+          "status": "not_tested",
+          "reason": "Authenticated preview acceptance of this candidate has not been completed.",
+          "workflow": "protected_preview"
+        }
+      }
+    },
+    "signed_archive": {
+      "optional": true,
+      "purpose": "Optional signed downloadable artifact; no public hosting or preview prerequisite.",
+      "gates": {
+        "owner_signing_identity": {
+          "status": "not_tested",
+          "reason": "Release-signing identity is not selected; no signed bundle created.",
+          "workflow": "signed_archive"
+        }
+      }
+    }
+  },
+  "recommended_feedback": {
+    "prospective_learner_orientation": {
+      "status": "not_tested",
+      "blocking": false,
+      "reason": "Recommended navigation/error-recovery feedback, not a launch gate or evidence of learning effectiveness."
+    }
+  },
+  "support_matrix": {
+    "status": "approved",
+    "approval_date": "2026-11-24",
+    "policy": "docs/RELEASE_CHECKLIST.md",
+    "note": "Owner approved the documented matrix; NVDA/Firefox and additional versions remain recommended follow-up, not required gates."
   }
 }

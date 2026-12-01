@@ -7,7 +7,7 @@ practice, using small challenges, feedback and later recall.
 Java is planned. The QA preview is protected. Device, accessibility and final hosting acceptance remain open;
 there is no public live application yet.
 
-![Fieldwork Home with a clear starting action and grouped navigation](docs/images/home.png)
+![FieldWork introduction with a clear Get started action and light navigation](docs/images/home.png)
 
 [Product case study](docs/PORTFOLIO_CASE_STUDY.md) ·
 [AI-assisted development](docs/AI_ASSISTANCE.md) ·
@@ -74,6 +74,11 @@ python3 -m unittest discover -s tests -p 'test_release*.py'
 
 See [testing](docs/TESTING.md) for optional browser checks and the distinction
 between automated results and outstanding manual acceptance.
+
+Website launch, protected-preview QA and an optional signed downloadable archive
+have [separate release workflows](docs/RELEASE_CHECKLIST.md). Public learners need
+no account or signed ZIP. Prospective-learner orientation is recommended feedback;
+the browser/device/screen-reader matrix was approved on 24 November 2026.
 
 ## Architecture
 

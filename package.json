@@ -14,6 +14,8 @@
     "check:release-gates": "python3 scripts/release_gate.py",
     "test:ux": "node tests/browser-ux.mjs",
     "test:ux:browsers": "node tests/browser-ux-matrix.mjs",
-    "check:public": "python3 scripts/public_source.py"
+    "check:public": "python3 scripts/public_source.py",
+    "check:preview-gates": "python3 scripts/release_gate.py --workflow protected_preview",
+    "check:archive-gates": "python3 scripts/release_gate.py --workflow signed_archive"
   }
 }

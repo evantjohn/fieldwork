@@ -20,20 +20,20 @@ async function route(page,path){await page.goto(base+'/#'+path);await page.locat
 async function home(page){assert.equal(await page.locator('.sidebar nav[aria-label="Main navigation"] [aria-current="page"] strong').textContent(),'Home');}
 try{
  for(const viewport of [{width:1366,height:768},{width:1440,height:900},{width:390,height:844},{width:320,height:740}])await check(`first visit at ${viewport.width}×${viewport.height}: clear Home, visible action and separate Pip`,async page=>{
-  await page.goto(base);await page.locator('.main-cta').waitFor();await page.evaluate(()=>document.fonts.ready);await home(page);
-  assert.equal(await page.locator('h1').textContent(),'Build confidence writing code.');
-  assert.deepEqual(await page.locator('nav[aria-label="Main navigation"] strong').allTextContents(),['Home','Chapters','Projects','Playground','Notes']);
-  const box=await page.locator('.main-cta').boundingBox();assert(box.y+box.height<=viewport.height,'first action must fit without scrolling: bottom '+Math.ceil(box.y+box.height));
+  await page.goto(base);await page.locator('.welcome-actions a[href="#start"]').waitFor();await page.evaluate(()=>document.fonts.ready);await home(page);
+  assert.equal(await page.locator('h1').textContent(),'Learn to write code.Build understanding that stays.');
+  assert.deepEqual(await page.locator('nav[aria-label="Main navigation"] strong').allTextContents(),['Home','Get started','My learning']);
+  const box=await page.locator('.welcome-actions a[href="#start"]').boundingBox();assert(box.y+box.height<=viewport.height,'first action must fit without scrolling: bottom '+Math.ceil(box.y+box.height));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no horizontal overflow');
-  const speech=await page.locator('.home-intro .pip-introduction').boundingBox(),pip=await page.locator('.home-intro .pip-hero').boundingBox();if(speech)assert(speech.y+speech.height<=pip.y,'speech and Pip must not overlap');
+  assert.equal(await page.locator('#code-editor').count(),0);assert.equal(await page.locator('[data-action="diagnostic"]').count(),0);
   assert.equal(await page.locator('.stats-row').count(),0);
   if(process.env.FIELDWORK_UX_SCREENSHOTS)await page.screenshot({path:process.env.FIELDWORK_UX_SCREENSHOTS+'-'+viewport.width+'.png',fullPage:true});
  },viewport);
  await check('legacy bookmarks resolve to consistent destination names',async page=>{
-  for(const [old,name,title] of [['today','home','Build confidence writing code.'],['journey','chapters','Chapters'],['lab','playground','Playground'],['project','projects','Projects'],['research','about','How Fieldwork works']]){
+  for(const [old,name,title] of [['today','learning','My learning'],['journey','chapters','Chapters'],['lab','playground','Playground'],['project','projects','Projects'],['research','about','How Fieldwork works']]){
    await route(page,old);assert.equal(new URL(page.url()).hash,'#'+name);assert.equal(await page.locator('main h1').textContent(),title);
   }
-  await route(page,'main');await page.reload();await page.locator('#home-title').waitFor();await home(page);
+  await route(page,'main');await page.reload();await page.locator('#welcome-title').waitFor();await home(page);
  });
  await check('chapter context, reflection save and stable returning Home',async page=>{
   await route(page,'chapter/values');
@@ -44,12 +44,12 @@ try{
   await page.locator(`[data-action="choice"][data-value="${correct}"]`).click();await page.locator('[data-action="check-choice"]').click();
   await page.locator('.activity-reflection summary').click();await page.locator('#reflection-text').fill('QA ONLY — I tracked the value after each line.');await page.locator('[data-action="complete"]').click();
   await route(page,'notes');assert((await page.locator('main').textContent()).includes('QA ONLY — I tracked the value after each line.'));
-  await route(page,'home');await home(page);assert.equal(await page.locator('h1').textContent(),'Your Python practice.');
-  await page.locator('.main-cta[data-action="daily"]').click();assert.equal((await page.locator('.activity-exit').textContent()).trim(),'Exit to Home');assert.equal(await page.locator('.sidebar').count(),0);assert((await page.locator('.activity-position').textContent()).includes('Python · Daily practice'));
+  await route(page,'learning');assert.equal(await page.locator('h1').textContent(),'My learning');
+  await page.locator('.main-cta[data-action="daily"]').click();assert.equal((await page.locator('.activity-exit').textContent()).trim(),'Exit to My learning');assert.equal(await page.locator('.sidebar').count(),0);assert((await page.locator('.activity-position').textContent()).includes('Python · Daily practice'));
  });
  await check('track-specific scope, backup ownership and planned Java',async page=>{
   await route(page,'tracks');assert.equal(await page.locator('[data-action="select-track"][data-id="java"]').count(),0);
-  await page.locator('[data-action="select-track"][data-id="sql"]').click();await page.locator('#home-title').waitFor();await home(page);
+  await page.locator('[data-action="select-track"][data-id="sql"]').click();await page.locator('#home-title').waitFor();assert.equal(await page.locator('h1').textContent(),'My learning');
   assert((await page.locator('.track-summary').textContent()).includes('9 foundation queries'));
   const scope=await page.locator('.home-flow').textContent();assert(scope.includes('one library-report mission'));assert(!scope.includes('six'));
   await route(page,'settings');assert((await page.locator('main').textContent()).includes('Import replaces only SQL data'));
@@ -64,11 +64,11 @@ try{
   await page.locator('.progress-explainer summary').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('.progress-explainer').getAttribute('open'),'');
  });
  await check('mobile menu and larger text preserve destination and layout',async page=>{
-  await route(page,'home');await page.locator('[data-action="nav"]').click();await page.locator('nav[aria-label="Main navigation"] a[href="#chapters"]').click();await page.waitForFunction(()=>document.querySelector('main h1')?.textContent==='Chapters');
+  await route(page,'learning');await page.locator('[data-action="nav"]').click();await page.locator('.platform-tools>summary').click();await page.locator('.platform-tools a[href="#chapters"]').click();await page.waitForFunction(()=>document.querySelector('main h1')?.textContent==='Chapters');
   assert.equal(await page.locator('main h1').textContent(),'Chapters');assert.equal(await page.locator('[data-action="nav"]').getAttribute('aria-expanded'),'false');
   await page.locator('[data-action="text-size"]').click();assert.equal(await page.locator('html').getAttribute('data-text-size'),'large');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  await route(page,'home');await page.locator('.quiet-link[data-action="daily"]').click();await page.locator('.activity-exit').waitFor();assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.equal(await page.locator('.activity-exit').getAttribute('aria-label'),'Exit to Home');
+  await route(page,'start/python');await page.locator('[data-action="basics"]').click();await page.locator('.activity-exit').waitFor();assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.equal(await page.locator('.activity-exit').getAttribute('aria-label'),'Back to Get started');
  },{width:390,height:844});
 }finally{
  await browser.close();

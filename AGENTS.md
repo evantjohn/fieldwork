@@ -10,8 +10,14 @@ has 75 Python exercises and nine SQL foundation queries. Java remains planned.
   requirements. Do not introduce accounts, paid APIs, server execution or AI tutoring.
 - Limit release work to demonstrated defects, QA and documentation. No new lessons,
   runtime upgrades or tracks before the existing release gates are completed.
-- Preserve the cream, purple and sage design, Pip's existing artwork and the focused
-  one-question flow. Preserve diagnostics, practice, hints, checks, tracing and notes.
+- Preserve Pip's silhouette, expressive face, green leaf and coding character, plus
+  the focused one-question flow. Purple is no longer mandatory, including on Pip;
+  the latest owner brief supersedes earlier purple-preservation instructions.
+  The owner authorised substantial isolated visual exploration on 24 November 2026;
+  layout, typography, surfaces, colour balance and navigation are open to change.
+  The owner has now chosen muted-sage Studio for local application integration.
+  Preserve diagnostics, practice, hints, checks, tracing and notes. Keep release
+  policy work paused; do not push or deploy.
 - Keep progress, drafts, reviews and milestones separate by language. Preserve
   exercise IDs and explicit legacy Python migration. Regenerate Python lessons with
   `build_content.py`; do not patch generated curriculum alone.
@@ -23,8 +29,15 @@ has 75 Python exercises and nine SQL foundation queries. Java remains planned.
 Run the commands in `docs/TESTING.md`. Refreeze product bytes after a demonstrated
 release fix and repeat affected checks. Record dates, versions and unavailable checks
 accurately. WebKit is not actual Safari; emulation and semantic checks do not replace
-physical devices or spoken screen-reader journeys. Do not create a final signed
-bundle while required gates are incomplete.
+physical devices or spoken screen-reader journeys. Use the independent public_website,
+protected_preview and optional signed_archive workflows in the release checklist.
+Website launch needs its website checks, not preview access restrictions or signing.
+Archive creation needs shared product checks and approved signing identity, not
+website/preview acceptance. Do not bypass the selected workflow's incomplete gates.
+Prospective-learner orientation is recommended feedback, not a launch blocker.
+The documented support matrix was approved on 24 November 2026. Apply its Chrome,
+Firefox, actual Mac Safari, physical-device and VoiceOver/Safari + TalkBack/Chrome
+coverage. Do not expand requirements without explaining a concrete need.
 
 Use `scripts/public_source.py` to check publication scope. Keep owner working notes,
 raw QA output, account/deployment settings, credentials and real learner data out of
