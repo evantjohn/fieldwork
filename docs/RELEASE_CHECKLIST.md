@@ -29,12 +29,12 @@ In addition to shared checks, the current launch requirements remain:
 - [ ] Final **anonymous public-host** security headers, sandbox behaviour, privacy,
   CSP/CORS, MIME, cache and deployed asset-integrity verification.
 - [ ] Clean final Python/SQL journey including migration, backups and restoration
-  on that host. No learner login, paid API or owner credentials may be required.
+  on that host. No learner login, paid API or private credentials may be required.
 
-A signed ZIP, owner signing key, protected-preview login or an empty production
+A signed ZIP, signing key, protected-preview login or an empty production
 address is **not** a public website launch prerequisite. The public-host check must
 succeed without stored authentication. QA-preview protection must not become a
-learner sign-in requirement. Deployment still needs separate owner authorization.
+learner sign-in requirement. Deploying is still a separate decision.
 
 Host check: `python3 scripts/verify_host.py --workflow public_website --url <public-origin>`.
 The tool rejects `--storage-state` in this mode. Review the resulting report and
@@ -52,7 +52,7 @@ This checks shared product evidence plus:
 - [ ] Authenticated preview acceptance of both tracks and data recovery.
 
 Protect a new preview before app upload and verify protection again afterwards.
-Only this staging workflow uses Access denial and the owner-approved vendor-only
+Only this staging workflow uses Access denial and the agreed vendor-only
 exception. An optional empty-production probe applies only when the deployment
 plan explicitly leaves that address empty; it is never a public-site acceptance test.
 
@@ -65,7 +65,7 @@ A preview can be QA-ready while final website device/human acceptance is incompl
 ## 3. Optional signed downloadable archive
 
 Run `python3 scripts/release_gate.py --workflow signed_archive`.
-This checks shared product evidence plus current owner signing-identity approval.
+This checks shared product evidence plus a current approved signing identity.
 The archive builder separately validates file hashes, notices/publication scope,
 the supplied key fingerprint, checksum creation and signature creation.
 
@@ -82,16 +82,16 @@ trying a question, recovering from an error and finding the next practice. Recor
 actual problems and avoid effectiveness claims. It is not a launch gate. A concrete
 security/accessibility/data-loss defect found during feedback still needs attention.
 
-## Approved support matrix — owner approval, 24 November 2026
+## Support matrix, agreed 24 November 2026
 
-The owner approved this proportionate test depth. Website gates now explicitly
-record desktop Chrome/Firefox and the two approved spoken-reader combinations,
+This is the agreed test depth. Website gates explicitly record desktop
+Chrome/Firefox and the two agreed spoken-reader combinations,
 alongside actual Mac Safari and the three existing physical-device checks. NVDA
 and additional versions remain recommended follow-up. Record the exact tested
 versions/OS/date; do not infer latest-version or older-version support from one
 installed QA build.
 
-| Approved environment/depth | Existing evidence | Outstanding for current candidate |
+| Agreed environment/depth | Existing evidence | Outstanding for current candidate |
 | --- | --- | --- |
 | Desktop Chrome: full core/automated regression | Local entry revision: Chrome 159.0.8154.34 has 16 UI, nine UX, 22 execution/visitor and nine entry groups PASS; earlier keyboard/recovery evidence is historical | Human keyboard journey and final anonymous host acceptance |
 | Desktop Firefox: core-flow smoke, Python/pandas and recovery | Pinned Firefox 142.0.1 build 1495: Nine current entry journeys PASS; earlier Studio UI and full runtime/recovery evidence is historical | Final anonymous host acceptance; tested build is not a latest-version claim |
@@ -106,13 +106,13 @@ installed QA build.
 Playwright WebKit is useful engineering coverage, not actual Safari or hardware.
 Bundled Chromium is additional engine coverage, not another physical-device gate;
 its cached local installation failed to launch. Further changes to test depth or
-required combinations need an explanation and owner review.
+required combinations need an explanation and a review.
 
 ## One manual checklist, grouped by device
 
 Use disposable QA data and record candidate fingerprint, date, exact device/OS/
 browser, connection and PASS / FAIL / NOT TESTED. The current candidate is not
-hosted: wait for an owner-authorized matching test URL; an old preview is not
+hosted: wait for an authorized test URL that matches it; an old preview is not
 current evidence. Localhost on a phone points to the phone, not the development Mac.
 Use the labelled JSON fixtures in tests/fixtures/; export real work first and keep
 personal backups outside source. Never clear unrelated website data.

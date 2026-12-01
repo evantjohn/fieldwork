@@ -1,50 +1,48 @@
 # Fieldwork contributor guidance
 
-Fieldwork is a static coding-learning product with authored guidance, executable
-exercises, local progress and Pip as its shared guide. The current release candidate
-has 75 Python exercises and nine SQL foundation queries. Java remains planned.
+Fieldwork is a static website for practising Python and SQL, with authored guidance,
+executable exercises, progress saved in the browser and Pip as its guide. It has 75
+Python exercises in 11 chapters and 9 SQL queries in 3 chapters. Java is planned.
 
 ## Scope and behaviour
 
-- Keep the buildless HTML, CSS and JavaScript architecture and free anonymous-use
-  requirements. Do not introduce accounts, paid APIs, server execution or AI tutoring.
-- Limit release work to demonstrated defects, QA and documentation. No new lessons,
-  runtime upgrades or tracks before the existing release gates are completed.
-- Preserve Pip's silhouette, expressive face, green leaf and coding character, plus
-  the focused one-question flow. Purple is no longer mandatory, including on Pip;
-  the latest owner brief supersedes earlier purple-preservation instructions.
-  The owner authorised substantial isolated visual exploration on 24 November 2026;
-  layout, typography, surfaces, colour balance and navigation are open to change.
-  The owner has now chosen muted-sage Studio for local application integration.
-  Preserve diagnostics, practice, hints, checks, tracing and notes. Keep release
-  policy work paused; do not push or deploy.
+- Keep the buildless HTML, CSS and JavaScript architecture and free anonymous use.
+  Don't introduce accounts, paid APIs, server execution or AI tutoring.
+- Prefer fixes and polish over new lessons, tracks or runtime upgrades, and ask
+  before adding any. Don't push or deploy unless asked.
+- Follow `DESIGN.md` for colour, type and layout. Keep Pip's silhouette, expressive
+  face, green leaf and coding character, and the focused one-question flow.
+- Keep starting checks, daily practice, hints, checks, tracing and notes working.
 - Keep progress, drafts, reviews and milestones separate by language. Preserve
-  exercise IDs and explicit legacy Python migration. Regenerate Python lessons with
-  `build_content.py`; do not patch generated curriculum alone.
-- Keep fresh opaque-origin execution, source/run validation, Stop, output bounds and
-  time limits. A worker alone is not a complete security boundary.
+  exercise IDs, the storage schema and the legacy Python migration. Regenerate
+  Python lessons with `build_content.py`; never edit `dist/content.js` by hand.
+- Keep fresh opaque-origin execution, source and run validation, Stop, output limits
+  and time limits. A worker alone is not a complete security boundary.
 
 ## Verification and publication
 
-Run the commands in `docs/TESTING.md`. Refreeze product bytes after a demonstrated
-release fix and repeat affected checks. Record dates, versions and unavailable checks
-accurately. WebKit is not actual Safari; emulation and semantic checks do not replace
-physical devices or spoken screen-reader journeys. Use the independent public_website,
-protected_preview and optional signed_archive workflows in the release checklist.
-Website launch needs its website checks, not preview access restrictions or signing.
-Archive creation needs shared product checks and approved signing identity, not
-website/preview acceptance. Do not bypass the selected workflow's incomplete gates.
-Prospective-learner orientation is recommended feedback, not a launch blocker.
-The documented support matrix was approved on 24 November 2026. Apply its Chrome,
-Firefox, actual Mac Safari, physical-device and VoiceOver/Safari + TalkBack/Chrome
-coverage. Do not expand requirements without explaining a concrete need.
+Run the commands in `docs/TESTING.md`. After changing product files, refreeze with
+`python3 scripts/release_candidate.py --freeze` and repeat the affected checks.
+Record dates, versions and unavailable checks accurately. Playwright's WebKit is
+not Safari, and emulation and semantic checks don't replace physical devices or
+spoken screen-reader journeys.
 
-Use `scripts/public_source.py` to check publication scope. Keep owner working notes,
-raw QA output, account/deployment settings, credentials and real learner data out of
-tracked files. New public documentation must be deliberately added to the publication
-policy. Do not import private Git history or erase public history without approval.
+`docs/RELEASE_CHECKLIST.md` describes three separate release workflows: a public
+website, a protected preview and an optional signed archive. Each has its own
+checks; the website doesn't need preview access restrictions or signing, and the
+archive doesn't need website or preview acceptance. Don't bypass an incomplete
+check in the workflow you're using. Feedback from prospective learners is
+recommended but doesn't block launch. The support matrix in the checklist covers
+Chrome, Firefox, Safari on a Mac, physical devices, VoiceOver with Safari and
+TalkBack with Chrome. Don't widen it without a concrete reason.
 
-Every new runtime, dependency, asset or reused lesson needs an exact source/version,
-compatible licence and required notices. Preserve MPL source access and separate
-Python, package, font and icon terms. MIT applies to original contributions only.
-Read `audit/LICENSING_REVIEW.md` before changing distributed components.
+Use `scripts/public_source.py` to check what gets published. Keep working notes,
+raw QA output, account and deployment settings, credentials and real learner data
+out of tracked files. Add new public documentation to the publication list in that
+script on purpose. Don't import private Git history or rewrite public history
+without asking.
+
+Every new runtime, dependency, asset or reused lesson needs an exact source and
+version, a compatible licence and the required notices. Keep MPL source access and
+the separate terms for Python, packages, fonts and icons. MIT covers original work
+only. Read `audit/LICENSING_REVIEW.md` before changing distributed components.

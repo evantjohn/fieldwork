@@ -6,8 +6,9 @@ has 75 exercises; SQL is a nine-query foundation; Java is planned.
 - **Release workflows are separate.** Public website launch does not require a
   signed ZIP or preview-login restrictions. Protected staging and the optional
   signed archive have their own checks. Prospective-learner orientation is
-  recommended feedback, not a blocker. The support matrix was approved on 24 November 2026; the ledger records its
-  desktop browser and named VoiceOver/Safari and TalkBack/Chrome combinations.
+  recommended feedback, not a blocker. The support matrix, agreed 24 November
+  2026, is recorded in the ledger with its desktop browsers and named
+  VoiceOver/Safari and TalkBack/Chrome combinations.
 - **Studio integration is local.** The chosen sage interface and separated entry journeys have local Chrome/Firefox evidence in the verification summary. Earlier native Safari and host evidence does not certify the revised interface. No deployment was performed.
 - **Acceptance is incomplete.** Actual Safari, physical iPhone/iPad/Android, spoken
   screen-reader journeys, remaining host/privacy/cache acceptance and final clean

@@ -63,9 +63,9 @@ components:
 
 ## Overview
 
-The owner selected muted-sage Studio for the real application on 24 November
-2026. This supersedes earlier purple requirements and the unselected colour
-studies. The interface is welcoming, restrained and built around practising code.
+The application uses muted-sage Studio, chosen on 24 November 2026 in place of
+the earlier purple identity and the other colour studies. The interface is
+welcoming, restrained and built around practising code.
 Pip supplies personality; neutral reading surfaces give the learner room to think.
 Colour choices are design judgments, not claims about improved learning.
 
