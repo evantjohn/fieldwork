@@ -61,6 +61,9 @@ try{
   await go(p,'learning');assert.equal(await p.locator('.pip-introduction').count(),0,'Pip does not repeat the card while the check is unfinished');
   assert((await p.locator('#next-step-title + p').textContent()).includes('You’re on question 2 of 8'));
  });
+ await check('Settings tells a new learner how many questions the starting check has',async p=>{
+  await go(p,'settings');assert.equal((await p.locator('main h3',{hasText:'Starting check'}).locator('xpath=following-sibling::p[1]').textContent()).trim(),'8 questions that recommend a chapter to start with.');
+ });
  await check('a finished starting check makes today’s practice the main action, with Retake as a link',async p=>{
   await go(p,'start/python');await p.locator('[data-action="diagnostic"]').click();
   for(let i=0;i<8&&!(await p.locator('.session-summary').count());i++){await p.locator('[data-action="skip"]').click();await p.locator('.session-summary, #question-stage').first().waitFor();}
