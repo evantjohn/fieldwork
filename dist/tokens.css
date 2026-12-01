@@ -1,4 +1,4 @@
-/* FieldWork · muted-sage Studio. Shared semantic roles; original selectors use aliases. */
+/* Fieldwork: muted-sage Studio. Shared semantic roles; original selectors use aliases. */
 @font-face{font-family:Manrope;src:url('./fonts/Manrope-latin.woff2') format('woff2');font-style:normal;font-weight:200 800;font-display:swap}
 :root{
  --surface-canvas:#f6f5f2;--surface-paper:#fff;--surface-subtle:#eff1ec;

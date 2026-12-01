@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "scope": "Frozen product and licensing inputs; QA-only scripts/docs are separate",
-  "candidate_sha256": "d581fc748112d1a7c5dce1d40ff766b1bcf6455e7a1676e9535bd39b8457f773",
+  "candidate_sha256": "8b4ab61d23a502685a4ad6a912e1dfe1d0cd59dee826324d5f713e1138eac23b",
   "files": [
     {
       "path": "LICENSE",
@@ -9,15 +9,15 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "sha256": "e0fc13ecf2905af131c0b1921802a2bbf607937701dcc104d3176e0749bed145"
+      "sha256": "9bee217f80a5f862f02f56ecab9c74be351804e7fd7c1cb95e3d1a0643a4c8db"
     },
     {
       "path": "build_content.py",
-      "sha256": "6b8359c23a7341d8a751962ffbeef08169adee3067d2d8b6fc00e92d9eb73c6a"
+      "sha256": "862a3b952a4869a0f35914294321059d557e342fab4945203867bef94722fe2c"
     },
     {
       "path": "dist/404.html",
-      "sha256": "150243f60890133191a8db3c096280d47cbe36ad9fc7cc151f6c47da51858f0b"
+      "sha256": "efeeff44de208f02f54abac5a2e7bb7d71b418f3217b1c20902972464ae9cab3"
     },
     {
       "path": "dist/Learning_Approach.md",
@@ -28,16 +28,12 @@
       "sha256": "1585e25fa6ad7ad8e84518fd3fcb3152486810f21a5c303e406bfac202ebd5af"
     },
     {
-      "path": "dist/activity.css",
-      "sha256": "675c719411eeffb8eb956cca35787f43c03ed6ffa127ea5a087216c522340d22"
-    },
-    {
       "path": "dist/activity.js",
-      "sha256": "8eb9f7bbe0b088fa1edb056787df786a3e4f94023d26a771d8f66d12cac09ade"
+      "sha256": "c8989a775434aae8f4cd73c149b2ce4be8c4fe62d2e2832873947487b470ed5a"
     },
     {
       "path": "dist/app.js",
-      "sha256": "eea9c131acbff2314bab0af4f4cd244e02d2b2d9d9469118dafb1a57070483b8"
+      "sha256": "f9eecb5ac99671ca9ad675b105b7e0b05ff67e2d215856c77ab4ae25d7a38310"
     },
     {
       "path": "dist/brand-mark.svg",
@@ -45,19 +41,11 @@
     },
     {
       "path": "dist/content.js",
-      "sha256": "483aa3d630f0da43144ceadb45115be65d4c80cec514665d79c73c7dfd7f3b6e"
+      "sha256": "8a5b2bb7ce655be780082254c584a9d4b514db4166ba95f154f21f52a0c95cd7"
     },
     {
       "path": "dist/engine.js",
       "sha256": "817924156156f2f88de857a5963ecaf278c494ef0059bee61ee620c4ad360be0"
-    },
-    {
-      "path": "dist/fonts/DM-Sans.ttf",
-      "sha256": "8cd08d97e89c24d0aa92edd2f0f4c8ee6195eee9b7c9f154865a58b02f0c1c0d"
-    },
-    {
-      "path": "dist/fonts/Libre-Caslon-Display.ttf",
-      "sha256": "2340c497181e9446fcbb235e1c3780558dc62879ffe0ef47906d3f7f35cf5f35"
     },
     {
       "path": "dist/fonts/Manrope-latin.woff2",
@@ -169,7 +157,7 @@
     },
     {
       "path": "dist/index.html",
-      "sha256": "0a1207a4e641afea8e3ac04bf3e2aa9e33dde1a2c3ae583dc608d90be5c2c1df"
+      "sha256": "33d8a06afd4116a6fe24000a364e74da283aedd4e5b855b7d8c39a6cd46ff864"
     },
     {
       "path": "dist/licenses/CPython-3.13.2.txt",
@@ -186,10 +174,6 @@
     {
       "path": "dist/licenses/CPython-incorporated-notices.txt",
       "sha256": "62f2c9c2c75d511170eb464ad5f83b78cc1f37eb2eb49c2846c9aa6c4557ee99"
-    },
-    {
-      "path": "dist/licenses/DM-Sans-OFL.txt",
-      "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1"
     },
     {
       "path": "dist/licenses/Emscripten-4.0.9.txt",
@@ -244,10 +228,6 @@
       "sha256": "0613408568889f5739e5ae252b722a2659c02002839ad970a63dc5e9174b27cf"
     },
     {
-      "path": "dist/licenses/Libre-Caslon-Display-OFL.txt",
-      "sha256": "9cc8cef15f5e8bcbe99a13ee8d268f6f6f6a5811cd1ed05056ef4608c9b16fd1"
-    },
-    {
       "path": "dist/licenses/Lucide-Feather.txt",
       "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
     },
@@ -289,7 +269,7 @@
     },
     {
       "path": "dist/licenses.html",
-      "sha256": "463c44d3f07bef47f6fb7be004a9586a348dec142965606e49b2c86f542934cf"
+      "sha256": "2011babe590a8bc1176c9ff427b2d4547f689bd3d9199cb7c1a19a50722eff8d"
     },
     {
       "path": "dist/mark.svg",
@@ -297,7 +277,7 @@
     },
     {
       "path": "dist/privacy.html",
-      "sha256": "d97cb1cd2e3a807acaa1c3cfc486b75eead75a89f486641d255364f577424228"
+      "sha256": "f8ca6877698e018cc277e3ee5815749ed093393abb762461687cb350db9cd47c"
     },
     {
       "path": "dist/progress.js",
@@ -373,7 +353,7 @@
     },
     {
       "path": "dist/sql-content.js",
-      "sha256": "a2779f98d03c63d5f1e6ab63058862ecc8342a2beb4ee4d7fbaece6a036c6da0"
+      "sha256": "51bdc33e8ab1f8ee2742983e94d514ced59c5bcea0e871c357bafdc5044e4305"
     },
     {
       "path": "dist/sql-engine.js",
@@ -384,20 +364,16 @@
       "sha256": "6fc87ab3bc1064368ce5398bb06060e17c51c6b6f43a0be09fd92088830f0f5d"
     },
     {
-      "path": "dist/studio.css",
-      "sha256": "7db0026b9476f84bcd9e6cda29f6343b0f05445a2c98754cd06be3499018a616"
-    },
-    {
       "path": "dist/style.css",
-      "sha256": "c2afd0d95bd7ea36ea92b3a24f4eb42053ca04a2e732097246a27f6330363d67"
+      "sha256": "e718ff103b283eaf2d21ce10eecb16c0b6b5d92ec2c6b35f3d64268df8930591"
     },
     {
       "path": "dist/tokens.css",
-      "sha256": "65a61272c965fb61aba68cd61cc5439df4e18f4c1701408511f1ad29e9eab89d"
+      "sha256": "4c41831b84a25f0ab865657598b664b090c94b035d74b5ec8df574b6b99b85a7"
     },
     {
       "path": "dist/tracks.js",
-      "sha256": "ce64be303ba287330d339751b7d000fd373aa6aad592432466c81cecaf17c538"
+      "sha256": "6f9a3e829ca7aa285ba4e3f24b3c8a026219bdd479f27aa46e34746149c0d62f"
     }
   ]
 }

@@ -1,7 +1,8 @@
 # Testing Fieldwork
 
 The application has no npm runtime dependencies. Use a current Node.js LTS and
-Python 3.10+; the Python reference verifier also needs local pandas.
+Python 3.9 or later (tested on 3.9.6); the Python reference verifier also needs
+local pandas.
 
 ```bash
 npm run check
@@ -82,7 +83,8 @@ The default is public_website. The public gate retains security, execution,
 accessibility, recovery, progress, migration/restore and anonymous-host acceptance.
 It has no preview-login or signing prerequisite. The protected-preview workflow
 checks protection and preview acceptance. The optional archive workflow checks
-shared product evidence and owner identity; only its builder can create/sign files.
+shared product evidence and the approved signing identity; only its builder can
+create/sign files.
 Prospective-learner feedback is recommended and non-blocking. The approved support
 matrix is recorded in the website gates; no additional combinations are inferred. Full policy and current
 evidence are in [release requirements](RELEASE_CHECKLIST.md).

@@ -1,5 +1,5 @@
 ---
-name: FieldWork Studio
+name: Fieldwork Studio
 description: A calm place to practise programming, with sage Pip and clear next steps.
 colors:
   primary: "#3d6450"
@@ -59,7 +59,7 @@ components:
     rounded: "{rounded.surface}"
 ---
 
-# Design System: FieldWork Studio
+# Design System: Fieldwork Studio
 
 ## Overview
 

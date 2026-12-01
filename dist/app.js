@@ -170,7 +170,7 @@ function learning(){
  const assessment=!draftResume&&(home.phase==='assessment'||home.phase==='assessment-resume');
  const resuming=home.phase==='resume',finished=home.phase==='done';
  const nextTitle=draftResume?draft.title:taskOf(home.queue[0]?.id)?.title||current.title;
- const title=draftResume?'Continue your saved exercise':assessment?'Starting check':finished?'Today’s practice is done':resuming?'Continue your daily practice':'Your next practice session';
+ const title=draftResume?'Continue your saved exercise':assessment?'Starting check':finished?'Today’s practice is done':resuming?'Continue today’s practice':'Your next practice session';
  const body=draftResume?`Your draft of “${draft.title}” is saved. Open it to carry on.`:assessment?(home.phase==='assessment-resume'?`${checkProgress()} Carry on from where you stopped.`:`Answer ${DIAGNOSTIC.length} questions and you’ll get a chapter to start with. Skip anything you haven’t seen.`):finished?'Come back tomorrow for the next session, or open any chapter now.':resuming?`${home.queue.length} exercise${home.queue.length===1?'':'s'} left in today’s session.`:`Today’s session starts with ${current.title} and includes any chapters due for review.`;
  const cta=draftResume?'Continue your draft':assessment?checkAction():finished?'Browse chapters':resuming?'Continue today’s practice':'Start today’s practice';
  const action=draftResume?'resume-draft':assessment?'diagnostic':finished?'journey':'daily';

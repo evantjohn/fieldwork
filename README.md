@@ -59,8 +59,8 @@ and Pip doesn't read or judge your code beyond what the checks report.
 
 ## Run it locally
 
-You need a current Node.js LTS and Python 3.10 or later. There are no npm
-dependencies to install.
+You need a current Node.js LTS and Python 3.9 or later (tested on 3.9.6). There
+are no npm dependencies to install.
 
 ```bash
 python3 scripts/serve.py
