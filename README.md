@@ -1,18 +1,14 @@
 # Fieldwork
 
-Fieldwork began as a way to turn programming concepts into regular, independent
-practice, using small challenges, feedback and later recall.
+Fieldwork is a free website for practising Python and SQL. You read a short
+explanation, write or fix a small piece of code, and real checks run it in your
+browser. Chapters you've worked on come back for review after a gap. There's no
+account: progress is saved in the browser.
 
-**Working release candidate.** Python and a small SQL foundation run in the browser.
-Java is planned. The source repository is currently private and the QA preview is
-protected. Device, accessibility and final hosting acceptance remain open;
-there is no public live application yet.
+Python has 75 exercises in 11 chapters. SQL has 9 queries in 3 chapters. Java is
+planned. There's no public deployment yet.
 
-![FieldWork introduction with a clear Get started action and light navigation](docs/images/home.png)
-
-[Product case study](docs/PORTFOLIO_CASE_STUDY.md) ·
-[AI-assisted development](docs/AI_ASSISTANCE.md) ·
-[Known limitations](docs/KNOWN_LIMITATIONS.md)
+![Fieldwork Home: a short introduction, a Get started button and a read-only code sample from the first exercise](docs/images/home.png)
 
 ## Why I built Fieldwork
 
@@ -41,79 +37,174 @@ potentially benefit.
 
 ## What it does
 
-- **Python:** 75 exercises across 11 chapters, an eight-question starting check,
-  real execution, behavioural checks and tracing.
-- **SQL:** nine foundation queries across three chapters, a four-query starting
-  check and real SQLite execution against disposable invented fixtures.
-- **Practice:** authored hints, daily review, notes and self-recorded project milestones.
-- **Saved work:** separate local progress and drafts by language, versioned backups
-  and explicit legacy Python migration.
+- **Exercises.** Four kinds: write code, debug it, predict the output and arrange
+  the lines. Each chapter opens with an explanation and a worked example, and every
+  exercise has authored hints.
+- **Real checks.** Python runs in Pyodide and SQL runs in SQLite, both in the
+  browser. Each check tests one stated requirement and says which one failed.
+- **A starting check.** An 8-question check for Python (4 for SQL) recommends a
+  chapter to start with. You can skip it and start from the basics.
+- **Daily practice.** My learning builds a short session from your next exercises
+  and any chapters due for review. Reviews come back after 1, 3, 7, 14 and 30 days.
+- **Notes, a Playground and projects.** Write your own notes and try code freely.
+  Python has a small data-analysis project in six guided missions; SQL has one
+  report-writing mission. You record your own project progress.
+- **Saved work.** Progress, drafts and notes stay in the browser, separately for
+  Python and SQL. Backups export and import one language at a time.
 
-Pip is a scripted guide. No AI model service is connected. Reviews and progress
-labels are product heuristics, not validated mastery probabilities.
+Pip, the guide, says authored lines. No AI model is connected to the application,
+and Pip doesn't read or judge your code beyond what the checks report.
 
-## Run locally
+![A Python exercise: the task on the left, the code editor and Run & check on the right](docs/images/python-exercise.png)
 
-Use a current Node.js LTS and Python 3.10+. The app has no npm dependencies to
-install. The Python reference verifier additionally needs local pandas.
+## Run it locally
+
+You need a current Node.js LTS and Python 3.10 or later. There are no npm
+dependencies to install.
 
 ```bash
 python3 scripts/serve.py
 ```
 
-Open `http://127.0.0.1:8000`. Use this header-aware server rather than opening
-`index.html` directly: the isolated runtimes need the supplied CORS headers.
+Then open `http://127.0.0.1:8000`. Use this server rather than opening
+`dist/index.html` directly: it sends the same response headers as the host, which
+the code sandbox needs.
+
+To run the checks:
 
 ```bash
-npm run check
-npm test
-python3 tests/verify_curriculum.py
-python3 scripts/check_release.py
-python3 scripts/public_source.py
+npm run check                    # every first-party module parses
+npm test                         # unit tests: progress, scheduling, backups, runner protocol, SQL
+python3 tests/verify_curriculum.py   # every Python reference solution passes its checks (needs pandas)
+npm run audit                    # runtime hashes, notices and distribution contents
+python3 scripts/public_source.py # only reviewed files are published
 python3 -m unittest discover -s tests -p 'test_release*.py'
 ```
 
-See [testing](docs/TESTING.md) for optional browser checks and the distinction
-between automated results and outstanding manual acceptance.
+The browser tests use Playwright 1.56.1, installed outside the repository.
+[Testing](docs/TESTING.md) explains how to point them at it.
 
-Website launch, protected-preview QA and an optional signed downloadable archive
-have [separate release workflows](docs/RELEASE_CHECKLIST.md). Public learners need
-no account or signed ZIP. Prospective-learner orientation is recommended feedback;
-the browser/device/screen-reader matrix was approved on 24 November 2026.
+## How it's built
 
-## Architecture
+Fieldwork is buildless: plain HTML, CSS and JavaScript modules served as static
+files, with no framework and no bundler.
 
-Buildless HTML, CSS and JavaScript run on static hosting. Vendored Pyodide executes
-Python; SQLite executes SQL. Every attempt uses a fresh opaque-origin sandbox and
-disposable worker. Progress stays in browser storage; code is not uploaded to a
-server for evaluation. Permitted runtime requests still reach the host and may
-appear in its logs.
+- **Interface.** `dist/app.js` renders every page from template strings and a hash
+  router. Colours, type and spacing are tokens in `dist/tokens.css`; every component
+  is styled in `dist/style.css`. [DESIGN.md](DESIGN.md) describes the design system.
+- **Code execution.** Each run gets a fresh sandboxed frame with an opaque origin
+  and a fresh worker, so learner code can't reach saved progress. Runs have a Stop
+  button, an 8-second execution limit and capped output.
+  Python uses Pyodide 0.28.3 (CPython 3.13); SQL uses the official SQLite 3.54.1
+  WebAssembly build. Both are pinned and checked against recorded hashes.
+- **Content.** Python lessons are generated from `build_content.py` into
+  `dist/content.js`, with a reference solution for every exercise. SQL lessons are
+  written in `dist/sql-content.js` against invented tables.
+- **Progress.** `dist/engine.js` schedules reviews and builds sessions;
+  `dist/progress.js` stores each language separately and handles versioned backups.
 
-| Source | Responsibility |
+| Files | What they do |
 | --- | --- |
-| `dist/app.js`, `dist/activity.js`, `dist/guide.js` | Navigation, focused questions, feedback and Pip |
-| `dist/engine.js`, `dist/progress.js`, `dist/tracks.js` | Scheduling, owned backups, migrations and track configuration |
-| `dist/runner.js`, `dist/python-worker.js` | Isolated execution transport, Python checks and tracing |
-| `dist/sql-engine.js`, `dist/sql-worker.js` | Bounded SQL execution and behavioural row checks |
-| `build_content.py`, `dist/sql-content.js` | Original curricula, reference solutions and synthetic fixtures |
-| `dist/runtime/`, `dist/licenses/` | Pinned runtimes and preserved notices |
+| `dist/app.js`, `dist/activity.js`, `dist/guide.js` | Pages, exercise flow, feedback and Pip |
+| `dist/engine.js`, `dist/progress.js`, `dist/tracks.js` | Scheduling, saved progress, backups and language settings |
+| `dist/runner.js`, `dist/python-worker.js` | Sandboxed execution, Python checks and tracing |
+| `dist/sql-engine.js`, `dist/sql-worker.js` | SQL execution and row checks |
+| `build_content.py`, `dist/sql-content.js` | Lessons, reference solutions and invented data |
+| `dist/runtime/`, `dist/licenses/` | Pinned runtimes and their notices |
 
-Read the [execution boundary](docs/EXECUTION_ISOLATION.md),
+More detail: [execution boundary](docs/EXECUTION_ISOLATION.md),
 [progress and backups](docs/PROGRESS_AND_TRACKS.md),
-[SQL runtime inventory](docs/SQL_RUNTIME_AUDIT.md) and
-[startup measurements](docs/STARTUP_PERFORMANCE.md) for engineering details.
-The [verification summary](audit/VERIFICATION_RESULTS.md) states what was tested;
-[release requirements](docs/RELEASE_CHECKLIST.md) identify what remains.
+[SQL runtime](docs/SQL_RUNTIME_AUDIT.md) and
+[startup times](docs/STARTUP_PERFORMANCE.md).
 
-## Development and licences
+## What's verified, and what isn't
 
-Fieldwork was developed with substantial AI assistance. Product direction, AI
-contributions and verification limits are described in the
-[AI development note](docs/AI_ASSISTANCE.md).
+**Checked automatically:**
 
-The [MIT licence](LICENSE) applies to original contributions. Third-party files
-retain their own terms, including Pyodide/hiwire MPL source access, Python/package
-notices, SQLite/toolchain notices, OFL fonts and icon licences. Preserve
-[third-party notices](THIRD_PARTY_NOTICES.md) when redistributing.
-See the [component inventory](audit/component-register.json) and
-[licensing review](audit/LICENSING_REVIEW.md).
+- Every Python reference solution passes its exercise's checks (75 exercises,
+  162 checks), and every module parses.
+- Unit tests cover scheduling, progress labels, backups and migration, the runner
+  protocol, and SQL execution against the shipped SQLite build.
+- Browser tests in Chrome cover the first-visit and returning journeys, keyboard
+  use, focus, forced colours, larger text, phone and desktop widths, every code
+  editor's accessible name, and the sandbox's isolation from saved progress.
+- Runtime files match their recorded hashes, and every third-party component has
+  its licence notice.
+
+**Not verified:**
+
+- Safari: native checks so far cover an earlier build. Playwright's WebKit isn't
+  Safari.
+- Physical phones and tablets, and spoken screen readers.
+- Hosting: there's no public deployment.
+- Learning outcomes. The review intervals, session sizes and progress labels are
+  fixed rules that haven't been tested with learners.
+- The sandbox hasn't had an independent security review. Checks are for
+  feedback, not tamper-proof grading.
+
+[Known limitations](docs/KNOWN_LIMITATIONS.md) lists everything outstanding, and
+the [verification summary](audit/VERIFICATION_RESULTS.md) records each result.
+
+## What I learned
+
+I started Fieldwork because I wanted to get better at programming without
+immediately reaching for an LLM whenever I got stuck. Building it with AI
+introduced a slightly awkward question: how much was I actually learning if an
+agent was writing the code? I've had to keep coming back to that, especially when
+the build moved faster than my understanding, and be honest with myself about the
+difference between getting something working and understanding how it works.
+
+One thing I hadn't appreciated was what running someone else's Python in a browser
+involves. Working through execution isolation, restricted network access,
+cancellation and timeouts showed me how much sits behind a Run button. I can
+explain why stopping an infinite loop needs to terminate the worker running the
+code, but I couldn't yet rebuild the isolation between that worker, the sandboxed
+page and the app's saved progress myself.
+
+I also learned that passing tests doesn't tell you whether a product makes sense
+to someone using it. Looking at the actual pages, and having Claude review
+screenshots of them, surfaced problems that weren't obvious from the agents'
+reports.
+
+If I started again, I'd work out the first-time learner journey earlier and build
+smaller sections that I could understand and review properly before expanding.
+
+## How I used AI
+
+I used Codex extensively to build Fieldwork, then brought in Claude and Claude
+Code for further review and polish. AI contributed a substantial amount of the
+code, initial learning content, tests and documentation. I set the learning goals
+and requirements, reviewed the results and decided which changes to take forward.
+
+My feedback changed the product along the way. Early design work fixed
+accessibility issues but barely changed how the site looked. Later versions were
+cleaner, but Home still asked people to attempt code before properly explaining
+the platform. I pushed back on both. I also reconsidered choices I'd introduced
+myself, including the original purple identity, before choosing muted sage.
+
+Claude helped me plan and review the later work, and Claude Code carried it out.
+Before approving each phase, I asked for evidence: before-and-after screenshots, a
+test for each bug fix, byte-identical captures to show the CSS refactor changed
+nothing visible, and no weakened test assertions. The evidence mattered: while
+drafting this README, Claude Code caught and corrected two inaccurate feature
+claims it had written itself.
+
+I haven't personally verified every implementation detail or automated result. The
+recorded tests and browser evidence help me inspect particular claims, but they
+don't show that people learn effectively from Fieldwork.
+
+I'm still learning how to review AI-generated work well. A second tool gives me
+another perspective, but I still need to understand what I'm accepting and
+recognise when I need more evidence.
+
+The [AI development note](docs/AI_ASSISTANCE.md) records where AI contributed and
+what the automated checks do and don't establish.
+
+## Licences
+
+Original code and content are under the [MIT licence](LICENSE). Third-party files
+keep their own terms: Pyodide and its packages, CPython, SQLite, the Manrope font
+and the icons. [Third-party notices](THIRD_PARTY_NOTICES.md) lists each one; keep
+it with any copy you distribute. The
+[component inventory](audit/component-register.json) and
+[licensing review](audit/LICENSING_REVIEW.md) have the details.

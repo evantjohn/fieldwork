@@ -4,6 +4,8 @@ Fieldwork was developed with substantial AI assistance across implementation,
 original curriculum authoring, debugging, UX and technical research, testing and
 documentation. It is a product-development portfolio project; the learner-facing
 application itself has no connected language-model service.
+Codex was used for the build, Claude for planning and reviewing the later work,
+and Claude Code for the polish.
 
 Human product direction established the learning goals, free anonymous-use
 requirements, language priorities, visual identity and release scope. First-time
