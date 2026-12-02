@@ -20,7 +20,7 @@ async function check(label,work,viewport={width:390,height:844}){
 }
 async function openTask(page,id,stage,sql=false){
  if(sql){await page.goto(base+'/#tracks');await page.locator('[data-action="select-track"][data-id="sql"]').click();}
- await page.goto(base+'/#chapter/'+stage);await page.locator(`[data-action="exercise"][data-id="${id}"]`).last().click();await page.locator('#question-stage').waitFor();
+ await page.goto(base+'/#chapter/'+stage+(['basics','values'].includes(stage)?(id.includes('-check-')?'/check':'/practise'):''));await page.locator(`[data-action="exercise"][data-id="${id}"]`).last().click();await page.locator('#question-stage').waitFor();
 }
 async function textContrast(page){return await page.evaluate(()=>{
  function rgba(v){return v.match(/[\d.]+/g)?.map(Number)||[0,0,0,0];}
@@ -73,18 +73,19 @@ try{
   await page.goto(base+'/#learning');await page.locator('.main-cta').waitFor();await page.evaluate(()=>document.fonts.ready);
   for(const selector of ['.main-cta','.quiet-link[data-action="basics"]']){const box=await page.locator(selector).boundingBox();assert(box.y+box.height<=viewport.height,'entry choice below viewport: '+Math.ceil(box.y+box.height));}
   assert(await noOverflow(page));await page.screenshot({path:output+'/home-'+viewport.width+'.png',fullPage:true});
-  await page.locator('.quiet-link').click();await page.locator('#question-stage').waitFor();assert(await noOverflow(page));await page.locator('[data-action="text-size"]').click();assert(await noOverflow(page));
+  await page.locator('.quiet-link').click();await page.locator('.read-screen').waitFor();assert(await noOverflow(page),'Chapter 0 Read');
+  await page.goto(base+'/#chapter/values/practise');await page.locator('[data-action="exercise"][data-id="v-trace"]').last().click();await page.locator('#question-stage').waitFor();assert(await noOverflow(page));await page.locator('[data-action="text-size"]').click();assert(await noOverflow(page));
   await page.evaluate(()=>document.documentElement.style.fontSize='34px');assert(await noOverflow(page));
  },viewport);
  await check('secondary text meets contrast in Home, drawer, prediction, hint and success states',async page=>{
   const checkText=async label=>{await page.waitForTimeout(250);const data=await textContrast(page);assert.deepEqual(data.failures,[],label+': '+JSON.stringify(data.failures));};
-  await page.goto(base+'/#learning');await checkText('learning');await page.locator('[data-action="nav"]').click();await checkText('drawer');await page.keyboard.press('Escape');await page.locator('.quiet-link').click();await checkText('prediction');await page.locator('[data-action="hint"]').click();await checkText('hint');await page.locator('.choice').nth(1).click();await checkText('selected');await page.locator('[data-action="check-choice"]').click();await checkText('success');
+  await page.goto(base+'/#learning');await checkText('learning');await page.locator('[data-action="nav"]').click();await checkText('drawer');await page.keyboard.press('Escape');await page.locator('.quiet-link').click();await page.locator('.read-screen').waitFor();await checkText('Chapter 0 Read');await page.goto(base+'/#chapter/values/practise');await page.locator('[data-action="exercise"][data-id="v-trace"]').last().click();await page.locator('#question-stage').waitFor();await checkText('prediction');await page.locator('[data-action="hint"]').click();await checkText('hint');await page.locator('.choice').nth(1).click();await checkText('selected');await page.locator('[data-action="check-choice"]').click();await checkText('success');
  });
  // Every code/debug task uses the shared exercise editor, but check each route
  // so a later label change cannot silently target Playground or another track.
  for(const viewport of [{width:1280,height:800},{width:390,height:844}])await check(`all Python/SQL editor names and shortcut contrast at ${viewport.width}px`,async page=>{
   await page.goto(base);
-  const tracks=await page.evaluate(async()=>{const {TRACKS}=await import('./tracks.js');return TRACKS.filter(t=>t.status==='implemented').map(t=>({id:t.id,title:t.title,tasks:t.tasks.filter(q=>['code','debug'].includes(q.type)).map(q=>({id:q.id,stage:q.stage}))}));});
+  const tracks=await page.evaluate(async()=>{const {TRACKS}=await import('./tracks.js');return TRACKS.filter(t=>t.status==='implemented').map(t=>({id:t.id,title:t.title,tasks:t.tasks.filter(q=>['code','debug'].includes(q.type)).map(q=>({id:q.id,stage:q.stage,check:!!q.check}))}));});
   const measured=[];
   async function verify(expected,where){
    assert.equal(await page.getByRole('textbox',{name:expected,exact:true}).count(),1,where+' accessible name');
@@ -97,13 +98,13 @@ try{
   }
   for(const track of tracks){
    await page.goto(base+'/#tracks');await page.locator(`[data-action="select-track"][data-id="${track.id}"]`).click();
-   for(const task of track.tasks){await page.goto(base+'/#chapter/'+task.stage);await page.locator(`[data-action="exercise"][data-id="${task.id}"]`).last().click();await page.locator('#question-stage:not([hidden]) #code-editor').waitFor();await verify('Your '+track.title+(track.id==='sql'?' query':' code'),track.id+'/'+task.id);}
+   for(const task of track.tasks){await page.goto(base+'/#chapter/'+task.stage+(task.check?'/check':['basics','values'].includes(task.stage)?'/practise':''));await page.locator(`[data-action="exercise"][data-id="${task.id}"]`).last().click();await page.locator('#question-stage:not([hidden]) #code-editor').waitFor();await verify('Your '+track.title+(track.id==='sql'?' query':' code'),track.id+'/'+task.id);}
    await page.goto(base+'/#playground');await page.locator('main h1').filter({hasText:'Playground'}).waitFor();await page.locator('#code-editor').waitFor();await verify(track.id==='sql'?'SQL query editor':'Python code editor',track.id+'/playground');
    await page.locator('#code-editor').focus();await page.keyboard.press('Escape');await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.dataset.action),'run');
    await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:output+'/'+track.id+'-playground-'+viewport.width+'.png',fullPage:true});
    await page.emulateMedia({forcedColors:'active'});assert(await page.locator('#editor-shortcuts').isVisible());assert(await page.getByRole('textbox',{name:track.id==='sql'?'SQL query editor':'Python code editor',exact:true}).isVisible());await page.screenshot({path:output+'/'+track.id+'-playground-forced-'+viewport.width+'.png',fullPage:true});await page.emulateMedia({forcedColors:'none'});
   }
-  assert.equal(measured.length,72);observations['editors'+viewport.width]=measured;
+  assert.equal(measured.length,78); // 70 code/debug exercises, 6 Check exercises, 2 Playgroundsobservations['editors'+viewport.width]=measured;
  },viewport);
  await check('shared route text remains readable and reflows on mobile',async page=>{
   const failures=[];for(const route of ['home','start','start/python','start/sql','learning','chapters','projects','notes','about','settings','tracks','playground']){

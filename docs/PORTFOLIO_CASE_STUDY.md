@@ -37,7 +37,7 @@ all code was written manually or independently certified. See [AI assistance](AI
 
 | Area | Working implementation |
 | --- | --- |
-| Python | 75 exercises across 11 chapters, an eight-question starting check, real execution, behavioural checks and tracing |
+| Python | 81 exercises across 12 chapters, an eight-question starting check, real execution, behavioural checks and tracing |
 | SQL | Nine queries across three chapters, a four-query starting check and real SQLite execution over disposable invented fixtures |
 | Learning support | Authored hints, daily practice, review queues, notes and self-recorded project milestones |
 | Saved work | Local progress and drafts, separate language namespaces, versioned owned backups and legacy Python migration |

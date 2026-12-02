@@ -58,8 +58,18 @@ _checks = []
 _ns = {"__name__": "__main__"}
 _trace_steps = []
 _current_case = "Your script"
+def _learner_traceback(exc):
+    # Show the learner's own frames only: drop the runner's internal "<exec>" frame.
+    te = _traceback.TracebackException(type(exc), exc, exc.__traceback__)
+    seen = set()
+    link = te
+    while link is not None and id(link) not in seen:
+        seen.add(id(link))
+        link.stack = _traceback.StackSummary.from_list([f for f in link.stack if f.filename != "<exec>"])
+        link = link.__cause__ or link.__context__
+    return "".join(te.format())
 def _trace_fn(frame, event, arg):
-    if frame.f_code.co_filename == "solution.py" and event == "line" and len(_trace_steps) < 120:
+    if frame.f_code.co_filename == "your_code.py" and event == "line" and len(_trace_steps) < 120:
         visible = {}
         for name, val in frame.f_locals.items():
             if not name.startswith("_") and type(val) in (int, float, str, bool, list, dict, tuple, type(None)):
@@ -75,14 +85,18 @@ with _contextlib.redirect_stdout(_out), _contextlib.redirect_stderr(_out):
             exec(compile(_fw["setup"], "fixtures.py", "exec"), _ns)
         if _fw.get("trace"):
             _sys.settrace(_trace_fn)
-        exec(compile(_fw["code"], "solution.py", "exec"), _ns)
+        exec(compile(_fw["code"], "your_code.py", "exec"), _ns)
     except BaseException as exc:
-        _err = "".join(_traceback.format_exception(type(exc), exc, exc.__traceback__))[-5000:]
+        _err = _learner_traceback(exc)[-5000:]
     if _err is None:
+        # Checks may read what the program printed, as text. Checks see a copy of the
+        # learner's names, so they can't change them; the output itself is unchanged.
+        _check_ns = dict(_ns)
+        _check_ns["printed"] = _out.getvalue()
         for check in _fw["checks"]:
             _current_case = check["label"]
             try:
-                passed = bool(eval(check["expr"], _ns))
+                passed = bool(eval(check["expr"], _check_ns))
                 _checks.append({"label": check["label"], "pass": passed, "detail": "" if passed else "The result did not match this requirement. Trace this case and compare it with the specification."})
             except BaseException as exc:
                 _checks.append({"label": check["label"], "pass": False, "detail": type(exc).__name__ + ": " + str(exc)[:300]})

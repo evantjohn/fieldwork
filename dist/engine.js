@@ -49,7 +49,8 @@ export function recommendedStage(state, stages, tasks) {
   let start=0;
   if(state.diagnostic?.finished){
     const firstMiss=state.diagnostic.results.find(r=>!r.pass||r.assisted);
-    const baseline=firstMiss?tasks.find(t=>t.id===firstMiss.id)?.stage:'functions';
+    // Missing the first question starts at the very first chapter (Chapter 0 where there is one).
+    const baseline=firstMiss?(firstMiss===state.diagnostic.results[0]?stages[0].id:tasks.find(t=>t.id===firstMiss.id)?.stage):'functions';
     start=Math.max(0,stages.findIndex(s=>s.id===baseline));
   }
   // A working stage advances after every task is solved; retention is tracked separately.

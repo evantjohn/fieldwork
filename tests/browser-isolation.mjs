@@ -72,6 +72,27 @@ except Exception:
  assert.equal(result.error,null);assert(result.output.includes('origin null'));assert(result.output.includes('storage blocked'));assert.equal((result.output.match(/network blocked/g)||[]).length,2);assert(result.output.includes('script blocked'));
  assert.equal(await page.evaluate(()=>localStorage.getItem('isolation-canary')),'private-progress');
  console.log('PASS opaque origin, storage denial, network and script restrictions');
+ result=await run('print("<b>bold</b>")\nname = "printed"',{checks:[{label:'printed is the output, as text',expr:'printed == "<b>bold</b>\\n" and type(printed) is str'},{label:'learner names stay as written',expr:'name == "printed"'}]});
+ assert.equal(result.error,null);assert(result.checks.every(c=>c.pass),JSON.stringify(result.checks));
+ console.log('PASS checks read printed output as text');
+ {
+  const app=new URL('/',page.url()).href;await page.goto(app+'#chapter/basics/check');
+  await page.locator('[data-action="exercise"][data-id="b-check-ready"]').click();await page.locator('#code-editor').waitFor();
+  const records=()=>page.evaluate(()=>{const raw=localStorage.getItem('fieldwork-python-v2');return JSON.stringify(raw?JSON.parse(raw).state.records:[]);});
+  const before=await records(),savedRaw=await page.evaluate(()=>localStorage.getItem('fieldwork-python-v2'));
+  await page.fill('#code-editor',"print('<img src=x onerror=\"top.__fwLeak=1;localStorage.setItem(\\'fw-leak\\',\\'1\\')\">')\nprint('<script>top.__fwLeak=2</script>')\ntry:\n    import js\n    js.localStorage.setItem(\"fw-leak\", \"2\")\n    print(\"STORAGE REACHED\")\nexcept Exception:\n    print(\"storage blocked\")");
+  await page.locator('[data-action="run"]').click();await page.locator('#feedback .activity-failed-check').waitFor({timeout:120000});
+  const shown=await page.locator('#feedback pre').last().textContent();
+  assert(shown.includes('<img src=x onerror='),'printed markup is shown as text');assert(shown.includes('<script>top.__fwLeak=2</script>'));assert(shown.includes('storage blocked'));
+  assert.equal(await page.locator('#feedback img, #feedback script').count(),0,'no element is created from printed output');
+  assert.equal(await page.evaluate(()=>window.__fwLeak),undefined,'nothing ran in the page');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('fw-leak')),null);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('isolation-canary')),'private-progress');
+  assert.equal(await records(),before,'saved records are unchanged');
+  // Leave saved progress as it was: typing saved a draft, which later checks must not see.
+  await page.goto(app+'#home');await page.evaluate(raw=>{if(raw===null)localStorage.removeItem('fieldwork-python-v2');else localStorage.setItem('fieldwork-python-v2',raw);},savedRaw);await page.goto(app);await page.reload();
+ }
+ console.log('PASS printed output stays text and cannot reach saved progress or the page');
  result=await run('print("x" * 50000)');assert.equal(result.output.length,12000);
  result=await run('raise ValueError("useful error")');assert(result.error.includes('ValueError: useful error'));
  console.log('PASS output bound and useful exceptions');

@@ -78,7 +78,7 @@ check(track_check.returncode==0,'Track registry could not be read')
 if track_check.returncode==0:
     tracks={t['id']:t for t in json.loads(track_check.stdout)}
     check(tracks['java']['status']=='planned' and tracks['java']['runner'] is None,'Java status is not truthful')
-    check(tracks['python']['count']==75 and tracks['sql']['count']==9,'Unexpected Python/SQL curriculum size')
+    check(tracks['python']['count']==81 and tracks['sql']['count']==9,'Unexpected Python/SQL curriculum size')
     check(len({t['progressNamespace'] for t in tracks.values()})==3,'Tracks share progress storage')
 
 sqlite=json.loads((root/'audit/sqlite-runtime-verification.json').read_text())

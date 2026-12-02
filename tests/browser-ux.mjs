@@ -36,11 +36,11 @@ try{
   await route(page,'main');await page.reload();await page.locator('#welcome-title').waitFor();await home(page);
  });
  await check('chapter context, reflection save and stable returning Home',async page=>{
-  await route(page,'chapter/values');
+  await route(page,'chapter/decisions');
   const lesson=await page.locator('.lesson-grid').boundingBox(),start=await page.locator('.chapter-start').boundingBox();assert(lesson.y<start.y);
   await page.locator('.chapter-start [data-action="exercise"]').click();
-  assert.equal((await page.locator('.activity-exit').textContent()).trim(),'Back to chapter');assert.equal(await page.locator('.activity-exit').getAttribute('href'),'#chapter/values');
-  const correct=await page.evaluate(async()=>{const {TASKS}=await import('./content.js');return TASKS.find(t=>t.id==='v-trace').answer;});
+  assert.equal((await page.locator('.activity-exit').textContent()).trim(),'Back to chapter');assert.equal(await page.locator('.activity-exit').getAttribute('href'),'#chapter/decisions');
+  const correct=await page.evaluate(async()=>{const {TASKS}=await import('./content.js');return TASKS.find(t=>t.id==='d-edge').answer;});
   await page.locator(`[data-action="choice"][data-value="${correct}"]`).click();await page.locator('[data-action="check-choice"]').click();
   await page.locator('.activity-reflection summary').click();await page.locator('#reflection-text').fill('QA ONLY — I tracked the value after each line.');await page.locator('[data-action="complete"]').click();
   await route(page,'notes');assert((await page.locator('main').textContent()).includes('QA ONLY — I tracked the value after each line.'));
@@ -68,7 +68,7 @@ try{
   assert.equal(await page.locator('main h1').textContent(),'Chapters');assert.equal(await page.locator('[data-action="nav"]').getAttribute('aria-expanded'),'false');
   await page.locator('[data-action="text-size"]').click();assert.equal(await page.locator('html').getAttribute('data-text-size'),'large');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  await route(page,'start/python');await page.locator('[data-action="basics"]').click();await page.locator('.activity-exit').waitFor();assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.equal(await page.locator('.activity-exit').getAttribute('aria-label'),'Back to Get started');
+  await route(page,'start/python');await page.locator('[data-action="basics"]').click();await page.locator('.read-screen').waitFor();assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.equal((await page.locator('.breadcrumb').innerText()).replace(/\s+/g,' '),'Chapters / Before you code');
  },{width:390,height:844});
 }finally{
  await browser.close();

@@ -6,7 +6,7 @@ import {STAGES,TASKS} from '../dist/content.js';
 const now=new Date('2026-11-06T12:00:00Z');
 test('a new learner has one clear starting-check action',()=>{
  const home=homePlan(freshState(),STAGES,TASKS,now);
- assert.equal(home.phase,'assessment');assert.equal(home.currentStage,'values');
+ assert.equal(home.phase,'assessment');assert.equal(home.currentStage,'basics');
 });
 test('a partial starting check is offered for continuation',()=>{
  const s=freshState();s.diagnostic={finished:false,results:[{id:'v-trace',pass:true}]};

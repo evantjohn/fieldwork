@@ -1,8 +1,8 @@
 # Fieldwork contributor guidance
 
 Fieldwork is a static website for practising Python and SQL, with authored guidance,
-executable exercises, progress saved in the browser and Pip as its guide. It has 75
-Python exercises in 11 chapters and 9 SQL queries in 3 chapters. Java is planned.
+executable exercises, progress saved in the browser and Pip as its guide. It has 81
+Python exercises in 12 chapters and 9 SQL queries in 3 chapters. Java is planned.
 
 ## Scope and behaviour
 

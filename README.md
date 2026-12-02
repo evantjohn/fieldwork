@@ -9,7 +9,7 @@ explanation, write or fix a small piece of code, and real checks run it in your
 browser. Chapters you've worked on come back for review after a gap. There's no
 account: progress is saved in the browser.
 
-Python has 75 exercises in 11 chapters. SQL has 9 queries in 3 chapters. Java is
+Python has 81 exercises in 12 chapters. SQL has 9 queries in 3 chapters. Java is
 planned.
 
 ![Fieldwork Home: a short introduction, a Get started button and a read-only code sample from the first exercise](docs/images/home.png)
@@ -125,8 +125,8 @@ More detail: [execution boundary](docs/EXECUTION_ISOLATION.md),
 
 **Checked automatically:**
 
-- Every Python reference solution passes its exercise's checks (75 exercises,
-  162 checks), and every module parses.
+- Every Python reference solution passes its exercise's checks (81 exercises,
+  170 checks), and every module parses.
 - Unit tests cover scheduling, progress labels, backups and migration, the runner
   protocol, and SQL execution against the shipped SQLite build.
 - Browser tests in Chrome cover the first-visit and returning journeys, keyboard

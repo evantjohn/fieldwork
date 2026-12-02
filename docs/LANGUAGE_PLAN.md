@@ -5,7 +5,7 @@ for each language. A planned track is not available merely because it has a badg
 
 | Track | Current scope | Future work |
 | --- | --- | --- |
-| Python | 75 exercises across 11 chapters; Pyodide execution and tracing | Complete release acceptance before extending lessons |
+| Python | 81 exercises across 12 chapters; Pyodide execution and tracing | Complete release acceptance before extending lessons |
 | SQL | Nine foundation queries covering SELECT, WHERE, ordering, aggregation, NULL and joins; real SQLite execution | Complete acceptance, then consider a broader authored curriculum |
 | Java | Planned; no compiler, runtime or class library shipped | Validate compilation, browser execution, class-library licensing and performance together |
 

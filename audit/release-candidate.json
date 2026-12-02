@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "scope": "Frozen product and licensing inputs; QA-only scripts/docs are separate",
-  "candidate_sha256": "eb434974bfb186dd8a3ee09531e7ed8062cbb665290f4c253231dd26a6515e9d",
+  "candidate_sha256": "a82d3ffd55e4c922bfa30966ae94b86658bcb629338d96de7b831a037f7a003a",
   "files": [
     {
       "path": "LICENSE",
@@ -13,7 +13,7 @@
     },
     {
       "path": "build_content.py",
-      "sha256": "febdb641e6c610e91d73c48c53c921396f20e696cec8194dc5c766dca8dc1ae9"
+      "sha256": "f1e142289e260eab38dc2efc9e7ce784a5e5307659366eb4f20a1ec8d16da745"
     },
     {
       "path": "dist/404.html",
@@ -29,11 +29,11 @@
     },
     {
       "path": "dist/activity.js",
-      "sha256": "8e72d0d996c00337686f6b6b9d058e2e2e4a84c5918b76025d847c34ab6a848b"
+      "sha256": "66a3cd1176703555ef06aa75aed9a454aeb544df28af018a1136f66158349075"
     },
     {
       "path": "dist/app.js",
-      "sha256": "793fde6e08ee414aef627cc2b58b19b10198281d8563f03dcbbbfd8e2b86db4a"
+      "sha256": "912044101f0e84ed310eb1d7e663098fbc12f7a10ee25b5708049213d17e96f3"
     },
     {
       "path": "dist/brand-mark.svg",
@@ -41,11 +41,11 @@
     },
     {
       "path": "dist/content.js",
-      "sha256": "e0092f3fa1a6c560694acb364afe6ad4764cae7e54ef0ecf11d3fbd791bd768a"
+      "sha256": "1ebdd0d5a0ae4c0c2992e097422eb34fbf4777b81d3a965a734af99aedd2f3b6"
     },
     {
       "path": "dist/engine.js",
-      "sha256": "817924156156f2f88de857a5963ecaf278c494ef0059bee61ee620c4ad360be0"
+      "sha256": "6eece21142fd34b034538a7cf648bb9694f9a45f4da69a9496e9a358ebb35b41"
     },
     {
       "path": "dist/fonts/Manrope-latin.woff2",
@@ -285,7 +285,7 @@
     },
     {
       "path": "dist/python-worker.js",
-      "sha256": "165cb9a9988a99b1c3769f6f11f46100faa2491935a625ce70f0c6829dd3d4d6"
+      "sha256": "b5b4a893125f057b0980a8d086ea533706cd6e53e7d7ea12210e92dcbcd92326"
     },
     {
       "path": "dist/runner.js",
@@ -365,7 +365,7 @@
     },
     {
       "path": "dist/style.css",
-      "sha256": "b1f80a5d24e649c9b95d4ce02a968557b75389cd5de4e3139c2659323d4eb930"
+      "sha256": "1f26fe18084e954c1f7715b57f6e6815a6d8a5abba08464ca4f6c8ab6a942306"
     },
     {
       "path": "dist/tokens.css",
@@ -373,7 +373,7 @@
     },
     {
       "path": "dist/tracks.js",
-      "sha256": "6f9a3e829ca7aa285ba4e3f24b3c8a026219bdd479f27aa46e34746149c0d62f"
+      "sha256": "b1fddd6167d21ebbdae5688dbb583eabc5884870fa0d8e26b924de8601f6765f"
     }
   ]
 }

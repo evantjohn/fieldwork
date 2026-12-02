@@ -11,7 +11,7 @@ async function seed(p){await go(p,'home');await p.evaluate(async()=>{const {fres
 try{
  for(const width of [1440,390])await check('first visit introduces platform, then Python basics with authored explanation at '+width,async p=>{
   await go(p,'home');assert((await p.locator('main').textContent()).includes('Python and SQL'));assert.equal(await p.locator('#code-editor,[data-action="diagnostic"],.home-trust').count(),0);assert.equal(await p.locator('.breadcrumb').count(),0,'top-level pages have no breadcrumb');assert.equal(await p.locator('.sidebar>.language-pill').count(),0);await shot(p,'home-'+width);if(width===390){await p.locator('[data-action="nav"]').focus();await p.keyboard.press('Enter');assert(await p.evaluate(()=>!!document.activeElement.closest('.sidebar')));await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>document.activeElement.dataset.action),'nav');}
-  await p.locator('.welcome-actions a[href="#start"]').click();await p.locator('.start-languages').waitFor();await p.locator('.start-language[href="#start/python"]').click();await p.locator('[data-action="basics"]').waitFor();await shot(p,'start-python-'+width);await p.locator('[data-action="basics"]').click();await p.locator('.activity-concept[open]').waitFor();assert((await p.locator('.activity-concept').textContent()).includes('A variable is a name'));assert.equal(await p.locator('.activity-exit').getAttribute('href'),'#start/python');assert(await p.evaluate(()=>JSON.parse(localStorage.getItem('fieldwork-python-v2')).state.draftSupport['v-trace']));await shot(p,'beginner-'+width);await p.goBack();await p.locator('.start-routes').waitFor();assert.equal(new URL(p.url()).hash,'#start/python');assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await p.locator('.welcome-actions a[href="#start"]').click();await p.locator('.start-languages').waitFor();await p.locator('.start-language[href="#start/python"]').click();await p.locator('[data-action="basics"]').waitFor();await shot(p,'start-python-'+width);await p.locator('[data-action="basics"]').click();await p.locator('.read-screen').waitFor();assert.equal(new URL(p.url()).hash,'#chapter/basics/read');assert.equal(await p.locator('main h1').textContent(),'Chapter 0: Before you code');assert((await p.locator('.read-screen').textContent()).includes('A program is a list of instructions'));assert(await p.evaluate(()=>{const raw=localStorage.getItem('fieldwork-python-v2');return !raw||Object.keys(JSON.parse(raw).state.draftSupport).length===0;}),'nothing is marked as supported');await shot(p,'beginner-'+width);await p.goBack();await p.locator('.start-routes').waitFor();assert.equal(new URL(p.url()).hash,'#start/python');assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  },width);
  await check('SQL selection uses its real explanation, query checks and separate draft',async p=>{
   await go(p,'start');await p.locator('[href="#start/sql"]').click();assert((await p.locator('.start-routes').textContent()).includes('4-question'));await p.locator('[data-action="basics"]').click();await p.locator('.activity-concept[open]').waitFor();const code=p.getByRole('textbox',{name:'Your SQL query',exact:true});await code.fill('SELECT title FROM books;');await p.locator('[data-action="run"]').click();await p.locator('.activity-failed-check').waitFor({timeout:120000});await code.fill('SELECT title, genre FROM books;');await p.locator('[data-action="run"]').click();await p.locator('#result-stage:not([hidden])').waitFor({timeout:120000});await p.locator('[data-action="complete"]').click();assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('fieldwork-sql-v2')).state.records.length),1);assert.equal(await p.evaluate(()=>localStorage.getItem('fieldwork-python-v2')),null);
@@ -35,8 +35,10 @@ try{
   await seed(p);const before=await p.evaluate(()=>localStorage.getItem('fieldwork-python-v2'));await go(p,'home');assert.equal(await p.evaluate(()=>localStorage.getItem('fieldwork-python-v2')),before);await p.locator('.platform-tools>summary').click();await p.keyboard.press('Escape');assert.equal(await p.locator('.platform-tools').getAttribute('open'),null);assert(await p.locator('.platform-tools>summary').evaluate(e=>e===document.activeElement));await p.keyboard.press('Enter');await p.locator('#welcome-title').click();assert.equal(await p.locator('.platform-tools').getAttribute('open'),null);await p.locator('.platform-tools>summary').click();await p.locator('.platform-tools a[href="#notes"]').click();await p.locator('h1').filter({hasText:'Notes'}).waitFor();await go(p,'today');assert.equal(new URL(p.url()).hash,'#learning');await go(p,'get-started');assert.equal(new URL(p.url()).hash,'#start');
  });
  for(const width of [1440,390])await check('chapter example keeps its line breaks and automatic help is described as automatic at '+width,async p=>{
-  await go(p,'start/python');await p.locator('[data-action="basics"]').click();await p.locator('.activity-concept[open]').waitFor();
+  await go(p,'chapter/values/practise');await p.locator('[data-action="exercise"][data-id="v-rate"]').first().click();await p.locator('.activity-concept summary').click();await p.locator('.activity-concept[open]').waitFor();
   const lines=(await p.locator('.activity-concept .activity-example code').innerText()).split('\n').filter(Boolean);assert(lines.length>=5,'example rendered as '+lines.length+' line(s)');
+  // SQL's basics route still opens help automatically, and says so.
+  await go(p,'start/sql');await p.locator('[data-action="basics"]').click();await p.locator('.activity-concept[open]').waitFor();
   const help=await p.locator('.activity-concept small').textContent();assert(help.includes('because the help is open'));assert(!help.includes('Opening this help'));
  },width);
  await check('unknown and stale routes land on a real page without trapping Back',async p=>{
@@ -65,7 +67,7 @@ try{
  const waitInView=(p,s)=>p.waitForFunction(s=>{const e=document.querySelector(s);if(!e)return false;const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;},s,{timeout:3000});
  for(const width of [1440,390])await check('quiz feedback appears below the answers, in view and focused, for wrong and right answers at '+width,async p=>{
   // Prediction: a wrong answer, then the right one.
-  await go(p,'chapter/values');await p.locator('[data-action="exercise"][data-id="v-trace"]').first().click();
+  await go(p,'chapter/values/practise');await p.locator('[data-action="exercise"][data-id="v-trace"]').first().click();
   const hints=await p.evaluate(()=>import('./content.js').then(m=>m.TASKS.find(t=>t.id==='v-trace').choiceHints));
   await p.locator('[data-action="choice"][data-value="0"]').click();await p.locator('[data-action="check-choice"]').click();
   await waitInView(p,'#quiz-feedback');
@@ -97,22 +99,24 @@ try{
  },width);
  await check('with reduced motion, quiz feedback is in view straight after Check at 390',async p=>{
   await p.emulateMedia({reducedMotion:'reduce'});
-  await go(p,'start/python');await p.locator('[data-action="basics"]').click();
+  await go(p,'chapter/values/practise');await p.locator('[data-action="exercise"][data-id="v-trace"]').first().click();
+  // Open the help so the page is long and the feedback starts below the screen, as on the old basics route.
+  await p.locator('.activity-concept summary').click();await p.locator('.activity-concept[open]').waitFor();
   await p.locator('[data-action="choice"][data-value="0"]').click();await p.locator('[data-action="check-choice"]').click();
   assert(await inView(p,'#quiz-feedback'),'wrong-answer feedback is in view without waiting');
   await p.locator('[data-action="choice"][data-value="1"]').click();await p.locator('[data-action="check-choice"]').click();
   assert(await inView(p,'#result-title'),'the result is in view without waiting');
  },390);
  await check('every route has its own page title',async p=>{
-  for(const [route,title] of [['home','Fieldwork: practise Python and SQL'],['start','Get started – Fieldwork'],['start/python','Get started – Fieldwork'],['learning','My learning – Fieldwork'],['chapters','Chapters – Fieldwork'],['chapter/values','Values & text – Fieldwork'],['settings','Settings & backups – Fieldwork'],['notes','Notes – Fieldwork'],['playground','Playground – Fieldwork']]){
+  for(const [route,title] of [['home','Fieldwork: practise Python and SQL'],['start','Get started – Fieldwork'],['start/python','Get started – Fieldwork'],['learning','My learning – Fieldwork'],['chapters','Chapters – Fieldwork'],['chapter/values','Chapter 1: Values & text – Fieldwork'],['settings','Settings & backups – Fieldwork'],['notes','Notes – Fieldwork'],['playground','Playground – Fieldwork']]){
    await go(p,route);assert.equal(await p.title(),title,route);
   }
-  await go(p,'chapter/values');await p.locator('[data-action="exercise"][data-id="v-rate"]').first().click();await p.locator('#question-stage').waitFor();
+  await go(p,'chapter/values/practise');await p.locator('[data-action="exercise"][data-id="v-rate"]').first().click();await p.locator('#question-stage').waitFor();
   assert.equal(await p.title(),'A useful first calculation – Fieldwork','an exercise is named in the title');
  });
  await check('focus follows Run & check: Stop while running, the feedback after a failed run, Run after stopping',async p=>{
   const focused=()=>p.evaluate(()=>{const a=document.activeElement;return a?.dataset?.action||a?.id||a?.tagName;});
-  await go(p,'chapter/values');await p.locator('[data-action="exercise"][data-id="v-rate"]').first().click();
+  await go(p,'chapter/values/practise');await p.locator('[data-action="exercise"][data-id="v-rate"]').first().click();
   await p.fill('#code-editor','total = 240\nlate = 60\nprint(late)');
   await p.locator('[data-action="run"]').click();
   assert.equal(await focused(),'stop','focus moves to Stop while the code runs');
@@ -127,6 +131,55 @@ try{
   await p.locator('[data-action="run"]').click();await p.locator('[data-run-label]',{hasText:'Running'}).waitFor({timeout:120000});
   await p.locator('[data-action="stop"]').click();
   assert.equal(await focused(),'run','focus returns to Run after Stop');
+ });
+ const nothingSaved=p=>p.evaluate(()=>localStorage.getItem('fieldwork-python-v2'));
+ for(const width of [1440,390])await check('Chapter 0 Read runs its example with one click; errors show the line, the last line and the full error at '+width,async p=>{
+  await go(p,'chapter/basics/read/1');await p.locator('[data-action="snippet-run"]').click();await p.locator('.snippet-output .console-output').waitFor({timeout:120000});
+  assert.equal((await p.locator('.snippet-output .console-output').innerText()).trim(),'Hello\nThis program has two lines.');
+  await go(p,'chapter/basics/read/3');await p.locator('[data-action="snippet-run"]').click();await p.locator('.snippet-output .activity-error').waitFor({timeout:120000});
+  assert.equal((await p.locator('.snippet-output .console-output').innerText()).trim(),'Start','lines before the error still ran');
+  assert.equal((await p.locator('.snippet-output .activity-error strong').innerText()).trim(),'Error on line 2');
+  assert.equal((await p.locator('.snippet-output .error-last').innerText()).trim(),"NameError: name 'prnt' is not defined. Did you mean: 'print'?");
+  assert.equal(await p.locator('.snippet-output .activity-error summary').innerText(),'Show full error');
+  await p.locator('.snippet-output .activity-error summary').click();const full=await p.locator('.snippet-output .activity-error pre').innerText();
+  assert(full.includes('File "your_code.py", line 2'),full);assert(!full.includes('<exec>'),'the runner’s own line is hidden');assert(!full.includes('solution.py'));
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert.equal(await nothingSaved(p),null,'running a Read example saves nothing');
+ },width);
+ await check('Try: Pip responds to the change, and nothing is saved or marked supported',async p=>{
+  await go(p,'chapter/basics/try');
+  await p.fill('#snippet-try-1','print(60 * 48)');await p.locator('[data-snippet="try-1"] [data-action="snippet-run"]').click();
+  await p.locator('#try-response-1:not(:empty)').waitFor({timeout:120000});assert((await p.locator('#try-response-1').innerText()).includes('Python did the sum before printing'));
+  await p.fill('#snippet-try-1','print(60 * 24)');await p.locator('[data-snippet="try-1"] [data-action="snippet-run"]').click();
+  await p.waitForFunction(()=>document.querySelector('#try-response-1').innerText.includes('Change 24 to 48'),null,{timeout:120000});
+  assert.equal(await nothingSaved(p),null,'Try saves nothing');
+ });
+ await check('Check: no hints, help or tools; passes are saved as done without help; the chapter is done after all three',async p=>{
+  await go(p,'chapters');assert.equal((await p.locator('.chapter-row-number').first().innerText()).trim(),'0');assert.equal((await p.locator('.chapter-row-link').first().innerText()).trim(),'Before you code');
+  const answers={'b-check-ready':'print("Ready to start")','b-check-greeting':'print("Good morning")','b-check-hours':'print("Hours in a week")\nprint(7 * 24)'};
+  for(const [id,answer] of Object.entries(answers)){
+   await go(p,'chapter/basics/check');await p.locator(`[data-action="exercise"][data-id="${id}"]`).click();await p.locator('#code-editor').waitFor();
+   assert.equal(await p.locator('[data-action="hint"]').count(),0,'no nudges');assert.equal(await p.locator('.activity-concept').count(),0,'no help panel');assert.equal(await p.locator('#activity-tools').count(),0,'no tools');
+   if(id==='b-check-ready'){await p.fill('#code-editor','print("ready")');await p.locator('[data-action="run"]').click();await p.locator('#feedback .activity-failed-check').waitFor({timeout:120000});}
+   await p.fill('#code-editor',answer);await p.locator('[data-action="run"]').click();await p.locator('#result-stage:not([hidden])').waitFor({timeout:120000});
+   await p.locator('[data-action="complete"]').click();await p.waitForFunction(()=>location.hash==='#chapter/basics/check');
+  }
+  const records=await p.evaluate(()=>JSON.parse(localStorage.getItem('fieldwork-python-v2')).state.records);
+  assert.deepEqual(records.map(r=>[r.taskId,r.pass,r.assisted]),[['b-check-ready',true,false],['b-check-greeting',true,false],['b-check-hours',true,false]]);
+  await p.locator('.chapter-done').waitFor();assert((await p.locator('.chapter-done').innerText()).includes('Chapter 0 done'));
+ });
+ await check('daily practice sends a new learner whose chapter is Chapter 0 to its Read step, not its Check exercises',async p=>{
+  const seed=withRecord=>p.evaluate(async withRecord=>{const {freshState}=await import('./engine.js'),{getTrack}=await import('./tracks.js'),{saveProgress}=await import('./progress.js');
+   const s=freshState();s.diagnostic={finished:true,results:[{id:'v-trace',pass:false,assisted:false},{id:'d-edge',pass:false,assisted:false}]};
+   if(withRecord)s.records=[{taskId:'b-check-ready',stage:'basics',pass:true,assisted:false,at:new Date().toISOString(),confidence:'unsure',note:'',mode:'practice'}];
+   saveProgress(localStorage,getTrack('python'),s);},withRecord);
+  await go(p,'home');await seed(false);await p.reload();await go(p,'learning');
+  await p.locator('main [data-action="daily"]').first().click();await p.waitForFunction(()=>location.hash==='#chapter/basics/read');
+  await p.locator('.read-screen').waitFor();assert.equal(await p.locator('#question-stage').count(),0,'no Check exercise opened');
+  assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('fieldwork-python-v2')).state.sessions),{},'no session was created');
+  // Once a Chapter 0 exercise is saved, daily practice opens a session as before.
+  await seed(true);await p.reload();await go(p,'learning');
+  await p.locator('main [data-action="daily"]').first().click();await p.locator('#question-stage').waitFor();assert.equal(new URL(p.url()).hash,'#practice');
  });
  await check('Settings tells a new learner how many questions the starting check has',async p=>{
   await go(p,'settings');assert.equal((await p.locator('main h3',{hasText:'Starting check'}).locator('xpath=following-sibling::p[1]').textContent()).trim(),'8 questions that recommend a chapter to start with.');

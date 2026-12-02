@@ -2,7 +2,7 @@
 
 Fieldwork is a public preview at
 [fieldwork-learn.pages.dev](https://fieldwork-learn.pages.dev). Public-launch
-acceptance is still open. Python has 75 exercises; SQL is a nine-query
+acceptance is still open. Python has 81 exercises; SQL is a nine-query
 foundation; Java is planned.
 
 - **Release workflows are separate.** Public website launch does not require a

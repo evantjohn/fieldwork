@@ -2,7 +2,7 @@
 
 `dist/tracks.js` owns each track's curriculum, diagnostic IDs, runner ID,
 curriculum version, namespace, mission IDs, file extension and trace capability.
-Python has 75 exercises, SQL has nine foundation queries, and Java is reserved
+Python has 81 exercises, SQL has nine foundation queries, and Java is reserved
 but planned. `createRunner(trackId)` rejects planned and unknown tracks.
 
 The UI selects a track outside the exercise screen, then reuses the existing
