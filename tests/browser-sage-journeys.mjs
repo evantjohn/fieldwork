@@ -61,6 +61,48 @@ try{
   await go(p,'learning');assert.equal(await p.locator('.pip-introduction').count(),0,'Pip does not repeat the card while the check is unfinished');
   assert((await p.locator('#next-step-title + p').textContent()).includes('You’re on question 2 of 8'));
  });
+ const inView=(p,s)=>p.evaluate(s=>{const e=document.querySelector(s);if(!e)return false;const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;},s);
+ const waitInView=(p,s)=>p.waitForFunction(s=>{const e=document.querySelector(s);if(!e)return false;const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;},s,{timeout:3000});
+ for(const width of [1440,390])await check('quiz feedback appears below the answers, in view and focused, for wrong and right answers at '+width,async p=>{
+  // Prediction: a wrong answer, then the right one.
+  await go(p,'chapter/values');await p.locator('[data-action="exercise"][data-id="v-trace"]').first().click();
+  const hints=await p.evaluate(()=>import('./content.js').then(m=>m.TASKS.find(t=>t.id==='v-trace').choiceHints));
+  await p.locator('[data-action="choice"][data-value="0"]').click();await p.locator('[data-action="check-choice"]').click();
+  await waitInView(p,'#quiz-feedback');
+  assert.equal(await p.evaluate(()=>document.activeElement?.id),'quiz-feedback');
+  assert.equal((await p.locator('#quiz-feedback-title').textContent()).trim(),'Not quite.');
+  assert.equal((await p.locator('#quiz-feedback-hint').textContent()).trim(),hints[0]);
+  assert(await p.locator('#quiz-feedback .pip').isVisible(),'Pip appears with the feedback');
+  assert(await p.locator('[data-action="check-choice"]').isEnabled(),'the learner can try again');
+  await p.locator('[data-action="choice"][data-value="1"]').click();
+  assert.equal(await p.locator('#quiz-feedback').count(),0,'changing the answer clears the old feedback');
+  await p.locator('[data-action="check-choice"]').click();
+  await waitInView(p,'#result-title');await waitInView(p,'.activity-continue');
+  assert.equal(await p.evaluate(()=>document.activeElement?.id),'result-title');
+  assert(await p.locator('.activity-answer-card pre').isVisible(),'the code stays on screen');
+  assert(await p.locator('[data-action="choice"][data-value="1"]').isDisabled(),'the answers are locked');
+  assert(await p.locator('.activity-support-note').isVisible(),'the hint after a wrong answer counts as support');
+  // Ordering: the starting order is wrong; then arrange the authored order.
+  await go(p,'chapter/loops');await p.locator('[data-action="exercise"][data-id="l-order"]').first().click();
+  await p.locator('[data-action="check-order"]').click();
+  await waitInView(p,'#quiz-feedback');
+  assert.equal(await p.evaluate(()=>document.activeElement?.id),'quiz-feedback');
+  assert.equal((await p.locator('#quiz-feedback-hint').textContent()).trim(),'Line 1 is in the wrong place. Think about what has to exist before it runs.');
+  const lines=await p.evaluate(()=>import('./content.js').then(m=>m.TASKS.find(t=>t.id==='l-order').lines));
+  for(let i=0;i<lines.length;i++){for(;;){const current=await p.locator('.parsons-row code').allTextContents();const j=current.indexOf(lines[i]);if(j<=i)break;await p.locator(`[data-action="move"][data-index="${j}"][data-direction="-1"]`).click();}}
+  await p.locator('[data-action="check-order"]').click();
+  await waitInView(p,'#result-title');await waitInView(p,'.activity-continue');
+  assert.equal(await p.evaluate(()=>document.activeElement?.id),'result-title');
+  assert(await p.locator('[data-action="move"]').first().isDisabled(),'the lines are locked');
+ },width);
+ await check('with reduced motion, quiz feedback is in view straight after Check at 390',async p=>{
+  await p.emulateMedia({reducedMotion:'reduce'});
+  await go(p,'start/python');await p.locator('[data-action="basics"]').click();
+  await p.locator('[data-action="choice"][data-value="0"]').click();await p.locator('[data-action="check-choice"]').click();
+  assert(await inView(p,'#quiz-feedback'),'wrong-answer feedback is in view without waiting');
+  await p.locator('[data-action="choice"][data-value="1"]').click();await p.locator('[data-action="check-choice"]').click();
+  assert(await inView(p,'#result-title'),'the result is in view without waiting');
+ },390);
  await check('Settings tells a new learner how many questions the starting check has',async p=>{
   await go(p,'settings');assert.equal((await p.locator('main h3',{hasText:'Starting check'}).locator('xpath=following-sibling::p[1]').textContent()).trim(),'8 questions that recommend a chapter to start with.');
  });

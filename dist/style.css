@@ -1379,3 +1379,12 @@ h1,h2,h3,#feedback{scroll-margin-top:80px}
  .chapter-row-meta{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-top:8px}
 }
 .start-route-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.quiz-feedback{display:flex;align-items:flex-start;gap:14px;margin-top:4px;padding:16px 18px;border:1px solid #d5c09a;border-radius:var(--surface-radius);background:var(--warning-surface);color:var(--warning-ink);scroll-margin:16px}
+.quiz-feedback:focus{outline:none}
+.quiz-feedback:focus-visible{outline:3px solid var(--focus-ring);outline-offset:4px}
+.quiz-feedback .pip-feedback{width:48px;height:48px;flex-shrink:0}
+.quiz-feedback strong{display:block;font-size:1rem;font-weight:700}
+.quiz-feedback p{margin:4px 0 0;font-size:.95rem;line-height:1.7;color:var(--warning-ink)}
+#question-stage .activity-result{max-width:none;margin:0;padding:24px 0 0;scroll-margin:16px}
+.activity-answer-card .choice:disabled{opacity:1}
+.activity-answer-card .choice:disabled:not(.selected){color:var(--text-muted)}
