@@ -139,11 +139,15 @@ More detail: [execution boundary](docs/EXECUTION_ISOLATION.md),
   caching and cross-origin rules. The Chrome journey tests also pass against the
   live site.
 
+**Checked by hand:**
+
+- On 2 December 2026, the live site behaved the same as in Chrome in Safari 26.2 on
+  macOS and on an iPhone 16 Pro Max (iOS 18.6.2). These were checks of normal use,
+  not the full device checklist.
+
 **Not verified:**
 
-- Safari: native checks so far cover an earlier build. Playwright's WebKit isn't
-  Safari.
-- Physical phones and tablets, and spoken screen readers.
+- iPad and Android devices, and spoken screen readers.
 - A full Python and SQL journey on the live site, including backups and restore.
 - Learning outcomes. The review intervals, session sizes and progress labels are
   fixed rules that haven't been tested with learners.

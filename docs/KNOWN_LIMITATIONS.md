@@ -15,13 +15,14 @@ foundation; Java is planned.
   On 2 December 2026 the automated host check confirmed that all 89 files are
   served exactly as built, with the expected content types, security headers,
   caching and cross-origin rules, and the Chrome journey tests passed against the
-  live site. Earlier native Safari evidence doesn't cover the revised interface.
+  live site. The same day it was checked by hand in Safari 26.2 on macOS and on an
+  iPhone 16 Pro Max (iOS 18.6.2), where it behaved as in Chrome.
   The app pages send no Content-Security-Policy header; the code sandbox sets its
   own.
-- **Acceptance is incomplete.** Actual Safari, physical iPhone/iPad/Android, spoken
-  screen-reader journeys and a full Python and SQL journey on the live site,
-  including backups and restore, are still required. Playwright WebKit is not
-  actual Safari.
+- **Acceptance is incomplete.** The full device checklist (including Safari import
+  and restore, iPad and Android), spoken screen-reader journeys and a full Python
+  and SQL journey on the live site, including backups and restore, are still
+  required. Playwright WebKit is not actual Safari.
 - **Accessibility acceptance remains open.** The local Home/workspace repairs fix
   the reported SQL editor name, focus, contrast and selected-answer defects.
   Automated Chrome/Firefox keyboard and Chrome forced-colour/semantic checks do not replace
