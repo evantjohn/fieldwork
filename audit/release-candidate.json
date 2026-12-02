@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "scope": "Frozen product and licensing inputs; QA-only scripts/docs are separate",
-  "candidate_sha256": "c722039fd203c6f9f42fd08a776ab61d9ec8598c79447170c08a6f9cc00943e9",
+  "candidate_sha256": "eb434974bfb186dd8a3ee09531e7ed8062cbb665290f4c253231dd26a6515e9d",
   "files": [
     {
       "path": "LICENSE",
@@ -33,7 +33,7 @@
     },
     {
       "path": "dist/app.js",
-      "sha256": "8eda1224f1ed245a26a147669f52c9a6832160597b2eeb22aa8fb927a9263e51"
+      "sha256": "793fde6e08ee414aef627cc2b58b19b10198281d8563f03dcbbbfd8e2b86db4a"
     },
     {
       "path": "dist/brand-mark.svg",
