@@ -8,6 +8,7 @@ export function activityView(task, attempt, feedback, busy=false,language='Pytho
   if(busy)guide=feedback?.loading?.startsWith('Running ')?'Your code is running. Select Stop if it takes too long.':language+' is getting ready. '+(language==='Python'?'Pandas takes longer to load. ':'')+'Your code stays in the editor if you select Stop.';
   else if(feedback?.outdated)guide='You changed the code during the run. Select Run & check again to test this version.';
   else if(feedback?.error){guide='There’s a clue in the error below. Fix one thing at a time, or ask me for a nudge.';mood='think';}
+  else if(feedback?.quiz&&!result){/* Keep the instruction: the feedback below the answers says what to try. */}
   else if(feedback?.message&&!result){guide=feedback.message;mood='think';}
   else if(feedback&&!result){const failed=feedback.checks?.find(c=>!c.pass);guide=code?(failed?`The check “${failed.label}” didn’t pass. See what it expects, change one thing, then run again.`:'One check didn’t pass. See what it expects, change one thing, then run again.'):'That’s not it. Follow the code one line at a time, or ask me for a nudge.';mood='think';}
   if(result){guide='That works. Read why below, then carry on.';mood='celebrate';}

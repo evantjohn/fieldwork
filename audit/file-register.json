@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "algorithm": "SHA-256",
   "publication_policy": "scripts/public_source.py",
   "excludes": [
@@ -75,7 +75,7 @@
     {
       "path": "audit/release-candidate.json",
       "bytes": 13267,
-      "sha256": "4cff08771da3cf3b8394b566d0158a239f2d2ba8162f1d32a170c13440ae100f"
+      "sha256": "20e6a7071094150a44dfc72a06ac5815fcf51e889177f64f45d4c0cb71aaee88"
     },
     {
       "path": "audit/release-qa.json",
@@ -154,8 +154,8 @@
     },
     {
       "path": "build_content.py",
-      "bytes": 64393,
-      "sha256": "862a3b952a4869a0f35914294321059d557e342fab4945203867bef94722fe2c"
+      "bytes": 67183,
+      "sha256": "febdb641e6c610e91d73c48c53c921396f20e696cec8194dc5c766dca8dc1ae9"
     },
     {
       "path": "dist/404.html",
@@ -174,13 +174,13 @@
     },
     {
       "path": "dist/activity.js",
-      "bytes": 1902,
-      "sha256": "c8989a775434aae8f4cd73c149b2ce4be8c4fe62d2e2832873947487b470ed5a"
+      "bytes": 2015,
+      "sha256": "8e72d0d996c00337686f6b6b9d058e2e2e4a84c5918b76025d847c34ab6a848b"
     },
     {
       "path": "dist/app.js",
-      "bytes": 88300,
-      "sha256": "f9eecb5ac99671ca9ad675b105b7e0b05ff67e2d215856c77ab4ae25d7a38310"
+      "bytes": 90239,
+      "sha256": "8eda1224f1ed245a26a147669f52c9a6832160597b2eeb22aa8fb927a9263e51"
     },
     {
       "path": "dist/brand-mark.svg",
@@ -189,8 +189,8 @@
     },
     {
       "path": "dist/content.js",
-      "bytes": 75092,
-      "sha256": "8a5b2bb7ce655be780082254c584a9d4b514db4166ba95f154f21f52a0c95cd7"
+      "bytes": 77909,
+      "sha256": "e0092f3fa1a6c560694acb364afe6ad4764cae7e54ef0ecf11d3fbd791bd768a"
     },
     {
       "path": "dist/engine.js",
@@ -594,8 +594,8 @@
     },
     {
       "path": "dist/style.css",
-      "bytes": 89107,
-      "sha256": "e718ff103b283eaf2d21ce10eecb16c0b6b5d92ec2c6b35f3d64268df8930591"
+      "bytes": 89909,
+      "sha256": "b1f80a5d24e649c9b95d4ce02a968557b75389cd5de4e3139c2659323d4eb930"
     },
     {
       "path": "dist/tokens.css",
@@ -734,8 +734,8 @@
     },
     {
       "path": "tests/activity.test.mjs",
-      "bytes": 2251,
-      "sha256": "cff5a50ab7e6e2aad3c1f7f178a9261386a9249e86358f7fa8f350440c51f139"
+      "bytes": 2639,
+      "sha256": "52158cd1ac79659323a90b0a7db898d658b500168fe9546f7aa89fcea119e795"
     },
     {
       "path": "tests/browser-isolation.mjs",
@@ -764,8 +764,8 @@
     },
     {
       "path": "tests/browser-sage-journeys.mjs",
-      "bytes": 15226,
-      "sha256": "05b8c8c532f422053e11c0e7136dabe5770afd6c5075cb45d662542456b0408b"
+      "bytes": 19232,
+      "sha256": "6ada49a543cf7d6450def2fe4cdc59e8d1601ab6868ad6965bfa45b0adff53d3"
     },
     {
       "path": "tests/browser-ui-audit.mjs",
@@ -811,6 +811,11 @@
       "path": "tests/progress.test.mjs",
       "bytes": 4181,
       "sha256": "3a708ff7cac975282137722e9ccf01a8a573b64aef4b0398ac1affe623eb2896"
+    },
+    {
+      "path": "tests/quiz-hints.test.mjs",
+      "bytes": 763,
+      "sha256": "548833981427fb782218daf07eb8874ecfb06a362e6b2a80c02c3b3460acc0df"
     },
     {
       "path": "tests/runner.test.mjs",
