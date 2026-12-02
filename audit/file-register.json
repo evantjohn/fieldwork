@@ -75,7 +75,7 @@
     {
       "path": "audit/release-candidate.json",
       "bytes": 13267,
-      "sha256": "20e6a7071094150a44dfc72a06ac5815fcf51e889177f64f45d4c0cb71aaee88"
+      "sha256": "e49dc700607cb67897506d938c56dd6b462b9142dcb0dcd748e014614318fc07"
     },
     {
       "path": "audit/release-qa.json",
@@ -179,8 +179,8 @@
     },
     {
       "path": "dist/app.js",
-      "bytes": 90239,
-      "sha256": "8eda1224f1ed245a26a147669f52c9a6832160597b2eeb22aa8fb927a9263e51"
+      "bytes": 91455,
+      "sha256": "793fde6e08ee414aef627cc2b58b19b10198281d8563f03dcbbbfd8e2b86db4a"
     },
     {
       "path": "dist/brand-mark.svg",
@@ -764,8 +764,8 @@
     },
     {
       "path": "tests/browser-sage-journeys.mjs",
-      "bytes": 19232,
-      "sha256": "6ada49a543cf7d6450def2fe4cdc59e8d1601ab6868ad6965bfa45b0adff53d3"
+      "bytes": 21576,
+      "sha256": "41d86471b06992f9b4be354ba786fa76320f6019c568025c243f38518f3f09c2"
     },
     {
       "path": "tests/browser-ui-audit.mjs",

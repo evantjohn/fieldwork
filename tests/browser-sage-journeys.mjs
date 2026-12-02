@@ -103,6 +103,31 @@ try{
   await p.locator('[data-action="choice"][data-value="1"]').click();await p.locator('[data-action="check-choice"]').click();
   assert(await inView(p,'#result-title'),'the result is in view without waiting');
  },390);
+ await check('every route has its own page title',async p=>{
+  for(const [route,title] of [['home','Fieldwork: practise Python and SQL'],['start','Get started – Fieldwork'],['start/python','Get started – Fieldwork'],['learning','My learning – Fieldwork'],['chapters','Chapters – Fieldwork'],['chapter/values','Values & text – Fieldwork'],['settings','Settings & backups – Fieldwork'],['notes','Notes – Fieldwork'],['playground','Playground – Fieldwork']]){
+   await go(p,route);assert.equal(await p.title(),title,route);
+  }
+  await go(p,'chapter/values');await p.locator('[data-action="exercise"][data-id="v-rate"]').first().click();await p.locator('#question-stage').waitFor();
+  assert.equal(await p.title(),'A useful first calculation – Fieldwork','an exercise is named in the title');
+ });
+ await check('focus follows Run & check: Stop while running, the feedback after a failed run, Run after stopping',async p=>{
+  const focused=()=>p.evaluate(()=>{const a=document.activeElement;return a?.dataset?.action||a?.id||a?.tagName;});
+  await go(p,'chapter/values');await p.locator('[data-action="exercise"][data-id="v-rate"]').first().click();
+  await p.fill('#code-editor','total = 240\nlate = 60\nprint(late)');
+  await p.locator('[data-action="run"]').click();
+  assert.equal(await focused(),'stop','focus moves to Stop while the code runs');
+  await p.locator('#feedback .activity-failed-check').waitFor({timeout:120000});
+  await p.waitForFunction(()=>document.activeElement?.id==='feedback');
+  // Run from the editor with the keyboard: focus stays in the editor.
+  await p.locator('#code-editor').focus();await p.keyboard.press(process.platform==='darwin'?'Meta+Enter':'Control+Enter');
+  await p.locator('#feedback .activity-failed-check').waitFor({timeout:120000});await p.waitForFunction(()=>!document.querySelector('[data-action="stop"]'));
+  assert.equal(await focused(),'code-editor','running from the editor leaves focus in the editor');
+  // Stop a run that never ends: focus returns to Run.
+  await p.fill('#code-editor','while True:\n    pass');
+  await p.locator('[data-action="run"]').click();await p.locator('[data-run-label]',{hasText:'Running'}).waitFor({timeout:120000});
+  await p.locator('[data-action="stop"]').click();
+  assert.equal(await focused(),'run','focus returns to Run after Stop');
+ });
  await check('Settings tells a new learner how many questions the starting check has',async p=>{
   await go(p,'settings');assert.equal((await p.locator('main h3',{hasText:'Starting check'}).locator('xpath=following-sibling::p[1]').textContent()).trim(),'8 questions that recommend a chapter to start with.');
  });
