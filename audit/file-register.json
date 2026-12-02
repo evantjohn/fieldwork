@@ -34,8 +34,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 11010,
-      "sha256": "f2c350b0bd7a5f9749481d94a393c10ea02dc2bd0a1fdee334ed42992ce3b5d9"
+      "bytes": 11437,
+      "sha256": "4d26c19e632457a0171ffe5b8c0abbd29834d571ef1893a9b7d395029318b637"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -619,8 +619,8 @@
     },
     {
       "path": "docs/KNOWN_LIMITATIONS.md",
-      "bytes": 4625,
-      "sha256": "c9912323680354be6762b0740256cc368a8fed54e6e3e9d2629e0a2b324d1357"
+      "bytes": 4923,
+      "sha256": "f0759cc192702175f3527e32ca2d14daaba509bafb8d0d1c4401e122c96e3d94"
     },
     {
       "path": "docs/LANGUAGE_PLAN.md",

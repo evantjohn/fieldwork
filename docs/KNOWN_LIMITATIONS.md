@@ -1,7 +1,9 @@
 # Known limitations
 
-Fieldwork is a working release candidate, not a completed public launch. Python
-has 75 exercises; SQL is a nine-query foundation; Java is planned.
+Fieldwork is a public preview at
+[fieldwork-learn.pages.dev](https://fieldwork-learn.pages.dev). Public-launch
+acceptance is still open. Python has 75 exercises; SQL is a nine-query
+foundation; Java is planned.
 
 - **Release workflows are separate.** Public website launch does not require a
   signed ZIP or preview-login restrictions. Protected staging and the optional
@@ -9,10 +11,17 @@ has 75 exercises; SQL is a nine-query foundation; Java is planned.
   recommended feedback, not a blocker. The support matrix, agreed 24 November
   2026, is recorded in the ledger with its desktop browsers and named
   VoiceOver/Safari and TalkBack/Chrome combinations.
-- **Studio integration is local.** The chosen sage interface and separated entry journeys have local Chrome/Firefox evidence in the verification summary. Earlier native Safari and host evidence does not certify the revised interface. No deployment was performed.
+- **The public preview is deployed.** The sage interface runs on Cloudflare Pages.
+  On 2 December 2026 the automated host check confirmed that all 89 files are
+  served exactly as built, with the expected content types, security headers,
+  caching and cross-origin rules, and the Chrome journey tests passed against the
+  live site. Earlier native Safari evidence doesn't cover the revised interface.
+  The app pages send no Content-Security-Policy header; the code sandbox sets its
+  own.
 - **Acceptance is incomplete.** Actual Safari, physical iPhone/iPad/Android, spoken
-  screen-reader journeys, remaining host/privacy/cache acceptance and final clean
-  end-to-end acceptance are still required. Playwright WebKit is not actual Safari.
+  screen-reader journeys and a full Python and SQL journey on the live site,
+  including backups and restore, are still required. Playwright WebKit is not
+  actual Safari.
 - **Accessibility acceptance remains open.** The local Home/workspace repairs fix
   the reported SQL editor name, focus, contrast and selected-answer defects.
   Automated Chrome/Firefox keyboard and Chrome forced-colour/semantic checks do not replace

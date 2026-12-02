@@ -1,12 +1,16 @@
 # Fieldwork
 
+Try it: [fieldwork-learn.pages.dev](https://fieldwork-learn.pages.dev). This is a
+public preview; see [What's verified, and what
+isn't](#whats-verified-and-what-isnt).
+
 Fieldwork is a free website for practising Python and SQL. You read a short
 explanation, write or fix a small piece of code, and real checks run it in your
 browser. Chapters you've worked on come back for review after a gap. There's no
 account: progress is saved in the browser.
 
 Python has 75 exercises in 11 chapters. SQL has 9 queries in 3 chapters. Java is
-planned. There's no public deployment yet.
+planned.
 
 ![Fieldwork Home: a short introduction, a Get started button and a read-only code sample from the first exercise](docs/images/home.png)
 
@@ -130,13 +134,17 @@ More detail: [execution boundary](docs/EXECUTION_ISOLATION.md),
   editor's accessible name, and the sandbox's isolation from saved progress.
 - Runtime files match their recorded hashes, and every third-party component has
   its licence notice.
+- The public preview passed the host check on 2 December 2026: all 89 files are
+  served exactly as built, with the expected content types, security headers,
+  caching and cross-origin rules. The Chrome journey tests also pass against the
+  live site.
 
 **Not verified:**
 
 - Safari: native checks so far cover an earlier build. Playwright's WebKit isn't
   Safari.
 - Physical phones and tablets, and spoken screen readers.
-- Hosting: there's no public deployment.
+- A full Python and SQL journey on the live site, including backups and restore.
 - Learning outcomes. The review intervals, session sizes and progress labels are
   fixed rules that haven't been tested with learners.
 - The sandbox hasn't had an independent security review. Checks are for
