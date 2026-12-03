@@ -1,7 +1,7 @@
 # The Fieldwork learning approach
 
 Fieldwork is a place to practise producing, checking and explaining code. The
-current tracks cover Python and a small SQL foundation; Java is planned.
+current tracks cover Python and a small SQL foundation.
 
 1. Try a small task before revealing a solution.
 2. Use the smallest useful hint, with examples available when needed.

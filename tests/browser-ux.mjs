@@ -26,7 +26,7 @@ try{
   const box=await page.locator('.welcome-actions a[href="#start"]').boundingBox();assert(box.y+box.height<=viewport.height,'first action must fit without scrolling: bottom '+Math.ceil(box.y+box.height));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no horizontal overflow');
   assert.equal(await page.locator('#code-editor').count(),0);assert.equal(await page.locator('[data-action="diagnostic"]').count(),0);
-  assert.equal(await page.locator('.stats-row').count(),0);
+  assert.equal(await page.locator('.progress-line').count(),0);
   if(process.env.FIELDWORK_UX_SCREENSHOTS)await page.screenshot({path:process.env.FIELDWORK_UX_SCREENSHOTS+'-'+viewport.width+'.png',fullPage:true});
  },viewport);
  await check('legacy bookmarks resolve to consistent destination names',async page=>{

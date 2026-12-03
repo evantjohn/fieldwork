@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "algorithm": "SHA-256",
   "publication_policy": "scripts/public_source.py",
   "excludes": [
@@ -75,7 +75,7 @@
     {
       "path": "audit/release-candidate.json",
       "bytes": 13267,
-      "sha256": "12a36db97f73cc146f6f57fa5daefc5536c9fffc84e6ae75135ebaacfca2096f"
+      "sha256": "9873fc7cc968ac90e7359f9725e41cf9d358a7d71f879e44cca4e8313972f6a9"
     },
     {
       "path": "audit/release-qa.json",
@@ -164,8 +164,8 @@
     },
     {
       "path": "dist/Learning_Approach.md",
-      "bytes": 1647,
-      "sha256": "d921eb99325be5a8676519002fc7a39fafb9049785ecbd2275f1ca53a1cf7bd3"
+      "bytes": 1630,
+      "sha256": "32b9c6cd69ef86b50b5c11f9f982e7f1c1ba9f8c36f05b79833554e1f948d233"
     },
     {
       "path": "dist/_headers",
@@ -179,8 +179,8 @@
     },
     {
       "path": "dist/app.js",
-      "bytes": 101305,
-      "sha256": "912044101f0e84ed310eb1d7e663098fbc12f7a10ee25b5708049213d17e96f3"
+      "bytes": 104731,
+      "sha256": "f826c42179625feca41eeb9cba3ab99113b30af716e186764be3e5b8b7054bba"
     },
     {
       "path": "dist/brand-mark.svg",
@@ -339,8 +339,8 @@
     },
     {
       "path": "dist/licenses.html",
-      "bytes": 6725,
-      "sha256": "2011babe590a8bc1176c9ff427b2d4547f689bd3d9199cb7c1a19a50722eff8d"
+      "bytes": 6652,
+      "sha256": "bcd2f7f0d32f2c526c5430044a3464c95c361682269b96113f1d768d834e8790"
     },
     {
       "path": "dist/licenses/CPython-3.13.2.txt",
@@ -594,8 +594,8 @@
     },
     {
       "path": "dist/style.css",
-      "bytes": 92972,
-      "sha256": "1f26fe18084e954c1f7715b57f6e6815a6d8a5abba08464ca4f6c8ab6a942306"
+      "bytes": 94085,
+      "sha256": "238984b98a2f39c06f6d830526d616b1f1da331051af4182356881d4d75ee31a"
     },
     {
       "path": "dist/tokens.css",
@@ -764,8 +764,8 @@
     },
     {
       "path": "tests/browser-sage-journeys.mjs",
-      "bytes": 28099,
-      "sha256": "579e29661400ac655494ccb98d7030808908c54b231bb1b05191fed406c40ecd"
+      "bytes": 33092,
+      "sha256": "afdb077e05e7a364bc30da0f73b720d070d011aaeae533261314ccfadc9eee80"
     },
     {
       "path": "tests/browser-ui-audit.mjs",
@@ -779,8 +779,8 @@
     },
     {
       "path": "tests/browser-ux.mjs",
-      "bytes": 9322,
-      "sha256": "c994518e94ff48f2169b463703443920cabdec634dbc2926c8890a3c267247ff"
+      "bytes": 9326,
+      "sha256": "3431a6878d929303d367a4616e29c1c14adfb9eb842d23c30c6b1e69bbe6022b"
     },
     {
       "path": "tests/engine.test.mjs",
