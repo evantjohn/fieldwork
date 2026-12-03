@@ -21,7 +21,7 @@ async function home(page){assert.equal(await page.locator('.sidebar nav[aria-lab
 try{
  for(const viewport of [{width:1366,height:768},{width:1440,height:900},{width:390,height:844},{width:320,height:740}])await check(`first visit at ${viewport.width}×${viewport.height}: clear Home, visible action and separate Pip`,async page=>{
   await page.goto(base);await page.locator('.welcome-actions a[href="#start"]').waitFor();await page.evaluate(()=>document.fonts.ready);await home(page);
-  assert.equal(await page.locator('h1').textContent(),'Practise writing Python and SQL yourself.');
+  assert.equal(await page.locator('h1').textContent(),'Practise writing Python® and SQL yourself.');
   assert.deepEqual(await page.locator('nav[aria-label="Main navigation"] strong').allTextContents(),['Home','Get started','My learning']);
   const box=await page.locator('.welcome-actions a[href="#start"]').boundingBox();assert(box.y+box.height<=viewport.height,'first action must fit without scrolling: bottom '+Math.ceil(box.y+box.height));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no horizontal overflow');

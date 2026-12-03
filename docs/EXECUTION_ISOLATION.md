@@ -13,7 +13,10 @@ fixtures/checks, requested packages and trace options. It never receives progres
 notes, backup files or credentials. Both interpreters and SQL databases are fresh
 on each attempt; workers are not pooled after learner code has run.
 
-The bootstrap accepts a MessageChannel only from the actual parent WindowProxy,
+The bootstrap is `dist/sandbox-bridge.js`, loaded into the frame with the frame's
+nonce. The parent origin arrives as a `data-parent-origin` attribute on that script
+tag, and the bridge never starts without a plain `http(s)` origin there. It
+accepts a MessageChannel only from the actual parent WindowProxy,
 with the expected parent origin and a valid handshake. Its listener is removed
 after initialization. The `*` target for this one transfer is necessary because
 the recipient has an opaque origin; the port goes to that specific frame window.
@@ -41,14 +44,36 @@ missing iframe element.
 
 ## CSP, CORS and caching
 
-A nonce-bearing Content Security Policy is placed before the frame bootstrap.
-Blob workers inherit it. It denies resources by default, permits blob workers,
-and permits scripts/connections only beneath the selected local runtime URL:
-`runtime/` for Pyodide, `runtime/sqlite-3.54.1/` for SQL. The frame's effective CSP
-is delivered in its `srcdoc` meta element by the served application; it is not a
-claim that the application has a global response-header CSP. JavaScript evaluation
-is required by the runtimes and permitted inside this isolated context. Child
-frames, images, forms, styles and arbitrary external scripts are denied there.
+Two policies apply to learner code, and something is allowed only if both allow it.
+
+**The site's header policy.** `dist/_headers` sends this policy with every page and file:
+
+```
+default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline';
+img-src 'self'; font-src 'self'; connect-src 'self'; worker-src blob:; object-src 'none';
+base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+```
+
+A `srcdoc` frame inherits its parent's policy, and a blob worker inherits its
+creator's, so this policy also governs the sandbox frame and its worker.
+`'wasm-unsafe-eval'` lets Pyodide and SQLite compile WebAssembly; JavaScript
+`eval` and inline scripts stay blocked everywhere, including for learner code.
+`'unsafe-inline'` styles remain because the Licences and privacy pages have
+`<style>` blocks and two interface elements set a `style` attribute.
+
+**The sandbox's own policy.** A nonce-bearing policy is placed in the frame's
+`<meta>` element before the bridge loads. It denies resources by default, permits
+blob workers, and permits scripts and connections only beneath the selected local
+runtime URL: `runtime/` for Pyodide, `runtime/sqlite-3.54.1/` for SQL. It allows
+`'wasm-unsafe-eval'` but not JavaScript `eval`. Child frames, images, forms,
+styles and arbitrary external scripts are denied there. Because its `connect-src`
+is narrower than the site's, learner code can't fetch other files from the site.
+
+`tests/browser-csp.mjs` checks the served header, that normal use and Python,
+pandas and SQL runs cause no violations, and which policies each context reports
+when it blocks something: the page reports only the header policy; the frame and
+the worker report both. `scripts/verify_host.py` fails a host that serves a missing
+or weaker policy.
 
 `dist/_headers` explicitly detaches app CORS and then supplies anonymous CORS
 access to runtime assets, nosniff,

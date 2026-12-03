@@ -13,6 +13,28 @@ from verify_preview_access import bare_origin
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):return None
 
+def csp_problems(policy):
+    """Requirements every served page and file must meet; matching _headers alone is not enough."""
+    if not policy:return ['no Content-Security-Policy header']
+    directives={}
+    for part in policy.split(';'):
+        words=part.split()
+        if words:directives.setdefault(words[0].lower(),words[1:])
+    problems=[]
+    def require(name,values):
+        if directives.get(name)!=values:problems.append(f"{name} must be {' '.join(values)}")
+    for name in ('default-src','object-src','base-uri','form-action','frame-ancestors'):require(name,["'none'"])
+    require('connect-src',["'self'"]);require('worker-src',['blob:'])
+    script=directives.get('script-src')
+    if script is None:problems.append('script-src is missing')
+    else:
+        for value in script:
+            if value not in ("'self'","'wasm-unsafe-eval'"):problems.append(f'script-src must not allow {value}')
+    for name,values in directives.items():
+        for value in values:
+            if value in ('*','http:','https:','data:') or value.startswith(('http://','https://')):problems.append(f'{name} must not allow {value}')
+    return problems
+
 def parse_options(argv=None,default_workflow='public_website'):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--url',required=True)
@@ -73,8 +95,9 @@ def main(argv=None,default_workflow='public_website'):
             if route.startswith('/runtime/sqlite-3.54.1/'):
                 result['immutable_cache']='immutable' in headers.get('Cache-Control','')
             expected=response_headers(route,(ROOT/'dist/_headers').read_text())
-            result['csp']=headers.get('Content-Security-Policy')==expected.get('content-security-policy')
-            result['served_csp']={'expected':expected.get('content-security-policy'),'actual':headers.get('Content-Security-Policy')}
+            served=headers.get('Content-Security-Policy')
+            result['csp']=served==expected.get('content-security-policy') and not csp_problems(served)
+            result['served_csp']={'expected':expected.get('content-security-policy'),'actual':served,'problems':csp_problems(served)}
             result['nosniff']=headers.get('X-Content-Type-Options')=='nosniff'
             result['security_headers']=headers.get('Referrer-Policy')=='no-referrer' and headers.get('X-Frame-Options')=='DENY' and all(d in headers.get('Permissions-Policy','') for d in ['camera=()','microphone=()','geolocation=()','payment=()','usb=()'])
             return result

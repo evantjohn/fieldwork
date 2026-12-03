@@ -15,7 +15,7 @@ class ReleaseGateTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.root=Path(self.temp.name)
         (self.root/'dist').mkdir();(self.root/'audit').mkdir()
-        for path in ['dist/index.html','build_content.py','LICENSE','THIRD_PARTY_NOTICES.md']:(self.root/path).write_text('QA fixture')
+        for path in ['dist/index.html','build_content.py','LICENSE','LICENSE-CONTENT','THIRD_PARTY_NOTICES.md']:(self.root/path).write_text('QA fixture')
         self.frozen=snapshot(self.root);self.candidate=self.frozen['candidate_sha256']
         (self.root/'audit/release-candidate.json').write_text(json.dumps(self.frozen))
         def record(name,workflow=None):
@@ -28,6 +28,12 @@ class ReleaseGateTests(unittest.TestCase):
         self.status={'schema':2,'candidate_sha256':self.candidate,'shared_checks':{n:record(n) for n in SHARED_REQUIRED},'workflows':{w:{'gates':{n:record(n,w) for n in names}} for w,names in WORKFLOW_REQUIRED.items()}}
         self.write_status()
     def tearDown(self):self.temp.cleanup()
+    def test_content_licence_is_a_frozen_release_input(self):
+        self.assertIn('LICENSE-CONTENT',[f['path'] for f in self.frozen['files']])
+        (self.root/'LICENSE-CONTENT').write_text('changed')
+        self.assertNotEqual(snapshot(self.root)['candidate_sha256'],self.candidate,'editing the content licence changes the candidate')
+        (self.root/'LICENSE-CONTENT').unlink()
+        with self.assertRaisesRegex(ValueError,'Missing release input: LICENSE-CONTENT'):snapshot(self.root)
     def write_status(self):(self.root/'audit/release-qa.json').write_text(json.dumps(self.status))
     def gates(self,workflow='public_website'):return self.status['workflows'][workflow]['gates']
     def test_complete_current_evidence_passes_each_workflow(self):
@@ -119,6 +125,28 @@ class HostModeTests(unittest.TestCase):
             with patch('verify_host.build_opener',return_value=Opener()),contextlib.redirect_stdout(io.StringIO()):
                 verify_host(['--url','https://site.invalid','--output',str(output)])
             report=json.loads(output.read_text());self.assertEqual(report['overall'],'passed');self.assertEqual(report['workflow'],'public_website');self.assertFalse(report['credentials_sent']);self.assertTrue(all(c is None for c in cookies))
+    def test_mock_host_without_the_shipped_csp_fails(self):
+        for change in ('missing','unsafe-eval'):
+            with self.subTest(change=change),tempfile.TemporaryDirectory() as directory:
+                output=Path(directory)/'report.json'
+                class Response:
+                    code=200
+                    def __init__(self,request):
+                        path=urlsplit(request.full_url).path;self.body=(ROOT/'dist'/path.lstrip('/')).read_bytes();self.headers=Message()
+                        for key,value in response_headers(path,(ROOT/'dist/_headers').read_text()).items():
+                            if key=='content-security-policy':
+                                if change=='missing':continue
+                                value=value.replace("'wasm-unsafe-eval'","'wasm-unsafe-eval' 'unsafe-eval'")
+                            self.headers[key]=value
+                        self.headers['Content-Type']='application/wasm' if path.endswith('.wasm') else 'text/javascript' if path.endswith('.js') else 'application/octet-stream'
+                    def read(self):return self.body
+                    def close(self):pass
+                class Opener:
+                    def open(self,request,timeout):return Response(request)
+                with patch('verify_host.build_opener',return_value=Opener()),contextlib.redirect_stdout(io.StringIO()),self.assertRaises(SystemExit):
+                    verify_host(['--url','https://site.invalid','--output',str(output)])
+                report=json.loads(output.read_text());self.assertEqual(report['overall'],'failed')
+                self.assertTrue(all(not row['csp'] for row in report['assets']))
     def test_mock_access_wall_fails_anonymous_public_acceptance(self):
         with tempfile.TemporaryDirectory() as directory:
             output=Path(directory)/'report.json'

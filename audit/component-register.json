@@ -6,13 +6,15 @@
     {
       "name": "Fieldwork original contributions",
       "version": "local-entry-hierarchy-2026-11-24",
-      "licence": "MIT (original contributions only)",
+      "licence": "MIT for code and documentation; CC BY 4.0 for lesson text, exercises and explanations; Pip and the logo all rights reserved",
       "source": "Authored within this project; no old private Git history included",
       "notice_files": [
-        "LICENSE"
+        "LICENSE",
+        "LICENSE-CONTENT",
+        "NOTICE"
       ],
       "scope": "first-party",
-      "note": "Includes original application code, curriculum, documentation, Pip and the brand SVGs to the extent rights are held. No trademark clearance is asserted."
+      "note": "Code and documentation are MIT. Lesson text, exercises and explanations are CC BY 4.0 (LICENSE-CONTENT lists the files). Pip and the brand SVGs are excluded from both licences, all rights reserved; they are Evan John's original concepts, developed through iterative ChatGPT image generation that Evan John directed and selected, then implemented as SVG by coding agents; the records don't show which agent first produced the SVGs or how (see docs/AI_ASSISTANCE.md). No trademark clearance is asserted."
     },
     {
       "name": "Pyodide",

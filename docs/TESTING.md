@@ -30,6 +30,7 @@ node tests/browser-ux.mjs
 node tests/browser-ux-matrix.mjs
 node tests/browser-ui-audit.mjs
 node tests/browser-sage-journeys.mjs
+node tests/browser-csp.mjs
 ```
 
 Set `FIELDWORK_PLAYWRIGHT_MODULE` for an external module installation. An installed
@@ -52,6 +53,13 @@ references, shortcut contrast and keyboard exit, at desktop/mobile widths; both
 Playgrounds execute real code and retain drafts after reload. It uses fresh profiles and
 writes screenshots/results outside the repository by default; override with
 `FIELDWORK_UI_AUDIT_OUTPUT`. These are automated semantic and viewport checks.
+
+`browser-csp.mjs` checks the content security policy: every file is served with
+the policy in `dist/_headers`; normal use and Python, pandas and SQL runs cause no
+violations; and the page, the sandbox frame and its worker report the expected
+policies when they block a request or inline script. Code injected through the
+browser's debugging protocol is exempt from the `eval` rule, so the test relies on
+loads and requests, and on learner code's own `eval` attempt.
 
 `browser-sage-journeys.mjs` exercises the separated Home/Get started/My learning
 entry journey, authored beginner support, real Python/SQL starting routes, daily

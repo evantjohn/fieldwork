@@ -1,33 +1,9 @@
 import {getTrack} from './tracks.js';
-// Original Fieldwork code. The frame owns its worker; neither receives progress.
-export function sandboxBridge(parentOrigin) {
- addEventListener('message', function initialise(event) {
-  if (event.source !== parent || event.origin !== parentOrigin || !event.ports[0] ||
-      !event.data || typeof event.data.source !== 'string' || !Number.isSafeInteger(event.data.request?.id)) return;
-  removeEventListener('message', initialise);
-  const port = event.ports[0];
-  const {source, runtimeURL, request} = event.data;
-  const url = URL.createObjectURL(new Blob([
-   `self.FIELDWORK_RUNTIME_URL = ${JSON.stringify(runtimeURL)};\n`, source
-  ], {type:'text/javascript'}));
-  const worker = new Worker(url);
-  // WebKit may still be reading a tiny blob script after the constructor returns.
-  worker.onmessage = ({data}) => {URL.revokeObjectURL(url);port.postMessage({type:'worker-message',id:request.id,payload:data});};
-  worker.onerror = () => {URL.revokeObjectURL(url);port.postMessage({type:'worker-message',id:request.id,payload:{type:'error',id:request.id,message:'The isolated worker could not start.'}});};
-  port.onmessage = ({data}) => {
-   if(data?.type==='stop' && data.id===request.id){
-    worker.terminate();URL.revokeObjectURL(url);
-    port.postMessage({type:'stopped',id:request.id});
-    port.close();
-   }
-  };
-  worker.postMessage(request);
- }, false);
-}
-
+// Original Fieldwork code. The frame's bridge lives in sandbox-bridge.js; neither frame nor worker receives progress.
 export function executionPolicy(runtimeURL, nonce) {
  // Only audited runtime assets may be requested. No app-origin 'self' wildcard.
- return `default-src 'none'; script-src 'nonce-${nonce}' 'unsafe-eval' ${runtimeURL}; connect-src ${runtimeURL}; worker-src blob:; child-src blob:; frame-src 'none'; base-uri 'none'; form-action 'none'`;
+ // WebAssembly compilation is allowed; JavaScript eval is not.
+ return `default-src 'none'; script-src 'nonce-${nonce}' 'wasm-unsafe-eval' ${runtimeURL}; connect-src ${runtimeURL}; worker-src blob:; child-src blob:; frame-src 'none'; base-uri 'none'; form-action 'none'`;
 }
 
 const boundedText=(value,max)=>typeof value==='string'?value.slice(0,max):typeof value==='number'||typeof value==='boolean'?String(value).slice(0,max):'';
@@ -81,7 +57,9 @@ export class IsolatedRunner {
   frame.setAttribute('sandbox','allow-scripts'); // Never add allow-same-origin.
   frame.setAttribute('referrerpolicy','no-referrer');
   const policy = executionPolicy(runtimeURL,nonce).replaceAll('&','&amp;').replaceAll('"','&quot;');
-  frame.srcdoc = `<!doctype html><meta http-equiv="Content-Security-Policy" content="${policy}"><script nonce="${nonce}">(${sandboxBridge.toString()})(${JSON.stringify(new URL(import.meta.url).origin)});<\/script>`;
+  const attr=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+  // The bridge is a file, not inline code, so the page's own CSP needs no inline-script exception.
+  frame.srcdoc = `<!doctype html><meta http-equiv="Content-Security-Policy" content="${policy}"><script nonce="${nonce}" src="${attr(new URL('sandbox-bridge.js',import.meta.url).href)}" data-parent-origin="${attr(new URL(import.meta.url).origin)}"><\/script>`;
   frame.onload = () => {
    if (this.closed) return;
    frame.onload=null;

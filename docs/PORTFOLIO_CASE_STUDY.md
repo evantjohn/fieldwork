@@ -3,7 +3,7 @@
 Fieldwork helps learners practise understanding, debugging and writing code through
 short exercises, useful feedback and later recall. It is a working release candidate
 developed with AI assistance, with 75 Python exercises and a nine-query SQL foundation.
-Java is planned. Public launch awaits device, accessibility and final host acceptance.
+Public launch awaits device, accessibility and final host acceptance.
 
 ## The problem and origin
 
@@ -72,8 +72,7 @@ remain available. See [startup performance](STARTUP_PERFORMANCE.md).
 **Keep tracks genuinely separate.** Python and SQL have independent diagnostics,
 drafts, review records and milestones. Backup imports identify ownership and reject
 invalid or wrong-track data. SQL comparisons deliberately account for duplicate
-rows, NULL, types and whether ordering is required. Java stays planned until its
-compiler, runtime and class library can be validated together.
+rows, NULL, types and whether ordering is required.
 
 **Audit what is redistributed.** Pinned runtime hashes and component records sit
 alongside retained MPL, Python, package, toolchain, font and icon notices. The root

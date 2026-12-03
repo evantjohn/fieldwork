@@ -9,8 +9,7 @@ explanation, write or fix a small piece of code, and real checks run it in your
 browser. Chapters you've worked on come back for review after a gap. There's no
 account: progress is saved in the browser.
 
-Python has 81 exercises in 12 chapters. SQL has 9 queries in 3 chapters. Java is
-planned.
+Python has 81 exercises in 12 chapters. SQL has 9 queries in 3 chapters.
 
 ![Fieldwork Home: a short introduction, a Get started button and a read-only code sample from the first exercise](docs/images/home.png)
 
@@ -32,10 +31,10 @@ behaviour, explain ideas and bring several building blocks together. AI assisted
 development; Pip’s guidance is authored and no AI model is connected to the
 application.
 
-Python was the starting point, with SQL and eventually Java part of the broader
-learning direction. Building the platform also became practical product
-development: defining the problem, shaping the learning experience, improving
-usability, and working through testing and release considerations. I subsequently
+Python was the starting point, with SQL added as a second language. Building the
+platform also became practical product development: defining the problem, shaping
+the learning experience, improving usability, and working through testing and
+release considerations. I subsequently
 wanted to make it freely accessible so others with similar learning needs could
 potentially benefit.
 
@@ -134,6 +133,10 @@ More detail: [execution boundary](docs/EXECUTION_ISOLATION.md),
   editor's accessible name, and the sandbox's isolation from saved progress.
 - Runtime files match their recorded hashes, and every third-party component has
   its licence notice.
+- Every page sends a content security policy that blocks JavaScript `eval` and
+  inline scripts, including inside the code sandbox. Chrome tests run locally
+  confirm Python, pandas and SQL work under it and that the sandbox frame and worker
+  enforce it. It hasn't yet been checked on the live site, in Firefox or in Safari.
 - The public preview passed the host check on 2 December 2026: all 89 files are
   served exactly as built, with the expected content types, security headers,
   caching and cross-origin rules. The Chrome journey tests also pass against the
@@ -214,9 +217,24 @@ what the automated checks do and don't establish.
 
 ## Licences
 
-Original code and content are under the [MIT licence](LICENSE). Third-party files
-keep their own terms: Pyodide and its packages, CPython, SQLite, the Manrope font
-and the icons. [Third-party notices](THIRD_PARTY_NOTICES.md) lists each one; keep
-it with any copy you distribute. The
+| What | Licence | Where it is |
+| --- | --- | --- |
+| Code and documentation | [MIT](LICENSE) | The app, scripts, tests and docs, including the code in `build_content.py` |
+| Lesson text, exercises and explanations | [CC BY 4.0](LICENSE-CONTENT) | `build_content.py`'s lesson text, `dist/content.js`, `dist/sql-content.js` and the project missions in `dist/app.js` |
+| Pip and the Fieldwork logo | Not licensed; all rights reserved | Pip's drawing in `dist/guide.js`, `dist/brand-mark.svg`, `dist/mark.svg`, and wherever they appear in screenshots |
+
+[NOTICE](NOTICE) states the same split in a few lines.
+
+Third-party files keep their own terms: Pyodide and its packages, CPython, SQLite,
+the Manrope font and the icons. [Third-party notices](THIRD_PARTY_NOTICES.md) lists
+each one; keep it with any copy you distribute. The
 [component inventory](audit/component-register.json) and
 [licensing review](audit/LICENSING_REVIEW.md) have the details.
+
+"Python" and the Python logos are trademarks or registered trademarks of the Python
+Software Foundation. Fieldwork isn't affiliated with or endorsed by the PSF.
+
+## Feedback and security
+
+Send feedback to fieldworklearn@gmail.com. Report security problems privately
+through GitHub; [SECURITY.md](SECURITY.md) explains how and what's in scope.

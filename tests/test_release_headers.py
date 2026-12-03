@@ -4,6 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from serve import response_headers
+from verify_host import csp_problems
 class HeaderBoundaryTests(unittest.TestCase):
     def test_shipped_app_is_closed_and_runtime_opts_in(self):
         rules=(ROOT/'dist/_headers').read_text()
@@ -19,4 +20,21 @@ class HeaderBoundaryTests(unittest.TestCase):
         rules='/*\n  X-Test: first\n  x-test: second\n  X-Keep: yes\n/private\n  ! X-TEST\n'
         self.assertEqual(response_headers('/other',rules)['x-test'],'first, second')
         self.assertEqual(response_headers('/private',rules),{'x-keep':'yes'})
+    def test_shipped_csp_applies_everywhere_and_blocks_eval(self):
+        rules=(ROOT/'dist/_headers').read_text()
+        for path in ['/','/index.html','/404.html','/licenses.html','/runner.js','/sandbox-bridge.js','/runtime/pyodide.js','/runtime/sqlite-3.54.1/sqlite3.wasm']:
+            policy=response_headers(path,rules).get('content-security-policy')
+            self.assertEqual(csp_problems(policy),[],path)
+            script=next(part.split()[1:] for part in policy.split(';') if part.split()[:1]==['script-src'])
+            self.assertEqual(script,["'self'","'wasm-unsafe-eval'"],path)
+    def test_csp_check_rejects_missing_or_weakened_policies(self):
+        good=response_headers('/',(ROOT/'dist/_headers').read_text())['content-security-policy']
+        self.assertTrue(csp_problems(None));self.assertTrue(csp_problems(''))
+        for weaker in [good.replace("'wasm-unsafe-eval'","'wasm-unsafe-eval' 'unsafe-eval'"),
+                       good.replace("script-src 'self'","script-src 'self' 'unsafe-inline'"),
+                       good.replace("connect-src 'self'","connect-src 'self' https:"),
+                       good.replace("default-src 'none'","default-src *"),
+                       good.replace("; frame-ancestors 'none'",''),
+                       good.replace("worker-src blob:","worker-src blob: data:")]:
+            self.assertNotEqual(weaker,good);self.assertTrue(csp_problems(weaker),weaker)
 if __name__=='__main__':unittest.main()

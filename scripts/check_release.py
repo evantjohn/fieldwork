@@ -31,7 +31,7 @@ for item in retrieval:
         check(path.is_file(), 'Missing upstream asset: '+item['path'])
         if path.exists(): check(sha(path)==item['sha256'], 'Upstream asset changed: '+item['path'])
 
-for path in ['LICENSE','THIRD_PARTY_NOTICES.md','dist/licenses.html','dist/privacy.html',
+for path in ['LICENSE','LICENSE-CONTENT','THIRD_PARTY_NOTICES.md','dist/licenses.html','dist/privacy.html',
              'dist/Learning_Approach.md','dist/sample-waits.csv','dist/licenses/CPython-3.13.2.txt',
              'dist/licenses/CPython-incorporated-notices.txt','dist/licenses/Python-package-notices.txt',
              'dist/licenses/Lucide-Feather.txt','dist/licenses/Manrope-OFL.txt']:

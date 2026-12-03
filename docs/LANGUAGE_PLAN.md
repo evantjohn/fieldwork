@@ -1,13 +1,15 @@
 # Language support
 
 Fieldwork uses one learning interface with separate progress and execution tools
-for each language. A planned track is not available merely because it has a badge.
+for each language.
 
 | Track | Current scope | Future work |
 | --- | --- | --- |
 | Python | 81 exercises across 12 chapters; Pyodide execution and tracing | Complete release acceptance before extending lessons |
-| SQL | Nine foundation queries covering SELECT, WHERE, ordering, aggregation, NULL and joins; real SQLite execution | Complete acceptance, then consider a broader authored curriculum |
-| Java | Planned; no compiler, runtime or class library shipped | Validate compilation, browser execution, class-library licensing and performance together |
+| SQL | Nine foundation queries covering SELECT, WHERE, ordering, aggregation, NULL and joins; real SQLite execution | Next: a Chapter 0 and the Read, Try, Practise, Check chapter format that Python's first chapters use |
+
+No other language is planned. `dist/tracks.js` keeps a reserved Java entry with no
+lessons and no runner; it isn't shown anywhere.
 
 Each implemented track has its own diagnostic, drafts, practice records, review
 queue, notes, project milestones and owned backups. Shared interaction does not

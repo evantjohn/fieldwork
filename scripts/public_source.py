@@ -2,7 +2,7 @@
 from pathlib import Path, PurePosixPath
 import json,re,subprocess
 
-ROOT_FILES={'AGENTS.md','DESIGN.md','README.md','LICENSE','THIRD_PARTY_NOTICES.md','package.json','build_content.py','.gitignore'}
+ROOT_FILES={'AGENTS.md','DESIGN.md','README.md','LICENSE','LICENSE-CONTENT','NOTICE','SECURITY.md','THIRD_PARTY_NOTICES.md','package.json','build_content.py','.gitignore'}
 DOCS={'AI_ASSISTANCE.md','EXECUTION_ISOLATION.md','KNOWN_LIMITATIONS.md',
       'LANGUAGE_PLAN.md','PORTFOLIO_CASE_STUDY.md','PROGRESS_AND_TRACKS.md',
       'RELEASE_CHECKLIST.md','SQL_RUNTIME_AUDIT.md','STARTUP_PERFORMANCE.md','TESTING.md'}

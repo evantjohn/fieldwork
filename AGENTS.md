@@ -2,7 +2,7 @@
 
 Fieldwork is a static website for practising Python and SQL, with authored guidance,
 executable exercises, progress saved in the browser and Pip as its guide. It has 81
-Python exercises in 12 chapters and 9 SQL queries in 3 chapters. Java is planned.
+Python exercises in 12 chapters and 9 SQL queries in 3 chapters.
 
 ## Scope and behaviour
 
@@ -44,5 +44,7 @@ without asking.
 
 Every new runtime, dependency, asset or reused lesson needs an exact source and
 version, a compatible licence and the required notices. Keep MPL source access and
-the separate terms for Python, packages, fonts and icons. MIT covers original work
-only. Read `audit/LICENSING_REVIEW.md` before changing distributed components.
+the separate terms for Python, packages, fonts and icons. MIT covers original code
+and documentation; lesson text, exercises and explanations are under CC BY 4.0
+(`LICENSE-CONTENT`); Pip and the logo are all rights reserved. Read
+`audit/LICENSING_REVIEW.md` before changing distributed components.

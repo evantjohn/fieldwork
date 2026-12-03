@@ -3,10 +3,13 @@ from pathlib import Path
 import hashlib, json, argparse
 ROOT=Path(__file__).resolve().parents[1]
 
+# Root files frozen with dist/: the lesson generator and every licence that covers shipped bytes.
+ROOT_INPUTS=['build_content.py','LICENSE','LICENSE-CONTENT','THIRD_PARTY_NOTICES.md']
+
 def snapshot(root=ROOT):
-    for name in ['dist/index.html','build_content.py','LICENSE','THIRD_PARTY_NOTICES.md']:
+    for name in ['dist/index.html',*ROOT_INPUTS]:
         if not (root/name).is_file():raise ValueError('Missing release input: '+name)
-    paths=[*root.joinpath('dist').rglob('*'),*[root/name for name in ['build_content.py','LICENSE','THIRD_PARTY_NOTICES.md']]]
+    paths=[*root.joinpath('dist').rglob('*'),*[root/name for name in ROOT_INPUTS]]
     files=[]
     for path in sorted(p for p in paths if p.is_file()):
         if path.is_symlink(): raise ValueError('A release input cannot be a symlink')

@@ -2,8 +2,9 @@
 
 `dist/tracks.js` owns each track's curriculum, diagnostic IDs, runner ID,
 curriculum version, namespace, mission IDs, file extension and trace capability.
-Python has 81 exercises, SQL has nine foundation queries, and Java is reserved
-but planned. `createRunner(trackId)` rejects planned and unknown tracks.
+Python has 81 exercises and SQL has nine foundation queries. `tracks.js` also
+keeps a reserved Java entry with no lessons and no runner; it isn't shown anywhere.
+`createRunner(trackId)` rejects it and unknown tracks.
 
 The UI selects a track outside the exercise screen, then reuses the existing
 question, explanation, review, notes and project flow. Python tracing remains
@@ -18,7 +19,7 @@ and behavioural requirements, not a learner-controlled shared database.
 | --- | --- | --- |
 | Python | `fieldwork-python-v2` | 1 |
 | SQL | `fieldwork-sql-v2` | 1 |
-| Java | `fieldwork-java-v2` (reserved; no UI runner) | 0 |
+| Java | `fieldwork-java-v2` (reserved; not shown, no runner) | 0 |
 
 Each namespace contains a version 2 envelope:
 
@@ -47,7 +48,7 @@ backup files above 5 MB before parsing.
 The old `python-fieldwork-v1` key and bare version 1 backups belong to Python.
 When Python has no version 2 key, valid old local state is copied into its new
 envelope and a migration notice is shown. The original bytes are retained at
-the old key; no IDs or supported learning fields are discarded. SQL and Java
+the old key; no IDs or supported learning fields are discarded. Other tracks
 never read that key. Subsequent loads prefer the version 2 key.
 
 A version 1 backup file is accepted only through an explicit Python migration

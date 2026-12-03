@@ -99,11 +99,35 @@ except Exception:
  result=await run('import builtins\nbuiltins.fieldwork_leak = 123');assert.equal(result.error,null);
  result=await run('import builtins\nprint(hasattr(builtins,"fieldwork_leak"))');assert.equal(result.output,'False\n');
  console.log('PASS fresh interpreter per attempt');
- result=await run(`import js
-js.eval('self.postMessage({type:"result",id:999,output:"forged",checks:[]});self.postMessage({type:"status",id:999,stage:"running",message:"forged"});self.postMessage({type:"error",id:999,message:"forged"});self.postMessage(null);self.postMessage({type:"result",id:1,output:{},checks:[]});self.postMessage({type:"result",id:1,output:"malformed",checks:[{label:{toString:0,valueOf:0},pass:true}]})')
-print('real result')`);
+ // Learner code forges messages without JavaScript eval, which the CSP blocks. The page records every
+ // raw message the bridge forwards, so the test proves the forgeries were sent and then rejected.
+ const forged=['{"type":"result","id":999,"output":"forged","checks":[]}','{"type":"status","id":999,"stage":"running","message":"forged"}','{"type":"error","id":999,"message":"forged"}','null','{"type":"result","id":1,"output":{},"checks":[]}','{"type":"result","id":1,"output":"malformed","checks":[{"label":{"toString":0,"valueOf":0},"pass":true}]}'];
+ const forgery=await page.evaluate(async forged=>{
+  const {IsolatedPythonRunner}=await import('./runner.js');
+  const Original=MessageChannel,raw=[];
+  window.MessageChannel=class extends Original{constructor(){super();this.port1.addEventListener('message',e=>raw.push(e.data));}};
+  try{
+   return await new Promise((resolve,reject)=>{
+    const runner=new IsolatedPythonRunner(),delivered=[];
+    const timer=setTimeout(()=>{runner.terminate();reject(new Error('QA timeout'));},120000);
+    runner.onerror=e=>{clearTimeout(timer);runner.terminate();reject(new Error(String(e)));};
+    runner.onmessage=async({data})=>{delivered.push(data);
+     if(data.type==='error'||data.type==='result'){clearTimeout(timer);await runner.terminate();resolve({result:data,delivered,raw});}
+    };
+    const code=['import js','forged = '+JSON.stringify(forged),'for text in forged:','    js.Reflect.apply(js.postMessage, js, js.JSON.parse("[" + text + "]"))',"print('real result')"].join('\n');
+    runner.postMessage({id:1,code});
+   });
+  }finally{window.MessageChannel=Original;}
+ },forged);
+ result=forgery.result;
  assert.equal(result.output,'real result\n');
  assert.equal(result.error,null);
+ const payloads=forgery.raw.filter(m=>m?.type==='worker-message').map(m=>JSON.stringify(m.payload));
+ for(const text of forged)assert(payloads.includes(JSON.stringify(JSON.parse(text))),'forged message reached the page: '+text);
+ assert(payloads.indexOf(JSON.stringify(JSON.parse(forged.at(-1))))<payloads.findIndex(p=>p.includes('real result')),'forgeries were sent before the real result');
+ assert(forgery.delivered.every(m=>m.id===1&&m.output!=='forged'&&m.output!=='malformed'&&m.message!=='forged'),'no forged message reached the app: '+JSON.stringify(forgery.delivered));
+ result=await run('import js\ntry:\n    js.eval("1")\n    print("eval allowed")\nexcept Exception as error:\n    print("eval blocked", type(error).__name__)');
+ assert.equal(result.output,'eval blocked JsException\n','JavaScript eval is blocked for learner code: '+result.output);
  console.log('PASS malformed worker messages and wrong run identities ignored');
  const closedMessages=await page.evaluate(async()=>{
   const {IsolatedPythonRunner}=await import('./runner.js');

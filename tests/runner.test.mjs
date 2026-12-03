@@ -1,7 +1,13 @@
 import vm from 'node:vm';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {executionPolicy,runnerMessage,sandboxBridge,createRunner} from '../dist/runner.js';
+import {readFileSync} from 'node:fs';
+import {executionPolicy,runnerMessage,createRunner} from '../dist/runner.js';
+
+// The bridge runs as a classic script inside the sandbox frame; it reads the parent origin from its own script tag.
+const bridgeSource=readFileSync(new URL('../dist/sandbox-bridge.js',import.meta.url),'utf8');
+// An explicit undefined means the script tag has no origin attribute (a default parameter would hide that).
+const runBridge=(context,...origin)=>{const parentOrigin=origin.length?origin[0]:'https://app.test';return vm.runInNewContext(bridgeSource,{document:{currentScript:{dataset:parentOrigin===undefined?{}:{parentOrigin}}},...context});};
 
 test('execution CSP permits only runtime requests and disposable blob workers',()=>{
  const policy=executionPolicy('https://example.test/runtime/','testnonce');
@@ -11,6 +17,9 @@ test('execution CSP permits only runtime requests and disposable blob workers',(
  assert(policy.includes("frame-src 'none'"));
  assert(!policy.includes("'self'"));
  assert(!policy.includes('https:;'));
+ assert(policy.includes("script-src 'nonce-testnonce' 'wasm-unsafe-eval' https://example.test/runtime/;"));
+ assert(!policy.includes("'unsafe-eval'"),'JavaScript eval stays blocked in the sandbox');
+ assert(!policy.includes("'unsafe-inline'"));
 });
 test('malformed and unrelated execution messages are ignored',()=>{
  for(const value of [null,{}, {type:'status',stage:'unknown'}, {type:'result',id:1,checks:null}])
@@ -40,7 +49,7 @@ test('all messages require the current run identity and structured payloads',()=
 
 test('bridge ignores non-parent sources, wrong origins and malformed handshakes',()=>{
  const parent={};let handler;let spawned=0;let removed=0;
- vm.runInNewContext(`(${sandboxBridge.toString()})("https://app.test")`,{
+ runBridge({
   parent,addEventListener:(_type,fn)=>handler=fn,removeEventListener:()=>removed++,
   URL:{createObjectURL:()=> 'blob:test',revokeObjectURL:()=>{}},Blob:class {},
   Worker:class {constructor(){spawned++;}postMessage(){}},
@@ -51,6 +60,15 @@ test('bridge ignores non-parent sources, wrong origins and malformed handshakes'
  handler(valid);assert.equal(spawned,1);assert.equal(removed,1);
 });
 
+test('bridge without a usable parent origin never listens',()=>{
+ for(const origin of [undefined,'','null','javascript:alert(1)','https://app.test/path']){
+  const parent={};let handler;let spawned=0;
+  runBridge({parent,addEventListener:(_type,fn)=>handler=fn,removeEventListener:()=>{},URL:{createObjectURL:()=> 'blob:test',revokeObjectURL:()=>{}},Blob:class {},Worker:class {constructor(){spawned++;}postMessage(){}}},origin);
+  assert.equal(handler,undefined,'no message listener is added');
+  assert.equal(spawned,0);
+ }
+});
+
 test('planned and unknown tracks cannot create a runner',()=>{
  assert.throws(()=>createRunner('java'),/available runner/);
  assert.throws(()=>createRunner('unknown'),/Unknown language/);
@@ -58,7 +76,7 @@ test('planned and unknown tracks cannot create a runner',()=>{
 
 test('worker messages cannot impersonate bridge-owned cancellation acknowledgements',()=>{
  const parent={};let handler,worker;const sent=[];
- vm.runInNewContext(`(${sandboxBridge.toString()})("https://app.test")`,{
+ runBridge({
   parent,addEventListener:(_type,fn)=>handler=fn,removeEventListener:()=>{},
   URL:{createObjectURL:()=> 'blob:test',revokeObjectURL:()=>{}},Blob:class {},
   Worker:class {constructor(){worker=this;}postMessage(){}terminate(){this.terminated=true;}},

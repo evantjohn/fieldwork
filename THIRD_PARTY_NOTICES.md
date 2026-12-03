@@ -1,12 +1,13 @@
 # Third-party notices and source access
 
-The root MIT licence applies to original Fieldwork contributions only. The complete distribution is not MIT-only. Preserve these notices when redistributing the site or source package.
+The root MIT licence applies to Fieldwork's original code and documentation only. Fieldwork's lesson text, exercises and explanations are under CC BY 4.0 (`LICENSE-CONTENT`). Pip and the Fieldwork logo are not licensed; all rights reserved. The complete distribution is not MIT-only. Preserve these notices when redistributing the site or source package.
 
 Pyodide is MPL-2.0 licensed. Its exact 0.28.3 source, build files and CPython patch set are available at https://github.com/pyodide/pyodide/tree/0.28.3. The shipped runtime is unchanged from that official distribution. The incorporated hiwire library is also MPL-2.0 licensed; obtain its exact corresponding source at https://github.com/hoodmane/hiwire/tree/6a1e67280a15d929ebeceee54a6358c9c8d5f697. Files delivered to a browser are distributed software; keep this source access notice with them.
 
 | Component | Version | Licence |
 | --- | --- | --- |
-| Fieldwork original contributions | public-candidate-2026-11-12 | MIT (original contributions only) |
+| Fieldwork original code and documentation | public-candidate-2026-11-12 | MIT |
+| Fieldwork lesson text, exercises and explanations | public-candidate-2026-11-12 | CC BY 4.0 |
 | Pyodide | 0.28.3 | MPL-2.0 |
 | CPython | 3.13.2 (Pyodide build) | PSF-2.0 and incorporated licences |
 | Expat incorporated in CPython | version pinned by CPython 3.13.2 | MIT |
@@ -34,7 +35,7 @@ Full upstream notices are in `dist/licenses/`; the site links to them through `d
 
 Research articles are referenced by hyperlinks; their papers, course lessons and exercise banks are not redistributed. The example CSV and curriculum fixtures are invented programming examples. No NHS extract, external user repository or real learner progress is included.
 
-Java is planned and no Java compiler, runtime or class library is bundled. The SQL foundation and its audited SQLite distribution are described below.
+No Java compiler, runtime or class library is bundled. The SQL foundation and its audited SQLite distribution are described below.
 
 
 ## SQL foundation follow-up

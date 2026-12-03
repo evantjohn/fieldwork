@@ -3,7 +3,7 @@
 Fieldwork is a public preview at
 [fieldwork-learn.pages.dev](https://fieldwork-learn.pages.dev). Public-launch
 acceptance is still open. Python has 81 exercises; SQL is a nine-query
-foundation; Java is planned.
+foundation.
 
 - **Release workflows are separate.** Public website launch does not require a
   signed ZIP or preview-login restrictions. Protected staging and the optional
@@ -17,8 +17,12 @@ foundation; Java is planned.
   caching and cross-origin rules, and the Chrome journey tests passed against the
   live site. The same day it was checked by hand in Safari 26.2 on macOS and on an
   iPhone 16 Pro Max (iOS 18.6.2), where it behaved as in Chrome.
-  The app pages send no Content-Security-Policy header; the code sandbox sets its
-  own.
+  A Content-Security-Policy header was added on 3 December 2026 (local `pilot`
+  branch). It is verified locally in Chrome 159 only: the served header, no
+  violations in normal use, and that the page, sandbox frame and worker enforce it.
+  It hasn't been deployed or checked on the hosted site, in Firefox, or in Safari.
+  Inline styles are still allowed; removing `'unsafe-inline'` from the style
+  policy is a follow-up.
 - **Acceptance is incomplete.** The full device checklist (including Safari import
   and restore, iPad and Android), spoken screen-reader journeys and a full Python
   and SQL journey on the live site, including backups and restore, are still
@@ -62,7 +66,7 @@ foundation; Java is planned.
   requirements; it doesn't prove the code is correct for all inputs.
 - **The curriculum is small.** Python's last three chapters introduce data analysis
   with pandas and some AI engineering habits; they don't cover model training or
-  deployment. SQL is a nine-query foundation across three chapters. Java is planned.
+  deployment. SQL is a nine-query foundation across three chapters.
 - **Browser isolation has limits.** Execution is for self-directed feedback, not
   tamper-proof grading. Browser memory and structured-clone allocation have no
   universal hard quota. Permitted runtime requests can reach hosting logs.

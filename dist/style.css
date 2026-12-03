@@ -1269,6 +1269,7 @@ h1,h2,h3,#feedback{scroll-margin-top:80px}
 .welcome-page,.start-page{max-width:1040px;margin:auto}
 .welcome-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:56px;align-items:center;padding:24px 0 40px}
 .welcome-intro h1{font-size:2.5rem;max-width:25ch;margin-bottom:24px}
+.welcome-intro h1 .reg{font-size:.4em;font-weight:500;line-height:0;vertical-align:super;margin-left:.05em}
 .welcome-definition{font-size:1.1875rem;color:var(--text-primary);max-width:54ch;margin-bottom:16px}
 .welcome-intro p{max-width:64ch}
 .welcome-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px}

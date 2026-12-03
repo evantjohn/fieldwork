@@ -1,15 +1,19 @@
 {
   "schema": 1,
   "scope": "Frozen product and licensing inputs; QA-only scripts/docs are separate",
-  "candidate_sha256": "004b91f1275cfdb87ab336df4fa478185f76d5820b9308ce0d2f894a025d0886",
+  "candidate_sha256": "fae3aac825067a762fdee404b5db9175a16af54b87eaafadfd4e4ef9f7fae753",
   "files": [
     {
       "path": "LICENSE",
-      "sha256": "ca902a59f3e7afcdaa0b558b107a3229388acc8713eea644107efe434e4e8857"
+      "sha256": "65205c286b0288b698c53e712440eac2ff076acbaf7626aec243af16eb7bb7d5"
+    },
+    {
+      "path": "LICENSE-CONTENT",
+      "sha256": "314a8b6b0d5eeca502888343922c354b8a2be94bfb8e2b04618f1d3a94fbebf2"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "sha256": "9bee217f80a5f862f02f56ecab9c74be351804e7fd7c1cb95e3d1a0643a4c8db"
+      "sha256": "b6f312de1628b16f8a21bf5a6386a9845ee0291c469d7eb879d1089d819d3533"
     },
     {
       "path": "build_content.py",
@@ -17,7 +21,7 @@
     },
     {
       "path": "dist/404.html",
-      "sha256": "efeeff44de208f02f54abac5a2e7bb7d71b418f3217b1c20902972464ae9cab3"
+      "sha256": "f2432a75d441d6779bb90effb1f4e7d6f5068f6398a07fe860b1dd770ae61343"
     },
     {
       "path": "dist/Learning_Approach.md",
@@ -25,7 +29,7 @@
     },
     {
       "path": "dist/_headers",
-      "sha256": "1585e25fa6ad7ad8e84518fd3fcb3152486810f21a5c303e406bfac202ebd5af"
+      "sha256": "4967e80afc11bcb0854ff7619eecfaffc199d9bf67d5356fae762bd8bd712561"
     },
     {
       "path": "dist/activity.js",
@@ -33,7 +37,7 @@
     },
     {
       "path": "dist/app.js",
-      "sha256": "f826c42179625feca41eeb9cba3ab99113b30af716e186764be3e5b8b7054bba"
+      "sha256": "d853f9e2ebefb3f4e494b540cd1b53ca77377b6665434bde31ce233dd3ac4c0e"
     },
     {
       "path": "dist/brand-mark.svg",
@@ -217,7 +221,7 @@
     },
     {
       "path": "dist/licenses/Fieldwork-MIT.txt",
-      "sha256": "ca902a59f3e7afcdaa0b558b107a3229388acc8713eea644107efe434e4e8857"
+      "sha256": "65205c286b0288b698c53e712440eac2ff076acbaf7626aec243af16eb7bb7d5"
     },
     {
       "path": "dist/licenses/IANA-tzdata-2024a.txt",
@@ -269,15 +273,19 @@
     },
     {
       "path": "dist/licenses.html",
-      "sha256": "bcd2f7f0d32f2c526c5430044a3464c95c361682269b96113f1d768d834e8790"
+      "sha256": "635db31f06c23ca2b4a4e4f42f308ad0eb9e4903853d0371b44424929d055473"
     },
     {
       "path": "dist/mark.svg",
       "sha256": "e24f095ddb389cd6ce765154247ba297cc69d50bb0278f40163c7310f2724bd9"
     },
     {
+      "path": "dist/not-found.js",
+      "sha256": "493f50e7a5a1a40f9b1a307bb2e5ecf42ab5c871459de2e9272368a53826308a"
+    },
+    {
       "path": "dist/privacy.html",
-      "sha256": "f8ca6877698e018cc277e3ee5815749ed093393abb762461687cb350db9cd47c"
+      "sha256": "c90f0c004c3b407f1f7a5a26b6662426e9dd16cb6df51baa002e257b7b223287"
     },
     {
       "path": "dist/progress.js",
@@ -289,7 +297,7 @@
     },
     {
       "path": "dist/runner.js",
-      "sha256": "13a5de8cfe01593e10a676db56d30710c84d9bc157b7db4bf9982eb21eca9df0"
+      "sha256": "c67700856ba3041624c5a685b3f31caf0235308751da50b863d27431678ce889"
     },
     {
       "path": "dist/runtime/PACKAGE-LICENSES.txt",
@@ -352,6 +360,10 @@
       "sha256": "88a5a843f3834695844126241023cf48a47674a9bbb10ca4c13ed2291d44616c"
     },
     {
+      "path": "dist/sandbox-bridge.js",
+      "sha256": "ce60e804cfc3d88bbf1edc3a19766ba90f3893952ac01a8631df8679d61e1ea0"
+    },
+    {
       "path": "dist/sql-content.js",
       "sha256": "51bdc33e8ab1f8ee2742983e94d514ced59c5bcea0e871c357bafdc5044e4305"
     },
@@ -365,7 +377,7 @@
     },
     {
       "path": "dist/style.css",
-      "sha256": "238984b98a2f39c06f6d830526d616b1f1da331051af4182356881d4d75ee31a"
+      "sha256": "d76128418fdf927a317543b1066dd03d1a3f45bba01a1b951fb6d37d6ff1bd83"
     },
     {
       "path": "dist/tokens.css",
