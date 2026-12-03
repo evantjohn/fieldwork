@@ -14,7 +14,7 @@
         "NOTICE"
       ],
       "scope": "first-party",
-      "note": "Code and documentation are MIT. Lesson text, exercises and explanations are CC BY 4.0 (LICENSE-CONTENT lists the files). Pip and the brand SVGs are excluded from both licences, all rights reserved; they are Evan John's original concepts, developed through iterative ChatGPT image generation that Evan John directed and selected, then implemented as SVG by coding agents; the records don't show which agent first produced the SVGs or how (see docs/AI_ASSISTANCE.md). No trademark clearance is asserted."
+      "note": "Code and documentation are MIT. Lesson text, exercises and explanations are CC BY 4.0 (LICENSE-CONTENT lists the files). Pip and the brand SVGs are excluded from both licences, all rights reserved; they are Evan John's original concepts, developed through iterative ChatGPT image generation that Evan John directed and selected, then implemented as SVG by coding agents. The SVGs first appear in the Git history of the earlier ChatGPT-hosted version of the site on 6 November 2026; the method used to make them from the generated images wasn't recorded (see docs/AI_ASSISTANCE.md). No trademark clearance is asserted."
     },
     {
       "name": "Pyodide",

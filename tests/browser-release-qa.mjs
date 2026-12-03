@@ -44,6 +44,8 @@ try{
   await page.locator('#code-editor').fill('print(42)');await page.locator('[data-action="run"]').click();await page.locator('#code-editor').focus();await page.keyboard.press('Escape');await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.dataset.action),'stop');await page.keyboard.press('Enter');await settle(page,'Stopped safely');
  });
  await check('keyboard-only first-time Python and SQL starting checks',async page=>{
+  // SQL is hidden from learners for the first release; QA shows it with a separate flag.
+  await page.addInitScript(()=>{try{localStorage.setItem('fieldwork-preview-tracks','sql');}catch{}});
   await page.goto(base+'/#today');assert.equal(await page.locator('[data-action="select-track"]').count(),0);
   for(const language of ['python','sql']){
    if(language==='sql'){
@@ -96,6 +98,7 @@ try{
   await context.unroute('**/runtime/pyodide.asm.wasm');await page.locator('[data-action="run"]').click();await settle(page,'loading refresh recovered');
  });
  await check('real throttled HTTP assets: SQL load, output and cancellation',async page=>{
+  await page.addInitScript(()=>{try{localStorage.setItem('fieldwork-preview-tracks','sql');}catch{}});
   await page.goto(slowBase+'/#tracks',{timeout:90000});await page.locator('[data-action="select-track"][data-id="sql"]').click();await page.goto(slowBase+'/#lab');
   await page.locator('#code-editor').fill('SELECT COUNT(*) AS book_count FROM books;');await page.locator('[data-action="run"]').click();await settle(page,'book_count');
   const feedback=await page.locator('#feedback').textContent();assert(feedback.includes('6'));

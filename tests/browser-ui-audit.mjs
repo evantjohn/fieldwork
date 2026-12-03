@@ -43,9 +43,9 @@ try{
   await page.keyboard.press('Escape');assert.equal(await page.locator('[data-action="nav"]').getAttribute('aria-expanded'),'false');assert.equal(await page.evaluate(()=>document.activeElement.dataset.action),'nav','drawer Escape focus');assert.equal(await page.locator('.page').evaluate(e=>e.inert),false);
   await page.keyboard.press('Enter');await page.locator('.sidebar [data-action="guide"]').focus();await page.keyboard.press('Enter');await page.locator('dialog[open]').waitFor();await page.keyboard.press('Tab');assert(await page.evaluate(()=>!!document.activeElement.closest('dialog')));await page.keyboard.press('Escape');assert.equal(await page.evaluate(()=>document.activeElement.dataset.action),'nav','Help Escape focus');
   await page.keyboard.press('Enter');await page.locator('.platform-tools>summary').click();await page.locator('.sidebar a[href="#chapters"]').focus();await page.keyboard.press('Enter');await page.locator('h1').filter({hasText:'Chapters'}).waitFor();assert.equal(await page.locator('.page').evaluate(e=>e.inert),false);
-  await page.setViewportSize({width:1280,height:800});await page.waitForFunction(()=>!document.querySelector('.sidebar').inert);await page.locator('.sidebar .language-pill').focus();assert(await page.evaluate(()=>document.activeElement.matches('.sidebar .language-pill')),'desktop focus must be established before resizing');
+  await page.setViewportSize({width:1280,height:800});await page.waitForFunction(()=>!document.querySelector('.sidebar').inert);await page.locator('.sidebar nav a:first-child').focus();assert(await page.evaluate(()=>document.activeElement.matches('.sidebar nav a:first-child')),'desktop focus must be established before resizing');
   await page.setViewportSize({width:390,height:844});await page.waitForTimeout(250);assert.equal(await page.evaluate(()=>document.activeElement.dataset.action),'nav','desktop-to-mobile focus transfer');
-  await page.setViewportSize({width:1280,height:800});await page.waitForTimeout(250);assert(await page.evaluate(()=>document.activeElement.matches('.sidebar .language-pill')));
+  await page.setViewportSize({width:1280,height:800});await page.waitForTimeout(250);assert(await page.evaluate(()=>document.activeElement.matches('.sidebar nav a:first-child')));
  });
  await check('arranged-code moves retain focus and announce the new position, including boundaries',async page=>{
   await openTask(page,'l-order','loops');await page.locator('[data-action="move"][data-index="0"][data-direction="1"]').focus();
@@ -84,6 +84,8 @@ try{
  // Every code/debug task uses the shared exercise editor, but check each route
  // so a later label change cannot silently target Playground or another track.
  for(const viewport of [{width:1280,height:800},{width:390,height:844}])await check(`all Python/SQL editor names and shortcut contrast at ${viewport.width}px`,async page=>{
+  // SQL is hidden from learners for the first release; QA shows it with a separate flag.
+  await page.addInitScript(()=>{try{localStorage.setItem('fieldwork-preview-tracks','sql');}catch{}});
   await page.goto(base);
   const tracks=await page.evaluate(async()=>{const {TRACKS}=await import('./tracks.js');return TRACKS.filter(t=>t.status==='implemented').map(t=>({id:t.id,title:t.title,tasks:t.tasks.filter(q=>['code','debug'].includes(q.type)).map(q=>({id:q.id,stage:q.stage,check:!!q.check}))}));});
   const measured=[];
@@ -112,6 +114,7 @@ try{
   }assert.deepEqual(failures,[]);
  });
  await check('both Playground editors retain drafts, real execution and readable shortcuts after reload',async page=>{
+  await page.addInitScript(()=>{try{localStorage.setItem('fieldwork-preview-tracks','sql');}catch{}});
   for(const track of ['python','sql']){
    await page.goto(base+'/#tracks');await page.locator(`[data-action="select-track"][data-id="${track}"]`).click();await page.goto(base+'/#playground');
    const code=track==='python'?'print("QA Playground label recovery", 42)':'SELECT COUNT(*) AS book_count FROM books;';await page.locator('#code-editor').fill(code);await page.reload();assert.equal(await page.locator('#code-editor').inputValue(),code);
@@ -132,6 +135,7 @@ try{
   await page.screenshot({path:output+'/python-success.png',fullPage:true});
  });
  await check('SQL label, fixture data, genuine checks and authored success explanation',async page=>{
+  await page.addInitScript(()=>{try{localStorage.setItem('fieldwork-preview-tracks','sql');}catch{}});
   await openTask(page,'sql-select','queries',true);assert(await page.getByRole('textbox',{name:'Your SQL query',exact:true}).isVisible());assert.equal(await page.getByRole('textbox',{name:/Python/}).count(),0);
   await page.locator('.sql-fixtures>summary').click();assert.equal(await page.locator('.fixture-table').count(),2);assert.equal(await page.locator('.fixture-table tbody tr').count(),9);assert.equal(await page.locator('.fixture-setup').getAttribute('open'),null);assert.equal(await page.locator('.fixture-setup pre').isVisible(),false);assert((await page.locator('.fixture-table').first().textContent()).includes('NULL'));assert(await noOverflow(page));
   await page.screenshot({path:output+'/sql-fixtures.png',fullPage:true});

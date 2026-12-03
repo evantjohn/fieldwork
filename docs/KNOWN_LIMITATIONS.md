@@ -2,8 +2,9 @@
 
 Fieldwork is a public preview at
 [fieldwork-learn.pages.dev](https://fieldwork-learn.pages.dev). Public-launch
-acceptance is still open. Python has 81 exercises; SQL is a nine-query
-foundation.
+acceptance is still open. This first release teaches Python only (81 exercises).
+SQL's nine queries, runner, tests and any saved SQL progress are kept but hidden
+from learners until SQL moves to the newer chapter format.
 
 - **Release workflows are separate.** Public website launch does not require a
   signed ZIP or preview-login restrictions. Protected staging and the optional
@@ -17,15 +18,20 @@ foundation.
   caching and cross-origin rules, and the Chrome journey tests passed against the
   live site. The same day it was checked by hand in Safari 26.2 on macOS and on an
   iPhone 16 Pro Max (iOS 18.6.2), where it behaved as in Chrome.
-  A Content-Security-Policy header was added on 3 December 2026 (local `pilot`
-  branch). It is verified locally in Chrome 159 only: the served header, no
-  violations in normal use, and that the page, sandbox frame and worker enforce it.
-  It hasn't been deployed or checked on the hosted site, in Firefox, or in Safari.
-  Inline styles are still allowed; removing `'unsafe-inline'` from the style
-  policy is a follow-up.
+  A Content-Security-Policy header was added on 3 December 2026 on the `pilot`
+  branch. In Chrome 159 it was verified locally and on the pilot preview: the
+  served header, no violations in normal use, and that the page, sandbox frame
+  and worker enforce it. The same day the preview was used by hand in Safari 26.2
+  on macOS, where Python ran and quiz feedback appeared, and in Safari on an iPhone
+  16 Pro Max (iOS 18.6.2), where code ran, questions and feedback appeared and
+  practice worked as expected. Two issues found on the Mac were fixed: a "Not
+  quite." heading and an empty "More help & tools" panel on quiz questions. These
+  were checks of normal use, not of the policy itself, which hasn't been checked
+  in Firefox and isn't on the live site yet. Inline styles are still allowed;
+  removing `'unsafe-inline'` from the style policy is a follow-up.
 - **Acceptance is incomplete.** The full device checklist (including Safari import
   and restore, iPad and Android), spoken screen-reader journeys and a full Python
-  and SQL journey on the live site, including backups and restore, are still
+  journey on the live site, including backups and restore, are still
   required. Playwright WebKit is not actual Safari.
 - **Accessibility acceptance remains open.** The local Home/workspace repairs fix
   the reported SQL editor name, focus, contrast and selected-answer defects.
@@ -66,7 +72,8 @@ foundation.
   requirements; it doesn't prove the code is correct for all inputs.
 - **The curriculum is small.** Python's last three chapters introduce data analysis
   with pandas and some AI engineering habits; they don't cover model training or
-  deployment. SQL is a nine-query foundation across three chapters.
+  deployment. SQL, a nine-query foundation across three chapters, is hidden for
+  the first release.
 - **Browser isolation has limits.** Execution is for self-directed feedback, not
   tamper-proof grading. Browser memory and structured-clone allocation have no
   universal hard quota. Permitted runtime requests can reach hosting logs.

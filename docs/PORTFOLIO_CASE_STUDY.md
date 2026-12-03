@@ -2,7 +2,8 @@
 
 Fieldwork helps learners practise understanding, debugging and writing code through
 short exercises, useful feedback and later recall. It is a working release candidate
-developed with AI assistance, with 75 Python exercises and a nine-query SQL foundation.
+developed with AI assistance, with 75 Python exercises and a nine-query SQL foundation
+that is hidden from learners for the first release.
 Public launch awaits device, accessibility and final host acceptance.
 
 ## The problem and origin

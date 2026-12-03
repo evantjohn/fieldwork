@@ -1432,3 +1432,11 @@ h1,h2,h3,#feedback{scroll-margin-top:80px}
 .start-other{margin-top:var(--space-xl);padding:var(--space-lg);border:1px solid var(--border-default);border-radius:var(--surface-radius);background:var(--surface-paper)}
 .start-other h2{margin:0 0 var(--space-xs);font-size:var(--type-section)}
 .start-other p{margin:0 0 var(--space-md);color:var(--text-muted)}
+/* Pip asks which language to learn next (Get started and My learning). */
+.pip-next{display:flex;align-items:center;gap:var(--space-lg);margin-top:var(--space-xl);padding:var(--space-lg);border:1px solid var(--border-default);border-radius:var(--surface-radius);background:var(--surface-paper)}
+.pip-next>.pip-small{flex-shrink:0;width:72px;height:72px}
+.pip-next h2{margin:0 0 var(--space-xs);font-size:var(--type-section)}
+.pip-next p{margin:0 0 var(--space-md);color:var(--text-muted)}
+@media(max-width:560px){.pip-next{align-items:flex-start;gap:var(--space-md)}.pip-next>.pip-small{width:52px;height:52px}}
+.chapter-done .chapter-feedback{margin-top:var(--space-md);color:var(--text-muted)}
+.chapter-feedback a{text-decoration:underline;text-underline-offset:2px}

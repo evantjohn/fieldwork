@@ -2,7 +2,9 @@
 
 `dist/tracks.js` owns each track's curriculum, diagnostic IDs, runner ID,
 curriculum version, namespace, mission IDs, file extension and trace capability.
-Python has 81 exercises and SQL has nine foundation queries. `tracks.js` also
+Python has 81 exercises and SQL has nine foundation queries. SQL is hidden from
+learners for the first release (`listed:false`): the app never selects it, reads its
+progress or shows it, and any SQL progress already saved stays as it is. `tracks.js` also
 keeps a reserved Java entry with no lessons and no runner; it isn't shown anywhere.
 `createRunner(trackId)` rejects it and unknown tracks.
 

@@ -28,11 +28,10 @@ terms assign rights in outputs to the user, to the extent the law allows.
 
 Coding agents later implemented both as SVG vector graphics in the app: Pip as
 shapes in `dist/guide.js`, the logo as `dist/brand-mark.svg` and `dist/mark.svg`.
-The surviving development records don't show which agent first produced those SVGs
-or how they were made from the generated images; both already existed when the
-earliest record begins, on 12 November 2026. On 24 November, Codex changed their
-colours from purple to the current sage, keeping their shapes, which haven't changed
-since.
+The SVG versions first appear in the Git history of the earlier ChatGPT-hosted
+version of the site on 6 November 2026. The exact method used to turn the generated
+images into SVGs wasn't recorded. On 24 November, Codex changed their colours from
+purple to the current sage, keeping their shapes, which haven't changed since.
 
 Neither is covered by the MIT or CC BY 4.0 licences; all rights reserved.
 

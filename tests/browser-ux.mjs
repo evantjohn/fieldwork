@@ -21,7 +21,7 @@ async function home(page){assert.equal(await page.locator('.sidebar nav[aria-lab
 try{
  for(const viewport of [{width:1366,height:768},{width:1440,height:900},{width:390,height:844},{width:320,height:740}])await check(`first visit at ${viewport.width}×${viewport.height}: clear Home, visible action and separate Pip`,async page=>{
   await page.goto(base);await page.locator('.welcome-actions a[href="#start"]').waitFor();await page.evaluate(()=>document.fonts.ready);await home(page);
-  assert.equal(await page.locator('h1').textContent(),'Practise writing Python® and SQL yourself.');
+  assert.equal(await page.locator('h1').textContent(),'Practise writing Python® yourself.');
   assert.deepEqual(await page.locator('nav[aria-label="Main navigation"] strong').allTextContents(),['Home','Get started','My learning']);
   const box=await page.locator('.welcome-actions a[href="#start"]').boundingBox();assert(box.y+box.height<=viewport.height,'first action must fit without scrolling: bottom '+Math.ceil(box.y+box.height));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no horizontal overflow');
@@ -48,6 +48,8 @@ try{
   await page.locator('.main-cta[data-action="daily"]').click();assert.equal((await page.locator('.activity-exit').textContent()).trim(),'Exit to My learning');assert.equal(await page.locator('.sidebar').count(),0);assert((await page.locator('.activity-position').textContent()).includes('Python daily practice'));
  });
  await check('track-specific scope, backup ownership and planned Java',async page=>{
+  // SQL is hidden from learners for the first release; QA shows it with a separate flag.
+  await page.addInitScript(()=>{try{localStorage.setItem('fieldwork-preview-tracks','sql');}catch{}});
   await route(page,'tracks');assert.equal(await page.locator('[data-action="select-track"][data-id="java"]').count(),0);
   await page.locator('[data-action="select-track"][data-id="sql"]').click();await page.locator('#home-title').waitFor();assert.equal(await page.locator('h1').textContent(),'My learning');
   assert((await page.locator('.track-summary').textContent()).includes('9 queries in 3 chapters'));

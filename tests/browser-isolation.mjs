@@ -9,6 +9,8 @@ console.log('Browser:',browserName,'version:',browser.version());
 // Optional private QA auth stays in operator-owned files, never in the worker.
 const contextOptions=process.env.FIELDWORK_BROWSER_STORAGE_STATE?{storageState:process.env.FIELDWORK_BROWSER_STORAGE_STATE}:{};
 const page=await browser.newPage(contextOptions);
+// This suite tests the sandbox for both runners; SQL is hidden from learners, so QA shows it with a separate flag.
+await page.addInitScript(()=>{try{localStorage.setItem('fieldwork-preview-tracks','sql');}catch{}});
 const pageErrors=[];
 const waitForWorkersToStop=async(target=page)=>{
  const until=Date.now()+2500;
@@ -311,6 +313,7 @@ except Exception:
  // Use a genuinely fresh browser context; warm immutable runtime caches may
  // correctly avoid network interception entirely in Chromium.
  const stopContext=await browser.newContext(contextOptions);const stopPage=await stopContext.newPage();
+ await stopPage.addInitScript(()=>{try{localStorage.setItem('fieldwork-preview-tracks','sql');}catch{}});
  await stopPage.goto((process.env.FIELDWORK_QA_URL || 'http://127.0.0.1:8000')+'/#tracks');
  await stopPage.locator('[data-action="select-track"][data-id="sql"]').click();
  await stopPage.goto((process.env.FIELDWORK_QA_URL || 'http://127.0.0.1:8000')+'/#lab');

@@ -54,6 +54,12 @@ Playgrounds execute real code and retain drafts after reload. It uses fresh prof
 writes screenshots/results outside the repository by default; override with
 `FIELDWORK_UI_AUDIT_OUTPUT`. These are automated semantic and viewport checks.
 
+SQL is hidden from learners for the first release. Tests that drive SQL through the
+interface first set the separate `fieldwork-preview-tracks` localStorage flag to
+`sql`, which lists it again; the flag holds no progress. New sage checks cover the
+learner's view: no SQL anywhere, Pip's language card, and saved SQL progress left
+untouched.
+
 `browser-csp.mjs` checks the content security policy: every file is served with
 the policy in `dist/_headers`; normal use and Python, pandas and SQL runs cause no
 violations; and the page, the sandbox frame and its worker report the expected

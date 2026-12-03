@@ -4,12 +4,14 @@ Try it: [fieldwork-learn.pages.dev](https://fieldwork-learn.pages.dev). This is 
 public preview; see [What's verified, and what
 isn't](#whats-verified-and-what-isnt).
 
-Fieldwork is a free website for practising Python and SQL. You read a short
+Fieldwork is a free website for practising Python. You read a short
 explanation, write or fix a small piece of code, and real checks run it in your
 browser. Chapters you've worked on come back for review after a gap. There's no
 account: progress is saved in the browser.
 
-Python has 81 exercises in 12 chapters. SQL has 9 queries in 3 chapters.
+Python has 81 exercises in 12 chapters. This first release teaches Python only.
+SQL's lessons, runner and tests stay in the code, hidden from learners, and will
+return in the newer chapter format.
 
 ![Fieldwork Home: a short introduction, a Get started button and a read-only code sample from the first exercise](docs/images/home.png)
 
@@ -31,10 +33,10 @@ behaviour, explain ideas and bring several building blocks together. AI assisted
 development; Pip’s guidance is authored and no AI model is connected to the
 application.
 
-Python was the starting point, with SQL added as a second language. Building the
-platform also became practical product development: defining the problem, shaping
-the learning experience, improving usability, and working through testing and
-release considerations. I subsequently
+Python was the starting point; SQL followed and will return in a later release.
+Building the platform also became practical product development: defining the
+problem, shaping the learning experience, improving usability, and working through
+testing and release considerations. I subsequently
 wanted to make it freely accessible so others with similar learning needs could
 potentially benefit.
 
@@ -43,17 +45,19 @@ potentially benefit.
 - **Exercises.** Four kinds: write code, debug it, predict the output and arrange
   the lines. Each chapter opens with an explanation and a worked example, and every
   exercise has authored hints.
-- **Real checks.** Python runs in Pyodide and SQL runs in SQLite, both in the
-  browser. Each check tests one stated requirement and says which one failed.
-- **A starting check.** An 8-question check for Python (4 for SQL) recommends a
-  chapter to start with. You can skip it and start from the basics.
+- **Real checks.** Python runs in Pyodide in the browser. Each check tests one
+  stated requirement and says which one failed.
+- **A starting check.** An 8-question check recommends a chapter to start with.
+  You can skip it and start from the basics.
 - **Daily practice.** My learning builds a short session from your next exercises
   and any chapters due for review. Reviews come back after 1, 3, 7, 14 and 30 days.
 - **Notes, a Playground and projects.** Write your own notes and try code freely.
-  Python has a small data-analysis project in six guided missions; SQL has one
-  report-writing mission. You record your own project progress.
-- **Saved work.** Progress, drafts and notes stay in the browser, separately for
-  Python and SQL. Backups export and import one language at a time.
+  A small data-analysis project runs over six guided missions. You record your
+  own project progress.
+- **Saved work.** Progress, drafts and notes stay in the browser. Backups export
+  and import your progress.
+- **Feedback.** "Send feedback" in the menu, the footer link and a line at the end
+  of each chapter's Check step all open an email to fieldworklearn@gmail.com.
 
 Pip, the guide, says authored lines. No AI model is connected to the application,
 and Pip doesn't read or judge your code beyond what the checks report.
@@ -98,8 +102,9 @@ files, with no framework and no bundler.
 - **Code execution.** Each run gets a fresh sandboxed frame with an opaque origin
   and a fresh worker, so learner code can't reach saved progress. Runs have a Stop
   button, an 8-second execution limit and capped output.
-  Python uses Pyodide 0.28.3 (CPython 3.13); SQL uses the official SQLite 3.54.1
-  WebAssembly build. Both are pinned and checked against recorded hashes.
+  Python uses Pyodide 0.28.3 (CPython 3.13); the hidden SQL track uses the official
+  SQLite 3.54.1 WebAssembly build. Both are pinned and checked against recorded
+  hashes.
 - **Content.** Python lessons are generated from `build_content.py` into
   `dist/content.js`, with a reference solution for every exercise. SQL lessons are
   written in `dist/sql-content.js` against invented tables.
@@ -136,7 +141,9 @@ More detail: [execution boundary](docs/EXECUTION_ISOLATION.md),
 - Every page sends a content security policy that blocks JavaScript `eval` and
   inline scripts, including inside the code sandbox. Chrome tests run locally
   confirm Python, pandas and SQL work under it and that the sandbox frame and worker
-  enforce it. It hasn't yet been checked on the live site, in Firefox or in Safari.
+  enforce it. On 3 December 2026 the host check, the CSP check and the journey
+  tests also passed in Chrome against the pilot preview. It isn't on the live site
+  yet and hasn't been checked in Firefox.
 - The public preview passed the host check on 2 December 2026: all 89 files are
   served exactly as built, with the expected content types, security headers,
   caching and cross-origin rules. The Chrome journey tests also pass against the
@@ -147,11 +154,17 @@ More detail: [execution boundary](docs/EXECUTION_ISOLATION.md),
 - On 2 December 2026, the live site behaved the same as in Chrome in Safari 26.2 on
   macOS and on an iPhone 16 Pro Max (iOS 18.6.2). These were checks of normal use,
   not the full device checklist.
+- On 3 December 2026, the pilot preview, including the content security policy,
+  was checked by hand. In Safari 26.2 on macOS, Python ran and quiz feedback
+  appeared; two issues were found and fixed (a "Not quite." heading and an empty
+  "More help & tools" panel on quiz questions). In Safari on an iPhone 16 Pro Max
+  (iOS 18.6.2), code ran, questions and feedback appeared, and practice worked as
+  expected. These were checks of normal use, not the full device checklist.
 
 **Not verified:**
 
 - iPad and Android devices, and spoken screen readers.
-- A full Python and SQL journey on the live site, including backups and restore.
+- A full Python journey on the live site, including backups and restore.
 - Learning outcomes. The review intervals, session sizes and progress labels are
   fixed rules that haven't been tested with learners.
 - The sandbox hasn't had an independent security review. Checks are for
