@@ -27,8 +27,9 @@ from learners until SQL moves to the newer chapter format.
   practice worked as expected. Two issues found on the Mac were fixed: a "Not
   quite." heading and an empty "More help & tools" panel on quiz questions. These
   were checks of normal use, not of the policy itself, which hasn't been checked
-  in Firefox and isn't on the live site yet. Inline styles are still allowed;
-  removing `'unsafe-inline'` from the style policy is a follow-up.
+  in Firefox. It was published to the live site on 4 December 2026. Inline styles
+  are still allowed; removing `'unsafe-inline'` from the style policy is a
+  follow-up.
 - **Acceptance is incomplete.** The full device checklist (including Safari import
   and restore, iPad and Android), spoken screen-reader journeys and a full Python
   journey on the live site, including backups and restore, are still

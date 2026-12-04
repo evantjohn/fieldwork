@@ -1,5 +1,35 @@
 # Verification summary
 
+## Worked examples release — 4 December 2026
+
+Candidate `3ef600391b4abf885746f491d170fb327cae231378711abc66855211b4aaf086`,
+build e89ab36 on branch `worked-examples`, published to main on 4 December 2026.
+Only checks that actually ran are listed. Chrome 159.0.8154.59 through Playwright
+1.56.1 throughout; Firefox could not be installed for this run, so no Firefox
+result is claimed.
+
+| Where | Check | Result |
+| --- | --- | --- |
+| Local, this candidate | `npm test` | PASS: 53 of 53, including legacy migration and backup parsing |
+| Local, this candidate | `tests/verify_curriculum.py` (Python 3.9.6) | PASS: 81 exercises, 170 reference-solution checks, 17 Read and Try examples; 75 of 75 Practise exercises have a worked example that passed its checks |
+| Local, this candidate | `npm run audit`, `check_release.py`, `public_source.py`, release-tool tests | PASS: 177 public files; 40 of 40 release-tool tests |
+| Local, this candidate | Worked examples (`browser-worked-examples.mjs`) | PASS: 6 of 6; 75 examples and 98 programs in Pyodide's Python 3.13.2 through the real worker; each fits at 390 and 1440 px |
+| Local, this candidate | Sage journeys, CSP, isolation, UI audit, UX, release QA | PASS: 46, 5, 24, 16, 9 and 9 of the same |
+| Branch preview, this candidate | Host check (`verify_host.py`, public website workflow) | PASS: 91 of 91 files served as built, CSP on all 91, no credentials sent |
+| Branch preview, this candidate | CSP, sage journeys, worked examples | PASS: 5, 46 and 6 of the same; 75 examples and 98 programs in Python 3.13.2 |
+
+Checked by hand on this candidate: on 4 December 2026 the owner used the branch
+preview in Safari 26.2 on macOS and in Safari on an iPhone 16 Pro Max (iOS 18.6.2).
+Python ran, quiz feedback appeared and practice worked as expected, with no new
+issues. These were checks of normal use, not the full device checklist.
+
+Checked by hand on an earlier build, not this candidate: on 3 December 2026 the
+owner used the pilot preview (build 0f9cbad, candidate `fae3aac8…`) in Safari 26.2
+on macOS, where Python ran and quiz feedback appeared, and two issues were found and
+later fixed; and in Safari on an iPhone 16 Pro Max (iOS 18.6.2), where code ran,
+questions and feedback appeared and practice worked as expected. These were checks
+of normal use, not the full device checklist.
+
 ## Home / Get started / My learning — 24 November 2026
 
 Current local product fingerprint: `d581fc748112d1a7c5dce1d40ff766b1bcf6455e7a1676e9535bd39b8457f773`.

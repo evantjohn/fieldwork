@@ -43,8 +43,9 @@ potentially benefit.
 ## What it does
 
 - **Exercises.** Four kinds: write code, debug it, predict the output and arrange
-  the lines. Each chapter opens with an explanation and a worked example, and every
-  exercise has authored hints.
+  the lines. Each chapter opens with an explanation and a worked example. Practise
+  exercises have authored hints and their own worked example: a similar problem
+  solved in steps, never the exercise's answer. Check exercises are done without help.
 - **Real checks.** Python runs in Pyodide in the browser. Each check tests one
   stated requirement and says which one failed.
 - **A starting check.** An 8-question check recommends a chapter to start with.
@@ -145,18 +146,27 @@ More detail: [execution boundary](docs/EXECUTION_ISOLATION.md),
   inline scripts, including inside the code sandbox. Chrome tests run locally
   confirm Python, pandas and SQL work under it and that the sandbox frame and worker
   enforce it. On 3 December 2026 the host check, the CSP check and the journey
-  tests also passed in Chrome against the pilot preview. It isn't on the live site
-  yet and hasn't been checked in Firefox.
+  tests also passed in Chrome against the pilot preview. It was published to the
+  live site on 4 December 2026. It hasn't been checked in Firefox.
 - The public preview passed the host check on 2 December 2026: all 89 files are
   served exactly as built, with the expected content types, security headers,
   caching and cross-origin rules. The Chrome journey tests also pass against the
   live site.
+
+- On 4 December 2026, the release with a worked example for every Practise
+  exercise passed the host check, the CSP check, the journey tests and the
+  worked-example tests in Chrome against its preview. Every worked example also ran
+  in the app's own Python (3.13.2), through the code sandbox.
 
 **Checked by hand:**
 
 - On 2 December 2026, the live site behaved the same as in Chrome in Safari 26.2 on
   macOS and on an iPhone 16 Pro Max (iOS 18.6.2). These were checks of normal use,
   not the full device checklist.
+- On 4 December 2026, the release with worked examples was checked by hand on its
+  preview in Safari 26.2 on macOS and on an iPhone 16 Pro Max (iOS 18.6.2): Python
+  ran, quiz feedback appeared and practice worked as expected, with no new issues.
+  These were checks of normal use, not the full device checklist.
 - On 3 December 2026, the pilot preview, including the content security policy,
   was checked by hand. In Safari 26.2 on macOS, Python ran and quiz feedback
   appeared; two issues were found and fixed (a "Not quite." heading and an empty
