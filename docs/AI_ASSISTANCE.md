@@ -31,7 +31,13 @@ shapes in `dist/guide.js`, the logo as `dist/brand-mark.svg` and `dist/mark.svg`
 The SVG versions first appear in the Git history of the earlier ChatGPT-hosted
 version of the site on 6 November 2026. The exact method used to turn the generated
 images into SVGs wasn't recorded. On 24 November, Codex changed their colours from
-purple to the current sage, keeping their shapes, which haven't changed since.
+purple to the current sage, keeping their shapes.
+
+On 4 December 2026, at my request, Claude Code redrew the logo as a clean vector,
+because the wobbles from the original tracing showed at large sizes. It keeps the
+same shape, proportions and colours: the f is now one constant-width line with
+round ends and smooth, even bends, with the crossbar as a second stroke that joins
+it flush, and the stone is unchanged. Pip hasn't changed.
 
 Neither is covered by the MIT or CC BY 4.0 licences; all rights reserved.
 

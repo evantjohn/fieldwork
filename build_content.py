@@ -889,8 +889,8 @@ for task in tasks:
  if task.get('packages') and 'pandas' in task['packages'] and not task['solution'].startswith('import pandas'):
   task['solution'] = 'import pandas as pd\n' + task['solution']
  if task['id'] == 'v-rate': task['solution'] = 'total = 240\nlate = 60\n' + task['solution']
-# Chapter steps for the pilot: Read screens with one runnable example each, and Try exercises
-# where the learner changes one thing. Neither records progress. Text: polish-screenshots/C-content/pilot-draft.md.
+# Chapter steps: Read screens with one runnable example each, and Try exercises where the
+# learner changes one thing. Neither records progress.
 STEPS={
  'basics':{'done':'You’ve run code, changed it and fixed an error. Chapter 1 gives values names, so you can use them again.','read':[
   {'title':'What a program is','blocks':['A **program** is a list of instructions for a computer. The computer follows them one at a time, from the top line down.','Instructions written for a computer are called **code**. There are many languages for writing code. Fieldwork teaches **Python**, a language people use for working with data, building websites and automating everyday jobs.','When the computer follows your code, we say it **runs** the code. Anything the program shows you is its **output**.','Select Run to see this program’s output.'],'code':'print("Hello")\nprint("This program has two lines.")'},

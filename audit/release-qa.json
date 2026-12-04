@@ -10,7 +10,7 @@
       "candidate_sha256": "3ef600391b4abf885746f491d170fb327cae231378711abc66855211b4aaf086",
       "evidence": {
         "path": "audit/VERIFICATION_RESULTS.md",
-        "sha256": "5cebea228f793679a5e776869735be07080e26224d2833452ab5fad77c22bf58"
+        "sha256": "4b497fa69de30540e77d2b142e90773b3164b5c9986b3c27d6f8089c2fd23302"
       },
       "reason": "4 December 2026, this candidate: isolation 24 of 24 and CSP 5 of 5 in Chrome 159 locally; CSP 5 of 5 on the branch preview. Chrome only; not a Firefox, device or spoken-reader pass."
     },
@@ -19,7 +19,7 @@
       "candidate_sha256": "3ef600391b4abf885746f491d170fb327cae231378711abc66855211b4aaf086",
       "evidence": {
         "path": "audit/VERIFICATION_RESULTS.md",
-        "sha256": "5cebea228f793679a5e776869735be07080e26224d2833452ab5fad77c22bf58"
+        "sha256": "4b497fa69de30540e77d2b142e90773b3164b5c9986b3c27d6f8089c2fd23302"
       },
       "reason": "4 December 2026, this candidate: 170 reference-solution checks and 75 worked examples in Python 3.9.6; 98 worked-example programs in Pyodide 3.13.2 through the real worker, locally and on the branch preview; Python and SQL runs in the isolation and sage suites in Chrome 159."
     },
@@ -28,7 +28,7 @@
       "candidate_sha256": "3ef600391b4abf885746f491d170fb327cae231378711abc66855211b4aaf086",
       "evidence": {
         "path": "audit/VERIFICATION_RESULTS.md",
-        "sha256": "5cebea228f793679a5e776869735be07080e26224d2833452ab5fad77c22bf58"
+        "sha256": "4b497fa69de30540e77d2b142e90773b3164b5c9986b3c27d6f8089c2fd23302"
       },
       "reason": "4 December 2026, this candidate: unit tests 53 of 53, including legacy migration and backup parsing; the UX suite’s backup ownership check in Chrome 159. Not a device restore."
     },
@@ -37,7 +37,7 @@
       "candidate_sha256": "3ef600391b4abf885746f491d170fb327cae231378711abc66855211b4aaf086",
       "evidence": {
         "path": "audit/VERIFICATION_RESULTS.md",
-        "sha256": "5cebea228f793679a5e776869735be07080e26224d2833452ab5fad77c22bf58"
+        "sha256": "4b497fa69de30540e77d2b142e90773b3164b5c9986b3c27d6f8089c2fd23302"
       },
       "reason": "4 December 2026, this candidate: npm run audit, check_release.py, public_source.py (177 files) and 40 release-tool tests passed."
     },
@@ -99,7 +99,7 @@
             "path": "audit/host-verification-2026-12-04.json",
             "sha256": "6ef2411fcd1841e8a009e20e45fae7003beecf467eb42b5f52e781c8a11e840a"
           },
-          "reason": "4 December 2026, this candidate, on the anonymous branch preview https://worked-examples.fieldwork-learn.pages.dev: 91 of 91 files served as built, CSP on all 91, no credentials sent. Not yet run on https://fieldwork-learn.pages.dev. The report is kept locally, like other generated QA output; its results are in audit/VERIFICATION_RESULTS.md."
+          "reason": "4 December 2026, this candidate: on the anonymous branch preview https://worked-examples.fieldwork-learn.pages.dev, and at 15:28 UTC on the live site https://fieldwork-learn.pages.dev: 91 of 91 files served as built, CSP on all 91, no credentials sent. The reports are kept locally, like other generated QA output; their results are in audit/VERIFICATION_RESULTS.md."
         },
         "desktop_chrome": {
           "status": "passed",
@@ -107,7 +107,7 @@
           "candidate_sha256": "3ef600391b4abf885746f491d170fb327cae231378711abc66855211b4aaf086",
           "evidence": {
             "path": "audit/VERIFICATION_RESULTS.md",
-            "sha256": "5cebea228f793679a5e776869735be07080e26224d2833452ab5fad77c22bf58"
+            "sha256": "4b497fa69de30540e77d2b142e90773b3164b5c9986b3c27d6f8089c2fd23302"
           },
           "reason": "4 December 2026, this candidate, Chrome 159.0.8154.59: worked examples 6, sage 46, CSP 5, isolation 24, UI audit 16, UX 9 and release QA 9 checks passed locally; host, CSP, sage and worked examples passed on the branch preview."
         },

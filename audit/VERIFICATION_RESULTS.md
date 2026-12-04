@@ -17,6 +17,13 @@ result is claimed.
 | Local, this candidate | Sage journeys, CSP, isolation, UI audit, UX, release QA | PASS: 46, 5, 24, 16, 9 and 9 of the same |
 | Branch preview, this candidate | Host check (`verify_host.py`, public website workflow) | PASS: 91 of 91 files served as built, CSP on all 91, no credentials sent |
 | Branch preview, this candidate | CSP, sage journeys, worked examples | PASS: 5, 46 and 6 of the same; 75 examples and 98 programs in Python 3.13.2 |
+| Live site, https://fieldwork-learn.pages.dev, this candidate | Host check (`verify_host.py`, public website workflow) | PASS at 15:28 UTC: 91 of 91 files served as built, CSP on all 91, no credentials sent |
+| Live site, this candidate | CSP, sage journeys, worked examples | PASS between 15:28 and 15:46 UTC: 5, 46 and 6 of the same; 75 examples and 98 programs in Python 3.13.2 |
+
+The first live run, started as soon as the new files appeared, overlapped Cloudflare's
+deploy: the host check saw 87 of 91 files matching, with two new files returning 404, and
+one CSP check timed out. A few minutes later every check above passed. The host check
+now waits for a deploy to finish before checking.
 
 Checked by hand on this candidate: on 4 December 2026 the owner used the branch
 preview in Safari 26.2 on macOS and in Safari on an iPhone 16 Pro Max (iOS 18.6.2).

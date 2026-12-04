@@ -118,6 +118,10 @@ python3 scripts/verify_host.py --workflow public_website --url <public-origin>
 python3 scripts/verify_host.py --workflow protected_preview --url <preview-origin>
 ```
 
+The host check first waits, for up to 10 minutes, until the host serves this
+candidate's files, so a deploy still rolling out isn't reported as a failure.
+`--wait SECONDS` changes the limit, and `--wait 0` checks at once.
+
 Use bare HTTPS origins and keep auth state/raw output outside public source. Public
 mode rejects auth state and tests anonymous assets. Protected mode may use the
 existing operator-only `--storage-state` option; `verify_preview.py` retains that
