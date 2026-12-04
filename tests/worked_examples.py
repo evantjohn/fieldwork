@@ -8,7 +8,11 @@ Three shapes, chosen by the exercise type:
   whole=True starts a new program (a debug example's complete fix).
   aside=True runs on top of the steps before it but isn't kept; it must fail as
   stated (error='ZeroDivisionError', endless=True).
-  broken=True labels a version that has the problem.
+  broken=True labels a version that has the problem; fix=N names the step
+  that fixes it (the next step if left out), and the checks confirm it.
+  Every print has a '# prints' comment, at the end of its line or on its own
+  line just above when it won't fit. If a step only makes sense as part of a
+  block that later steps finish, the last step shows the whole thing.
 - predict: source and steps=[{line, text, values, prints}], one step per line
   Python runs.
 - parsons: lines=[[line, why]] in order; swappable=[[a, b]] lines that may swap.
@@ -31,7 +35,7 @@ def run(src, limit=5000):
     try:
         tree = ast.parse(src)
     except SyntaxError as e:
-        return dict(output='', error=type(e).__name__, events=[], after=[], prints=[], claims={})
+        return dict(output='', error=type(e).__name__, error_line=None, events=[], after=[], prints=[], claims={})
     g = {'__name__': '__main__'}
     events, prints, claims = [], [], {}
     out = io.StringIO()
@@ -78,7 +82,7 @@ def run(src, limit=5000):
                 raise Endless()
         return tracer
 
-    error = None
+    error, error_line = None, None
     old = sys.gettrace()
     sys.settrace(tracer)
     try:
@@ -87,11 +91,16 @@ def run(src, limit=5000):
         error = 'endless'
     except Exception as e:  # an example may be meant to fail
         error = type(e).__name__
+        tb = e.__traceback__
+        while tb is not None:
+            if tb.tb_frame.f_code.co_filename == '<example>':
+                error_line = tb.tb_lineno
+            tb = tb.tb_next
     finally:
         sys.settrace(old)
     final = snapshot()
     after = [events[i + 1][1] if i + 1 < len(events) else final for i in range(len(events))]
-    return dict(output=out.getvalue(), error=error, events=events, after=after, prints=prints, claims=claims)
+    return dict(output=out.getvalue(), error=error, error_line=error_line, events=events, after=after, prints=prints, claims=claims)
 
 
 def fmt(value):
@@ -99,11 +108,87 @@ def fmt(value):
 
 
 def comment_claims(src):
-    found = {}
+    """Comments that state a result, keyed by the line they describe. A comment on a
+    line of its own describes the next line: for a '# prints' that won't fit at the end."""
+    found, lines = {}, src.splitlines()
     for tok in tokenize.generate_tokens(io.StringIO(src).readline):
         if tok.type == tokenize.COMMENT:
-            found[tok.start[0]] = tok.string[1:].strip()
+            row = tok.start[0]
+            if lines[row - 1].strip().startswith('#'):
+                row += 1
+                while row <= len(lines) and not lines[row - 1].strip():
+                    row += 1
+            found[row] = tok.string[1:].strip()
     return found
+
+
+def print_lines(src):
+    return sorted({n.lineno for n in ast.walk(ast.parse(src))
+                   if isinstance(n, ast.Call) and getattr(n.func, 'id', '') == 'print'})
+
+
+def names(code):
+    """The names in some code, without keywords or the words inside strings."""
+    import keyword
+    found = set()
+    try:
+        for tok in tokenize.generate_tokens(io.StringIO(code + '\n').readline):
+            if tok.type == tokenize.NAME and not keyword.iskeyword(tok.string):
+                found.add(tok.string)
+    except (tokenize.TokenError, IndentationError):
+        found = set(re.findall(r'\b[A-Za-z_]\w*\b', code)) - set(keyword.kwlist)
+    return found
+
+
+def step_runs(example):
+    """Run each step as a learner meets it: on top of the steps before it. Returns, per step,
+    the run and what that step's own lines printed and showed."""
+    found, program = [], ''
+    for step in example['steps']:
+        code = step.get('code')
+        if not code:
+            found.append(None)
+            continue
+        if step.get('whole'):
+            program = ''
+        start = program.count('\n') + 1
+        src = program + code + '\n'
+        r = run(src)
+        own = range(start, start + code.count('\n') + 1)
+        found.append(dict(run=r, src=src,
+                          prints=[t for (ln, _, t) in r['prints'] if ln in own],
+                          shown=[fmt(v) for ln, vs in r['claims'].items() if ln in own for v in vs]))
+        if not step.get('aside'):
+            program = src
+    return found
+
+
+def fixed_in(example, i, runs):
+    """The step where the problem shown in step i stops (1-based), or None.
+    An error or a loop that never ends: the first later step that uses the names of the
+    line that failed (the whole loop's names) and runs to the end. A wrong result: the
+    first later step that shows a different result of the same kind."""
+    steps, broken = example['steps'], runs[i]
+    if steps[i].get('endless'):
+        kind, need = 'stops', names(steps[i]['code'])
+    elif broken['run']['error']:
+        line = broken['src'].splitlines()[broken['run']['error_line'] - 1] if broken['run']['error_line'] else ''
+        kind, need = 'stops', names(line)
+    else:
+        kind, need = 'result', set()
+    for j in range(i + 1, len(steps)):
+        later = runs[j]
+        if later is None or steps[j].get('broken') or later['run']['error']:
+            continue
+        if kind == 'stops' and need <= names(steps[j]['code']):
+            return j + 1
+        if kind == 'result':
+            if broken['prints']:
+                if later['prints'] and later['prints'] != broken['prints']:
+                    return j + 1
+            elif (later['prints'] or later['shown']) and (later['prints'] or later['shown']) != broken['shown']:
+                return j + 1
+    return None
 
 
 def check_comments(src, result, where):
@@ -174,6 +259,13 @@ def runtime_problems(task, example):
         if p['expect'] is not None and r['output'] != p['expect']:
             problems.append(f'{here}: prints {r["output"]!r}, expected {p["expect"]!r}')
         problems += check_comments(p['code'], r, here)
+    if task['type'] in ('code', 'debug'):
+        runs = step_runs(example)
+        for i, step in enumerate(example['steps']):
+            if step.get('broken'):
+                said, actual = step.get('fix', i + 2), fixed_in(example, i, runs)
+                if said != actual:
+                    problems.append(f'{where} step {i+1}: the label says step {said} fixes it, but the problem stops at step {actual}')
     if task['type'] == 'predict':
         r = run(example['source'])
         run_lines = [e[0] for e in r['events']]
@@ -324,6 +416,30 @@ def static_problems(task, example, chapter, bridge=''):
         last = [s for s in example['steps'] if s.get('code')][-1]
         if not last.get('whole'):
             problems.append(f'{where}: a debug example must end with the complete fixed program')
+    if task['type'] in ('code', 'debug'):
+        for p in programs(task, example):
+            if p.get('endless'):
+                continue
+            claims = comment_claims(p['code'])
+            lines = p['code'].splitlines()
+            printed = {ln for (ln, _, _) in run(p['code'])['prints']}
+            for ln in print_lines(p['code']):
+                # A print the program never reaches has nothing true to claim.
+                if ln in printed and not claims.get(ln, '').startswith('prints '):
+                    problems.append(f'{where}: "{lines[ln-1].strip()}" has no # prints comment')
+        coded = [s for s in example['steps'] if s.get('code') and not s.get('aside')]
+        def parses(code):
+            try:
+                ast.parse(code)
+                return True
+            except SyntaxError:
+                return False
+        if any(not parses(s['code']) for s in coded):
+            last = coded[-1]
+            built = [l.rstrip() for s in coded[:-1] for l in s['code'].splitlines() if l.strip()]
+            missing = [l for l in built if l not in last['code'].splitlines()]
+            if not last.get('whole') or missing:
+                problems.append(f'{where}: code built up across steps must appear complete in the last step' + (f'; missing {missing}' if missing else ''))
     text = ' '.join(prose)
     for pattern, label in VOICE:
         if re.search(pattern, text, re.I):
@@ -334,6 +450,7 @@ def static_problems(task, example, chapter, bridge=''):
     names = ['runs'] + (['trace'] if task['type'] == 'predict' else []) + \
             (['different result'] if task['type'] in ('predict', 'parsons') else []) + \
             (['ends with the fixed program'] if task['type'] == 'debug' else []) + \
+            (['every print says what it prints', 'labels point at the fix', 'built-up code shown whole'] if task['type'] in ('code', 'debug') else []) + \
             ['no solution', f'Ch 0 to {chapter} ideas', 'width', 'voice']
     return problems, names
 

@@ -98,9 +98,11 @@ try{
    measured.push({where,name:expected,ratio:ratio.ratio,foreground:ratio.foreground,background:ratio.background});
    assert(await noOverflow(page),where+' horizontal overflow');
   }
+  // Chapters with Read, Try, Practise and Check steps list their exercises under Practise or Check.
+  const stepped=await page.evaluate(()=>import('./content.js').then(m=>m.STAGES.filter(s=>s.steps).map(s=>s.id)));
   for(const track of tracks){
    await page.goto(base+'/#tracks');await page.locator(`[data-action="select-track"][data-id="${track.id}"]`).click();
-   for(const task of track.tasks){await page.goto(base+'/#chapter/'+task.stage+(task.check?'/check':['basics','values'].includes(task.stage)?'/practise':''));await page.locator(`[data-action="exercise"][data-id="${task.id}"]`).last().click();await page.locator('#question-stage:not([hidden]) #code-editor').waitFor();await verify('Your '+track.title+(track.id==='sql'?' query':' code'),track.id+'/'+task.id);}
+   for(const task of track.tasks){await page.goto(base+'/#chapter/'+task.stage+(task.check?'/check':stepped.includes(task.stage)?'/practise':''));await page.locator(`[data-action="exercise"][data-id="${task.id}"]`).last().click();await page.locator('#question-stage:not([hidden]) #code-editor').waitFor();await verify('Your '+track.title+(track.id==='sql'?' query':' code'),track.id+'/'+task.id);}
    await page.goto(base+'/#playground');await page.locator('main h1').filter({hasText:'Playground'}).waitFor();await page.locator('#code-editor').waitFor();await verify(track.id==='sql'?'SQL query editor':'Python code editor',track.id+'/playground');
    await page.locator('#code-editor').focus();await page.keyboard.press('Escape');await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.dataset.action),'run');
    await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:output+'/'+track.id+'-playground-'+viewport.width+'.png',fullPage:true});

@@ -398,6 +398,24 @@ try{
   await openExercise(p,'v-trace','values');assert.equal(await p.locator('[data-action="reset-code"]').count(),0,'no Reset on a prediction question');
   assert.deepEqual(dialogs,[],'no browser dialogs');
  },width);
+ for(const width of [1440,390])await check('Chapter 2 opens with how its exercises are set up, and has no empty Check step, at '+width,async p=>{
+  await go(p,'chapter/decisions');assert.equal(new URL(p.url()).hash,'#chapter/decisions/read');
+  assert.deepEqual((await p.locator('.chapter-steps li').allInnerTexts()).map(t=>t.replace(/\d/g,'').trim()),['Read','Try','Practise'],'no Check step without Check exercises');
+  assert.equal((await p.locator('#read-title').innerText()).trim(),'2.1 How the exercises are set up');
+  await p.locator('[data-action="snippet-run"]').click();await p.locator('.snippet-output .console-output').waitFor({timeout:120000});
+  assert.equal((await p.locator('.snippet-output .console-output').innerText()).trim(),'120\n180');
+  await go(p,'chapter/decisions/read/2');assert.equal((await p.locator('#read-title').innerText()).trim(),'2.2 The idea');
+  await go(p,'chapter/decisions/try');await p.fill('#snippet-try-0','def in_minutes(hours):\n    return hours * 60\n\nprint(in_minutes(5))\nprint(in_minutes(3))');
+  await p.locator('[data-snippet="try-0"] [data-action="snippet-run"]').click();
+  await p.waitForFunction(()=>document.querySelector('#try-response-0').innerText.includes('handed back 300'),null,{timeout:120000});
+  await go(p,'chapter/decisions/practise');const next=p.locator('.step-nav a');
+  assert.equal((await next.innerText()).trim(),'Start Chapter 3: Loops & small algorithms','Practise ends by leading on to the next chapter');
+  assert.equal(await next.getAttribute('href'),'#chapter/loops');
+  await p.goto(base+'/#chapter/decisions/check');await p.waitForFunction(()=>location.hash==='#chapter/decisions/read');
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert.equal(await nothingSaved(p),null,'Read and Try save nothing');
+  if(width===390)await shot(p,'chapter-2-read-390');
+ },width);
  await check('the Help dialog describes the logo in the agreed words',async p=>{
   await go(p,'home');await p.locator('[data-action="guide"]').first().click();await p.locator('#guide-dialog .brand-story summary').click();
   assert((await p.locator('#guide-dialog .brand-story').innerText()).includes('The logo is a winding f for Fieldwork, drawn as a path. Its green dot is a stepping stone: the next small step along it.'));

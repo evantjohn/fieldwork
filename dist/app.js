@@ -268,7 +268,8 @@ function activityToolsHTML(t,s){
 // A worked example: a similar problem, never the exercise's own answer. Code and debug
 // exercises get numbered steps, predictions a line-by-line trace, ordering questions the
 // lines in order with why. Shapes and rules: the fieldwork-lesson skill.
-const WORKED_BRIDGE='The exercise puts this inside a function that’s already started for you. Where this example prints its answer, your function hands it back with `return`.';
+// Chapter 2's "How the exercises are set up" screen explains functions and return first.
+const WORKED_BRIDGE='In the exercise, hand the answer back with `return` instead of printing it.';
 function pyValue(v,top=true){
  if(v===null)return 'None';if(v===true)return 'True';if(v===false)return 'False';
  if(typeof v==='string')return top?`"${v}"`:`'${v}'`;
@@ -277,9 +278,10 @@ function pyValue(v,top=true){
  return String(v);
 }
 function listWords(items){return items.length<2?items.join(''):items.slice(0,-1).join(', ')+' and '+items.at(-1);}
+// fix is the step where the problem stops (1-based); the curriculum check confirms it.
 function brokenLabel(steps,i){
- const whole=steps.findIndex((s,j)=>j>i&&s.whole),fix=whole>=0?whole:Math.max(...steps.map((s,j)=>s.code?j:-1));
- return 'This version has the problem. '+(fix===i+1?'The next step fixes it.':`Step ${fix+1} fixes it.`);
+ const fix=steps[i].fix||i+2;
+ return 'This version has the problem. '+(fix===i+2?'The next step fixes it.':`Step ${fix} fixes it.`);
 }
 function workedExampleHTML(w,t){
  let body;
@@ -455,9 +457,11 @@ function blocksHTML(blocks){return blocks.map(b=>Array.isArray(b)?`<ul>${b.map(i
 function exerciseCardsHTML(list){return `<div class="exercise-grid">${list.map((t,i)=>{const last=state.records.filter(r=>r.taskId===t.id&&r.mode!=='diagnostic').at(-1);return `<button class="exercise-card" data-action="exercise" data-id="${t.id}"><div class="exercise-top"><span class="type-tag">${typeName[t.type]}</span><span class="exercise-status ${last?.pass?'done':''}">${last?.pass?ic('check'):i+1}</span></div><h3>${esc(t.title)}</h3><p>${esc(t.prompt.slice(0,125))}${t.prompt.length>125?'…':''}</p><div class="exercise-bottom"><span>${last?last.pass?(last.assisted?'Completed with support':'Independent attempt passed'):'Ready for another try':'Ready when you are'}</span></div></button>`}).join('')}</div>`;}
 function stepsChapter(s,step,screen){
  const id=s.id,num=chapterNumber(STAGES.indexOf(s)),own=TASKS.filter(t=>t.stage===id),checks=own.filter(t=>t.check),practise=own.filter(t=>!t.check);
- const steps=[['read','Read'],['try','Try'],...(practise.length?[['practise','Practise']]:[]),['check','Check']];
+ // A chapter without Check exercises has no Check step, rather than an empty one.
+ const steps=[['read','Read'],['try','Try'],...(practise.length?[['practise','Practise']]:[]),...(checks.length?[['check','Check']]:[])];
  if(!steps.some(([k])=>k===step)){step='read';history.replaceState(null,'','#chapter/'+id+'/read');}
- const after=steps[steps.findIndex(([k])=>k===step)+1],nextLink=after?`<a class="button primary" href="#chapter/${id}/${after[0]}">Continue to ${after[1]}</a>`:'';
+ const after=steps[steps.findIndex(([k])=>k===step)+1],nextStage=STAGES[STAGES.indexOf(s)+1];
+ const nextLink=after?`<a class="button primary" href="#chapter/${id}/${after[0]}">Continue to ${after[1]}</a>`:nextStage?`<a class="button primary" href="#chapter/${nextStage.id}${nextStage.steps?'/read':''}">Start Chapter ${chapterNumber(STAGES.indexOf(s)+1)}: ${esc(nextStage.title)}</a>`:'';
  for(const key of Object.keys(snippetSources))delete snippetSources[key];
  let body;
  if(step==='read'){
