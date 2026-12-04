@@ -62,6 +62,9 @@ potentially benefit.
 Pip, the guide, says authored lines. No AI model is connected to the application,
 and Pip doesn't read or judge your code beyond what the checks report.
 
+The logo is a winding f for Fieldwork, drawn as a path. Its green dot is a stepping
+stone: the next small step along it.
+
 ![A Python exercise: the task on the left, the code editor and Run & check on the right](docs/images/python-exercise.png)
 
 ## Run it locally

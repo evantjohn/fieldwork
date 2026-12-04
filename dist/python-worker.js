@@ -68,8 +68,12 @@ def _learner_traceback(exc):
         link.stack = _traceback.StackSummary.from_list([f for f in link.stack if f.filename != "<exec>"])
         link = link.__cause__ or link.__context__
     return "".join(te.format())
+# A "line" event fires before a line runs. The next event in the same frame (another line, or
+# "return" when the frame finishes) holds the values after it, so each event records its frame.
+_frame_ids = {}
+_frame_count = [0]
 def _trace_fn(frame, event, arg):
-    if frame.f_code.co_filename == "your_code.py" and event == "line" and len(_trace_steps) < 120:
+    if frame.f_code.co_filename == "your_code.py" and event in ("line", "return") and len(_trace_steps) < 120:
         visible = {}
         for name, val in frame.f_locals.items():
             if not name.startswith("_") and type(val) in (int, float, str, bool, list, dict, tuple, type(None)):
@@ -77,7 +81,13 @@ def _trace_fn(frame, event, arg):
                     visible[name] = repr(val)[:180]
                 except Exception:
                     pass
-        _trace_steps.append({"line": frame.f_lineno, "locals": visible, "function": frame.f_code.co_name, "case": _current_case})
+        key = id(frame)
+        if key not in _frame_ids:
+            _frame_count[0] += 1
+            _frame_ids[key] = _frame_count[0]
+        _trace_steps.append({"line": frame.f_lineno, "locals": visible, "function": frame.f_code.co_name, "case": _current_case, "event": event, "frame": _frame_ids[key]})
+        if event == "return":
+            _frame_ids.pop(key, None)
     return _trace_fn
 with _contextlib.redirect_stdout(_out), _contextlib.redirect_stderr(_out):
     try:

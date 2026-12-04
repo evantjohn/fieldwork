@@ -87,6 +87,9 @@ code panel. His body is sage (`#99ae9d`) with a dark contour (`#365441`); his fr
 leaf (`#9dce6a`, outlined `#385b37`) is distinct from the body. Keep the welcome
 mascot compact and speech bubbles clearly separate.
 
+The logo is a winding f for Fieldwork, drawn as a path. Its green dot is a stepping
+stone: the next small step along it.
+
 ## Typography
 
 Manrope is a locally served, audited OFL font. Code uses the system monospace

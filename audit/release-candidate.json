@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "scope": "Frozen product and licensing inputs; QA-only scripts/docs are separate",
-  "candidate_sha256": "54e9f15a78f8a19ebf527d33ff261b43bfe72c02410c7fa2672aa7d0d41e462f",
+  "candidate_sha256": "e8aa6369bcf32c40e8e0a0319077dff9273b6aaa1494a29ccde4295257d2878f",
   "files": [
     {
       "path": "LICENSE",
@@ -37,7 +37,7 @@
     },
     {
       "path": "dist/app.js",
-      "sha256": "b815b600f28db67c0fe05388b97101a51044c5963df55485886d1e287185edd9"
+      "sha256": "8f478692bbe002c2a2a3ff6e2f2175633a55a613e095ca31b183cb473bedbad7"
     },
     {
       "path": "dist/brand-mark.svg",
@@ -293,11 +293,11 @@
     },
     {
       "path": "dist/python-worker.js",
-      "sha256": "b5b4a893125f057b0980a8d086ea533706cd6e53e7d7ea12210e92dcbcd92326"
+      "sha256": "618c4872d632260cbcb82b9fc7d63423216f2e8dda95775827d47f91c41cc2d1"
     },
     {
       "path": "dist/runner.js",
-      "sha256": "c67700856ba3041624c5a685b3f31caf0235308751da50b863d27431678ce889"
+      "sha256": "1418061158f345573aec5a9ddc37932403e2f489e774affd907024b330c724d4"
     },
     {
       "path": "dist/runtime/PACKAGE-LICENSES.txt",
@@ -377,7 +377,7 @@
     },
     {
       "path": "dist/style.css",
-      "sha256": "b2d018ec8039ed45d50571345633a4342795c0774d3802a52373db282ecf97d8"
+      "sha256": "1cc774a9d727e15a175d8625f1751a60c89431bcf6795c2b28a926a2f99acf61"
     },
     {
       "path": "dist/tokens.css",

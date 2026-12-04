@@ -314,4 +314,86 @@ try{
   }
   assert.deepEqual(violations,[],'no policy violations');
  });
+ // Exercise tools: follow the code without checks, an example only when chosen, and Reset code beside Run.
+ const openExercise=async(p,id,stage)=>{if(!p.url().startsWith('http'))await go(p,'home');const steps=await p.evaluate(stage=>import('./content.js').then(m=>!!m.STAGES.find(x=>x.id===stage).steps),stage);await go(p,'chapter/'+stage+(steps?'/practise':''));await p.locator(`[data-action="exercise"][data-id="${id}"]`).first().click();await p.locator('#question-stage').waitFor();};
+ const failingRun=async(p,code)=>{if(code!==undefined)await p.fill('#code-editor',code);await p.locator('[data-action="run"]').click();await p.locator('#feedback .activity-failed-check, #feedback .activity-error').first().waitFor({timeout:120000});await p.waitForFunction(()=>!document.querySelector('[data-action="stop"]'));};
+ const recordRequests=p=>p.evaluate(async()=>{const {IsolatedRunner}=await import('./runner.js');if(window.__requests)return;window.__requests=[];const post=IsolatedRunner.prototype.postMessage;IsolatedRunner.prototype.postMessage=function(request){window.__requests.push({checks:request.checks.length,trace:!!request.trace});return post.call(this,request);};});
+ for(const width of [1440,390])await check('Follow the code steps through one line at a time, with values after each line and no checks, at '+width,async p=>{
+  const violations=[];p.on('console',m=>{if(/Content Security Policy|Refused to/i.test(m.text()))violations.push(m.text());});
+  await openExercise(p,'v-rate','values');await recordRequests(p);
+  await failingRun(p);
+  await p.locator('#activity-tools summary').click();
+  // Only the starter code: nothing to step through yet, and nothing runs.
+  const before=await p.evaluate(()=>window.__requests.length);
+  await p.locator('[data-action="trace"]').click();await p.locator('.stepper').waitFor();
+  assert.equal((await p.locator('.stepper p').first().innerText()).trim(),'There’s nothing to step through yet. Write some code in the editor, then select Follow the code step by step.');
+  assert.equal(await p.evaluate(()=>window.__requests.length),before,'nothing ran');
+  // Comments only: the same.
+  await p.fill('#code-editor','# I will work out the share here');await p.locator('[data-action="trace"]').click();
+  await p.waitForFunction(()=>document.querySelector('.stepper p')?.textContent.startsWith('There’s nothing to step through yet.'));
+  // Real code: a step-through, with no checks sent and the feedback left as it was.
+  await p.fill('#code-editor','total = 240\nlate = 60\nshare = late / total');
+  const feedback=await p.locator('#feedback').innerText(),coach=await p.locator('#pip-coach').innerText(),summary=await p.locator('#run-summary').innerText();
+  await p.locator('[data-action="trace"]').click();await p.locator('.stepper-code').waitFor({timeout:120000});
+  assert.deepEqual(await p.evaluate(()=>window.__requests.at(-1)),{checks:0,trace:true},'no checks are sent');
+  assert.equal(await p.locator('#feedback').innerText(),feedback,'the check feedback is unchanged');
+  assert.equal(await p.locator('#pip-coach').innerText(),coach);assert.equal(await p.locator('#run-summary').innerText(),summary,'no new attempt');
+  const state=async()=>({count:(await p.locator('#stepper-count').innerText()).trim(),line:(await p.locator('.stepper-code li.current code').innerText()).trim(),
+   values:await p.locator('.stepper .variable-table>div').evaluateAll(rows=>rows.map(r=>r.innerText.replace(/\s+/g,' ').trim()))});
+  assert.deepEqual(await state(),{count:'Step 1 of 3',line:'total = 240',values:['total 240 new']});
+  assert(await p.locator('[data-action="trace-back"]').isDisabled(),'Back starts disabled');
+  await p.locator('[data-action="trace-next"]').click();
+  assert.deepEqual(await state(),{count:'Step 2 of 3',line:'late = 60',values:['total 240','late 60 new']});
+  await p.locator('[data-action="trace-next"]').click();
+  assert.deepEqual(await state(),{count:'Step 3 of 3',line:'share = late / total',values:['total 240','late 60','share 0.25 new']});
+  assert(await p.locator('[data-action="trace-next"]').isDisabled(),'Next stops at the last line');
+  await p.locator('[data-action="trace-back"]').click();assert.equal((await state()).count,'Step 2 of 3');
+  assert.equal(await p.evaluate(()=>document.activeElement?.dataset.action),'trace-back','focus stays on the button');
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no sideways scroll');
+  await p.locator('[data-action="trace-close"]').click();assert.equal(await p.locator('.stepper').count(),0);
+  // A debug exercise: its starter code can be followed; a function that's never called is explained.
+  const debug=await p.evaluate(()=>import('./content.js').then(m=>{const t=m.TASKS.find(t=>t.type==='debug'&&!t.check);return {id:t.id,stage:t.stage};}));
+  await openExercise(p,debug.id,debug.stage);await failingRun(p);await p.locator('#activity-tools summary').click();
+  await p.locator('[data-action="trace"]').click();await p.locator('.stepper-code').waitFor({timeout:120000});
+  assert.deepEqual(await p.evaluate(()=>window.__requests.at(-1)),{checks:0,trace:true});
+  assert(/doesn’t call it/.test(await p.locator('.stepper').innerText()),'the uncalled function is explained');
+  await p.fill('#code-editor',(await p.locator('#code-editor').inputValue()).trimEnd()+'\nprint(is_valid_status("Completed"))');
+  await p.locator('[data-action="trace"]').click();await p.waitForFunction(()=>document.querySelector('#stepper-count')&&!/of 1$/.test(document.querySelector('#stepper-count').textContent));
+  let inside=false;for(let i=0;i<10&&!inside;i++){inside=/inside is_valid_status\(\)/.test(await p.locator('.stepper-context').first().innerText());if(!inside&&await p.locator('[data-action="trace-next"]').isEnabled())await p.locator('[data-action="trace-next"]').click();else break;}
+  assert(inside,'stepping reaches the line inside the function');
+  assert.deepEqual(violations,[],'no policy violations');
+ },width);
+ for(const width of [1440,390])await check('Study an example solution shows the example only when chosen, in an open panel, at '+width,async p=>{
+  await openExercise(p,'v-rate','values');await failingRun(p,'total = 240\nlate = 60\nprint(late)');
+  await p.locator('#activity-tools summary').click();assert.equal(await p.locator('.solution-box').count(),0,'not shown before it is chosen');
+  await p.locator('[data-action="solution"]').click();assert.equal(await p.locator('.solution-box').count(),0,'still hidden after one attempt');
+  await failingRun(p,'total = 240\nlate = 60\nprint(total)');if(!await p.locator('#activity-tools').evaluate(e=>e.open))await p.locator('#activity-tools summary').click();
+  assert.equal(await p.locator('.solution-box').count(),0);
+  await p.locator('[data-action="solution"]').click();await p.locator('.solution-box').waitFor();
+  assert(await p.locator('#activity-tools').evaluate(e=>e.open),'the panel stays open');assert(await p.locator('.solution-box').isVisible());
+  assert.equal(await p.evaluate(()=>document.activeElement?.id),'solution-box','focus moves to the example');
+  assert.equal(await p.locator('[data-action="solution"]').count(),0,'the link goes once the example is shown');
+ },width);
+ for(const width of [1440,390])await check('Reset code sits beside Run, says "Code reset" and can be undone, with no dialogs, at '+width,async p=>{
+  const dialogs=[];p.on('dialog',d=>{dialogs.push(d.type());d.dismiss();});
+  await openExercise(p,'v-rate','values');const starter=await p.locator('#code-editor').inputValue();
+  const reset=p.locator('#run-controls [data-action="reset-code"]');assert.equal((await reset.innerText()).trim(),'Reset code');
+  const [runBox,resetBox]=[await p.locator('#run-controls [data-action="run"]').boundingBox(),await reset.boundingBox()];
+  assert(Math.abs(runBox.y-resetBox.y)<4||resetBox.y>runBox.y,'Reset is beside or just below Run');
+  await p.fill('#code-editor','total = 240\nlate = 60\nmy_work = late * 2');await reset.click();
+  assert.equal(await p.locator('#code-editor').inputValue(),starter,'the starter code is back');
+  assert.equal((await p.locator('#reset-note').innerText()).replace(/\s+/g,' ').trim(),'Code reset. Undo');
+  assert.equal(await p.evaluate(()=>document.activeElement?.dataset.action),'undo-reset','focus moves to Undo');
+  await p.locator('#reset-note [data-action="undo-reset"]').click();
+  assert.equal(await p.locator('#code-editor').inputValue(),'total = 240\nlate = 60\nmy_work = late * 2','Undo brings the code back');
+  assert.equal((await p.locator('#reset-note').innerText()).trim(),'Your code is back.');
+  await failingRun(p);await p.locator('#activity-tools summary').click();
+  assert.equal(await p.locator('#activity-tools [data-action="reset-code"]').count(),0,'Reset has left the More help panel');
+  await openExercise(p,'v-trace','values');assert.equal(await p.locator('[data-action="reset-code"]').count(),0,'no Reset on a prediction question');
+  assert.deepEqual(dialogs,[],'no browser dialogs');
+ },width);
+ await check('the Help dialog describes the logo in the agreed words',async p=>{
+  await go(p,'home');await p.locator('[data-action="guide"]').first().click();await p.locator('#guide-dialog .brand-story summary').click();
+  assert((await p.locator('#guide-dialog .brand-story').innerText()).includes('The logo is a winding f for Fieldwork, drawn as a path. Its green dot is a stepping stone: the next small step along it.'));
+ });
 }finally{await writeFile(out+'/results.json',JSON.stringify({candidate_sha256:candidate,browser:name,version:browser.version(),scope:'Synthetic profiles; mobile viewport and keyboard events, not hardware/spoken-reader acceptance.',results},null,2)+'\n');await browser.close();}if(results.some(r=>r.status!=='passed'))process.exitCode=1;

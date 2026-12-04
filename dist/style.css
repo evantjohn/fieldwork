@@ -1440,3 +1440,27 @@ h1,h2,h3,#feedback{scroll-margin-top:80px}
 @media(max-width:560px){.pip-next{align-items:flex-start;gap:var(--space-md)}.pip-next>.pip-small{width:52px;height:52px}}
 .chapter-done .chapter-feedback{margin-top:var(--space-md);color:var(--text-muted)}
 .chapter-feedback a{text-decoration:underline;text-underline-offset:2px}
+/* Follow the code: one line at a time, with the values after it. */
+.stepper{margin-top:var(--space-lg);padding:var(--space-lg);border:1px solid var(--border-default);border-radius:var(--surface-radius);background:var(--surface-paper)}
+.stepper:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.stepper-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-xs) var(--space-md)}
+.stepper h3{margin:0;font-size:var(--type-section)}
+.stepper-head span{color:var(--text-muted);font-size:var(--type-small)}
+.stepper-code{list-style:none;margin:var(--space-md) 0;padding:var(--space-sm) 0;border-radius:10px;background:var(--surface-code);color:var(--text-on-code);font-family:var(--font-code);font-size:.88rem;line-height:1.7;overflow-x:auto}
+.stepper-code li{display:flex;gap:var(--space-md);padding:2px var(--space-md);border-left:4px solid transparent}
+.stepper-code li span{min-width:2ch;text-align:right;opacity:.6}
+.stepper-code li code{white-space:pre;color:inherit;font:inherit}
+.stepper-code li.current{background:var(--brand-selected);color:var(--text-primary);border-left-color:var(--brand-action)}
+.stepper-code li.current span{opacity:1}
+.stepper-context{margin:0 0 var(--space-sm)}
+.stepper .variable-table>div{border-bottom-color:var(--line)}
+.stepper-changed{margin-left:var(--space-sm);padding:1px 6px;border-radius:6px;background:var(--success-surface);color:var(--success-ink);font-family:var(--font-ui);font-size:.72rem}
+.stepper-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm);margin-top:var(--space-md)}
+.stepper-note,.stepper-loading{margin:var(--space-sm) 0 0;color:var(--text-muted);font-size:var(--type-small)}
+@media(forced-colors:active){.stepper-code li.current{outline:2px solid CanvasText;forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* Reset code sits beside Run; its note offers Undo. */
+.reset-note{margin:0;padding:0 16px 12px;color:var(--text-muted);font-size:var(--type-small)}
+@media(max-width:560px){.reset-note{padding:0 12px 10px}}
+.reset-note .text-button{margin-left:var(--space-xs);text-decoration:underline;text-underline-offset:2px}
+.activity-run-row>.reset-button{background:var(--brand-selected);color:var(--brand-hover)}
+.activity-run-row>.reset-button:hover{background:var(--brand-selected);color:var(--brand-action)}

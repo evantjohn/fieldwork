@@ -21,6 +21,7 @@ export function runnerMessage(data, expectedId = data?.id) {
   checks:data.checks.slice(0,100).map(c=>({label:c.label.slice(0,300),pass:c?.pass===true,detail:boundedText(c.detail,500)})),
   trace:(Array.isArray(data.trace)?data.trace:[]).slice(0,120).map(s=>({
    line:Number.isSafeInteger(s?.line)?s.line:0,function:boundedText(s?.function,200),case:boundedText(s?.case,300),
+   event:s?.event==='return'?'return':'line',frame:Number.isSafeInteger(s?.frame)&&s.frame>0?s.frame:0,
    locals:Object.fromEntries(Object.entries(s?.locals && typeof s.locals==='object'?s.locals:{}).slice(0,100).map(([k,v])=>[k.slice(0,200),boundedText(v,180)]))
   }))};
 }

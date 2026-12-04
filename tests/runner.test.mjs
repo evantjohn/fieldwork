@@ -35,6 +35,10 @@ test('results bound strings, checks and trace data before rendering',()=>{
  assert.equal(result.trace[0].locals.value.length,180);
 });
 
+test('trace steps keep their event and frame, and anything else becomes a line event',()=>{
+ const result=runnerMessage({type:'result',id:1,output:'',checks:[],trace:[{line:1,locals:{},event:'line',frame:1},{line:3,locals:{x:'1'},event:'return',frame:1},{line:2,locals:{},event:'call',frame:-4},{line:2,locals:{}}]});
+ assert.deepEqual(result.trace.map(s=>[s.event,s.frame]),[['line',1],['return',1],['line',0],['line',0]]);
+});
 test('all messages require the current run identity and structured payloads',()=>{
  for(const type of ['status','error','result']){
   const data={type,id:4,stage:'running',message:'hello',output:'',error:null,checks:[],trace:[]};
