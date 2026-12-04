@@ -10,7 +10,7 @@
       "candidate_sha256": "f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2",
       "evidence": {
         "path": "audit/VERIFICATION_RESULTS.md",
-        "sha256": "e2e395c831bd889a9b4487b8468e6724ff6293775979bad535f049e03928ae03"
+        "sha256": "51f37d884a71c3d324363e8280c46d245b5a076ed43011ee091293c255ade732"
       },
       "reason": "4 December 2026, this candidate, on the live site https://fieldwork-learn.pages.dev between 20:58 and 21:10 UTC: isolation 24 of 24 and CSP 5 of 5 in Chrome 159. Chrome only; not a Firefox, device or spoken-reader pass."
     },
@@ -19,27 +19,27 @@
       "candidate_sha256": "f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2",
       "evidence": {
         "path": "audit/VERIFICATION_RESULTS.md",
-        "sha256": "e2e395c831bd889a9b4487b8468e6724ff6293775979bad535f049e03928ae03"
+        "sha256": "51f37d884a71c3d324363e8280c46d245b5a076ed43011ee091293c255ade732"
       },
       "reason": "4 December 2026, this candidate, on the live site between 20:58 and 21:10 UTC: 75 worked examples and 98 programs in Pyodide 3.13.2 through the real worker; Python and SQL runs in the isolation and sage suites in Chrome 159. Live-site runs only; the local reference-solution checks aren't part of this record."
     },
     "progress_migration_restore": {
       "status": "passed",
-      "candidate_sha256": "3ef600391b4abf885746f491d170fb327cae231378711abc66855211b4aaf086",
+      "candidate_sha256": "f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2",
       "evidence": {
         "path": "audit/VERIFICATION_RESULTS.md",
-        "sha256": "e2e395c831bd889a9b4487b8468e6724ff6293775979bad535f049e03928ae03"
+        "sha256": "51f37d884a71c3d324363e8280c46d245b5a076ed43011ee091293c255ade732"
       },
-      "reason": "4 December 2026, this candidate: unit tests 53 of 53, including legacy migration and backup parsing; the UX suite’s backup ownership check in Chrome 159. Not a device restore."
+      "reason": "4 December 2026, this candidate: unit tests 60 of 60 locally on main c32b4cc by 21:10 UTC, including legacy migration and backup parsing; the UX suite's backup ownership check in Chrome 159 on the live site. Not a device restore."
     },
     "distribution_review": {
       "status": "passed",
-      "candidate_sha256": "3ef600391b4abf885746f491d170fb327cae231378711abc66855211b4aaf086",
+      "candidate_sha256": "f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2",
       "evidence": {
         "path": "audit/VERIFICATION_RESULTS.md",
-        "sha256": "e2e395c831bd889a9b4487b8468e6724ff6293775979bad535f049e03928ae03"
+        "sha256": "51f37d884a71c3d324363e8280c46d245b5a076ed43011ee091293c255ade732"
       },
-      "reason": "4 December 2026, this candidate: npm run audit, check_release.py, public_source.py (177 files) and 40 release-tool tests passed."
+      "reason": "4 December 2026, this candidate: npm run audit (check_release.py), public_source.py (180 files) and 44 release-tool tests passed locally on main c32b4cc by 21:10 UTC."
     },
     "known_limitations": {
       "status": "passed",
@@ -107,7 +107,7 @@
           "candidate_sha256": "f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2",
           "evidence": {
             "path": "audit/VERIFICATION_RESULTS.md",
-            "sha256": "e2e395c831bd889a9b4487b8468e6724ff6293775979bad535f049e03928ae03"
+            "sha256": "51f37d884a71c3d324363e8280c46d245b5a076ed43011ee091293c255ade732"
           },
           "reason": "4 December 2026, this candidate, Chrome 159.0.8154.59, on the live site between 20:58 and 21:10 UTC: worked examples 6, sage 46, CSP 5, isolation 24, UI audit 16, UX 9 and release QA 9 checks passed."
         },
