@@ -33,8 +33,14 @@ test('preparation guidance distinguishes the language and keeps cancellation cle
  const python=activityView(code,{passed:false},{loading:'Warming up Python…'},true,'Python');
  const sql=activityView(code,{passed:false},{loading:'Opening SQLite…'},true,'SQL');
  assert.equal(python.canCheck,false);assert.equal(sql.canCheck,false);
- assert(python.guide.includes('Pandas'));assert(python.guide.includes('Stop'));
+ assert(python.guide.includes('Python is getting ready'));assert(python.guide.includes('Stop'));
  assert(sql.guide.includes('SQL'));assert(sql.guide.includes('Stop'));assert(!sql.guide.includes('Pandas'));
+});
+test('preparation guidance mentions pandas only when the exercise loads it',()=>{
+ const plain=activityView(code,{passed:false},{loading:'Warming up Python…'},true,'Python');
+ const pandas=activityView({type:'code',packages:['pandas']},{passed:false},{loading:'Loading data tools…'},true,'Python');
+ assert(!plain.guide.includes('Pandas'),'a plain Python exercise');
+ assert(pandas.guide.includes('Pandas takes longer to load.'),'an exercise that loads pandas');
 });
 test('running guidance no longer describes interpreter preparation',()=>{
  const running=activityView(code,{passed:false},{loading:'Running your code…'},true,'Python');
