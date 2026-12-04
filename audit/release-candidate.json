@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "scope": "Frozen product and licensing inputs; QA-only scripts/docs are separate",
-  "candidate_sha256": "e8aa6369bcf32c40e8e0a0319077dff9273b6aaa1494a29ccde4295257d2878f",
+  "candidate_sha256": "cea88423b8b7527d7e083beb3259cab9aacbf72d925a69d8ad1054a023ac1443",
   "files": [
     {
       "path": "LICENSE",
@@ -17,7 +17,7 @@
     },
     {
       "path": "build_content.py",
-      "sha256": "f1e142289e260eab38dc2efc9e7ce784a5e5307659366eb4f20a1ec8d16da745"
+      "sha256": "090790d124457ce9b84fc6fde3b591c3c73da6d2023bb56a63d13e9b6c66d02d"
     },
     {
       "path": "dist/404.html",
@@ -37,7 +37,7 @@
     },
     {
       "path": "dist/app.js",
-      "sha256": "8f478692bbe002c2a2a3ff6e2f2175633a55a613e095ca31b183cb473bedbad7"
+      "sha256": "b692974b9b8cdba848553d9da112232a6ed963c88a7cda28846aea3548148a9f"
     },
     {
       "path": "dist/brand-mark.svg",
@@ -45,7 +45,7 @@
     },
     {
       "path": "dist/content.js",
-      "sha256": "1ebdd0d5a0ae4c0c2992e097422eb34fbf4777b81d3a965a734af99aedd2f3b6"
+      "sha256": "323699e381f1ff5ff30906b1b33cda5f14ce60c9b97f3f75392d2eaf10d749df"
     },
     {
       "path": "dist/engine.js",
@@ -377,7 +377,7 @@
     },
     {
       "path": "dist/style.css",
-      "sha256": "1cc774a9d727e15a175d8625f1751a60c89431bcf6795c2b28a926a2f99acf61"
+      "sha256": "08cb76e149d960d25f5dc8f605a529e19499c184d14a0823631130d1bdeab4ad"
     },
     {
       "path": "dist/tokens.css",

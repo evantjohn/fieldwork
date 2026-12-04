@@ -90,7 +90,7 @@
     {
       "path": "audit/release-candidate.json",
       "bytes": 13663,
-      "sha256": "b89ce994aefee02fe0d9cea89a1b9ae7dbb6487b20552a72404153c7b4413b68"
+      "sha256": "e74d7a0b3761a30bcfb2d88afe4a1bd2791cc65ef49d13793416799ad18b1fcc"
     },
     {
       "path": "audit/release-qa.json",
@@ -169,8 +169,8 @@
     },
     {
       "path": "build_content.py",
-      "bytes": 78524,
-      "sha256": "f1e142289e260eab38dc2efc9e7ce784a5e5307659366eb4f20a1ec8d16da745"
+      "bytes": 79478,
+      "sha256": "090790d124457ce9b84fc6fde3b591c3c73da6d2023bb56a63d13e9b6c66d02d"
     },
     {
       "path": "dist/404.html",
@@ -194,8 +194,8 @@
     },
     {
       "path": "dist/app.js",
-      "bytes": 111568,
-      "sha256": "8f478692bbe002c2a2a3ff6e2f2175633a55a613e095ca31b183cb473bedbad7"
+      "bytes": 112180,
+      "sha256": "b692974b9b8cdba848553d9da112232a6ed963c88a7cda28846aea3548148a9f"
     },
     {
       "path": "dist/brand-mark.svg",
@@ -204,8 +204,8 @@
     },
     {
       "path": "dist/content.js",
-      "bytes": 89736,
-      "sha256": "1ebdd0d5a0ae4c0c2992e097422eb34fbf4777b81d3a965a734af99aedd2f3b6"
+      "bytes": 90592,
+      "sha256": "323699e381f1ff5ff30906b1b33cda5f14ce60c9b97f3f75392d2eaf10d749df"
     },
     {
       "path": "dist/engine.js",
@@ -619,8 +619,8 @@
     },
     {
       "path": "dist/style.css",
-      "bytes": 97344,
-      "sha256": "1cc774a9d727e15a175d8625f1751a60c89431bcf6795c2b28a926a2f99acf61"
+      "bytes": 97779,
+      "sha256": "08cb76e149d960d25f5dc8f605a529e19499c184d14a0823631130d1bdeab4ad"
     },
     {
       "path": "dist/tokens.css",
@@ -794,8 +794,8 @@
     },
     {
       "path": "tests/browser-sage-journeys.mjs",
-      "bytes": 49455,
-      "sha256": "ff4651b42d0af26f58d3dbbd531648e7d3ce2a00aa9c61d2ed3e5e5ef5c18eaf"
+      "bytes": 50010,
+      "sha256": "73fa762add73329c43291ed8abf8b117e23d17f8a6c96f2b187822afabcc5926"
     },
     {
       "path": "tests/browser-ui-audit.mjs",
@@ -879,8 +879,8 @@
     },
     {
       "path": "tests/verify_curriculum.py",
-      "bytes": 2625,
-      "sha256": "492aa3513202675047b70085df4ba57146161b7c5e825307bc938fc1053e8947"
+      "bytes": 3430,
+      "sha256": "bb033ca0ef2fa1e31c62e126a48113429c87b98f1706edad6f2bfe3afa6cdbd8"
     }
   ]
 }

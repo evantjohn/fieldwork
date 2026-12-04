@@ -263,7 +263,11 @@ function activityShell(content){
 function activityToolsHTML(t,s){
  // Check exercises have no help, and quizzes have no tools: never show an empty panel.
  if(t.check||!['code','debug'].includes(t.type))return '';
- return `<details class="activity-tools" id="activity-tools" ${active.attempts||active.solutionShown?'':'hidden'} ${active.solutionShown?'open':''}><summary>More help & tools</summary><div class="activity-tool-buttons">${track.supportsTrace?`<button class="text-button" data-action="trace">${ic('map')}Follow the code step by step</button>`:''}${active.solutionShown?'':'<button class="text-button" data-action="solution">Study an example solution</button>'}</div>${active.solutionShown?`<div class="solution-box" id="solution-box" tabindex="-1"><strong>An example to study</strong><pre>${esc(t.solution)}</pre><p>Try writing it again on another day, without looking.</p></div>`:''}</details>`;
+ return `<details class="activity-tools" id="activity-tools" ${active.attempts||active.solutionShown?'':'hidden'} ${active.solutionShown?'open':''}><summary>More help & tools</summary><div class="activity-tool-buttons">${track.supportsTrace?`<button class="text-button" data-action="trace">${ic('map')}Follow the code step by step</button>`:''}${active.solutionShown?'':`<button class="text-button" data-action="solution">${t.workedExample?'See a worked example':'Study an example solution'}</button>`}</div>${active.solutionShown?(t.workedExample?workedExampleHTML(t.workedExample):`<div class="solution-box" id="solution-box" tabindex="-1"><strong>An example to study</strong><pre>${esc(t.solution)}</pre><p>Try writing it again on another day, without looking.</p></div>`):''}</details>`;
+}
+// A similar problem, solved in numbered steps. It never shows the exercise's own answer.
+function workedExampleHTML(w){
+ return `<div class="solution-box worked-example-box" id="solution-box" tabindex="-1"><strong>A worked example</strong><p>${inline(w.problem)}</p><ol>${w.steps.map(step=>`<li><p>${inline(step.text)}</p><pre>${esc(step.code)}</pre></li>`).join('')}</ol><p>${inline(w.close)}</p></div>`;
 }
 function activityResultHTML(){
  const t=taskOf(active.id),diagnostic=session?.kind==='diagnostic';
@@ -581,7 +585,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.platform-tools')){$
  }
  if(a==='hint'){const t=taskOf(active.id);if(active.hintCount<t.hints.length){markSupport();active.hintCount++;$('#hints').innerHTML=t.hints.slice(0,active.hintCount).map((h,i)=>`<div class="hint"><strong>Pip’s nudge ${i+1}</strong><p>${esc(h)}</p></div>`).join('');el.textContent=active.hintCount>=t.hints.length?'All nudges opened':'Another nudge from Pip';el.disabled=active.hintCount>=t.hints.length;}return;}
  if(a==='concept'){if(!el.parentElement.open)markSupport();return;}
- if(a==='solution'){if(active.attempts<2&&active.hintCount<taskOf(active.id).hints.length)return toast('Try twice, or work through the nudges, before opening an example solution.');markSupport();active.solutionShown=true;renderPractice();$('#solution-box')?.focus();return;}
+ if(a==='solution'){if(active.attempts<2&&active.hintCount<taskOf(active.id).hints.length)return toast(taskOf(active.id).workedExample?'Try twice, or work through the nudges, before opening a worked example.':'Try twice, or work through the nudges, before opening an example solution.');markSupport();active.solutionShown=true;renderPractice();$('#solution-box')?.focus();return;}
  if(a==='reset-code'){if(busy)return;resetDraft={track:track.id,id:active.id,code:$('#code-editor')?.value??state.drafts[active.id]??taskOf(active.id).starter};state.drafts[active.id]=taskOf(active.id).starter;active.passed=false;feedback=null;traceResult=null;save();renderPractice();showResetNote(false);$('#reset-note [data-action="undo-reset"]')?.focus();return;}
  if(a==='undo-reset'&&resetDraft?.track===track.id&&resetDraft?.id===active?.id){state.drafts[active.id]=resetDraft.code;resetDraft=null;feedback=null;traceResult=null;save();renderPractice();showResetNote(true);$('#code-editor')?.focus();return;}
  if(a==='complete')return complete();

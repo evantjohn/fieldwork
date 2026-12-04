@@ -47,6 +47,20 @@ for stage in stages:
             exec(compile(item['code'], 'try', 'exec'), {'__name__': '__main__'})
         assert out.getvalue() == item['original'], (stage['id'], item['title'])
         examples += 1
+# Worked examples run as shown, print what they say, and never contain the exercise's own solution.
+worked = 0
+for task in tasks:
+    example = task.get('workedExample')
+    if not example:
+        continue
+    code = '\n'.join(step['code'] for step in example['steps'])
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        exec(compile(code, 'worked', 'exec'), {'__name__': '__main__'})
+    assert out.getvalue() == example['expect'], (task['id'], 'worked example output')
+    solution_lines = [line.strip() for line in task['solution'].splitlines() if line.strip() and line.strip() not in task.get('starter', '')]
+    assert not any(line in code for line in solution_lines), (task['id'], 'worked example repeats the solution')
+    worked += 1
 worker = (root / 'dist/python-worker.js').read_text()
 ast.parse(worker.split('runPythonAsync(`',1)[1].split('`);',1)[0])
-print(f'{len(tasks)} exercises; {checked} reference-solution checks passed; {examples} Read and Try examples ran as stated; worker Python parses.')
+print(f'{len(tasks)} exercises; {checked} reference-solution checks passed; {examples} Read and Try examples ran as stated; {worked} worked example ran as stated; worker Python parses.')

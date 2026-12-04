@@ -1464,3 +1464,9 @@ h1,h2,h3,#feedback{scroll-margin-top:80px}
 .reset-note .text-button{margin-left:var(--space-xs);text-decoration:underline;text-underline-offset:2px}
 .activity-run-row>.reset-button{background:var(--brand-selected);color:var(--brand-hover)}
 .activity-run-row>.reset-button:hover{background:var(--brand-selected);color:var(--brand-action)}
+/* A worked example: a similar problem in numbered steps. */
+.worked-example-box ol{margin:12px 0;padding-left:1.4em}
+.worked-example-box li{margin-bottom:12px}
+.worked-example-box li p{margin:0 0 6px}
+.worked-example-box pre{margin:0 0 0 -1.4em;padding-bottom:2px;white-space:pre;overflow-wrap:normal;overflow-x:auto;font-size:.8rem}
+@media(max-width:560px){.worked-example-box{padding:14px}.worked-example-box pre{font-size:.74rem}}

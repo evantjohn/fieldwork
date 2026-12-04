@@ -363,9 +363,10 @@ try{
   assert(inside,'stepping reaches the line inside the function');
   assert.deepEqual(violations,[],'no policy violations');
  },width);
- for(const width of [1440,390])await check('Study an example solution shows the example only when chosen, in an open panel, at '+width,async p=>{
+ for(const width of [1440,390])await check('See a worked example shows a similar problem in steps, only when chosen, in an open panel, at '+width,async p=>{
   await openExercise(p,'v-rate','values');await failingRun(p,'total = 240\nlate = 60\nprint(late)');
   await p.locator('#activity-tools summary').click();assert.equal(await p.locator('.solution-box').count(),0,'not shown before it is chosen');
+  assert.equal((await p.locator('[data-action="solution"]').innerText()).trim(),'See a worked example');
   await p.locator('[data-action="solution"]').click();assert.equal(await p.locator('.solution-box').count(),0,'still hidden after one attempt');
   await failingRun(p,'total = 240\nlate = 60\nprint(total)');if(!await p.locator('#activity-tools').evaluate(e=>e.open))await p.locator('#activity-tools summary').click();
   assert.equal(await p.locator('.solution-box').count(),0);
@@ -373,6 +374,11 @@ try{
   assert(await p.locator('#activity-tools').evaluate(e=>e.open),'the panel stays open');assert(await p.locator('.solution-box').isVisible());
   assert.equal(await p.evaluate(()=>document.activeElement?.id),'solution-box','focus moves to the example');
   assert.equal(await p.locator('[data-action="solution"]').count(),0,'the link goes once the example is shown');
+  const example=await p.locator('.solution-box').innerText();
+  assert(example.startsWith('A worked example'),'headed as a worked example');
+  assert.equal(await p.locator('.solution-box ol>li').count(),4,'four numbered steps');
+  assert(example.includes('Out of 80 clinic appointments, 10 were missed.'),'a similar problem');
+  assert(!/percentage = late \/ total \* 100|late \/ total/.test(example),'never the exercise’s own answer');
  },width);
  for(const width of [1440,390])await check('Reset code sits beside Run, says "Code reset" and can be undone, with no dialogs, at '+width,async p=>{
   const dialogs=[];p.on('dialog',d=>{dialogs.push(d.type());d.dismiss();});
