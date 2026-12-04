@@ -90,7 +90,7 @@
     {
       "path": "audit/release-candidate.json",
       "bytes": 13663,
-      "sha256": "3111966d02bd8210ac1acca60ab30d2e961d8eedbee6165498ba2c84719e38b3"
+      "sha256": "8be8f862744d489808e4bb7246b6af4c78ad045a6bb5002d6e5b95f0d776bb6c"
     },
     {
       "path": "audit/release-qa.json",
@@ -199,8 +199,8 @@
     },
     {
       "path": "dist/brand-mark.svg",
-      "bytes": 463,
-      "sha256": "b0b776a94c971399520722b58af501eafab90f255bcdc4c6d4c69ac89fac0232"
+      "bytes": 443,
+      "sha256": "76f6b9d532062191e3210f95cd1cbff9d6bed7e4cedb4123e464944a76fd1c4b"
     },
     {
       "path": "dist/content.js",
@@ -494,8 +494,8 @@
     },
     {
       "path": "dist/mark.svg",
-      "bytes": 516,
-      "sha256": "d3e58d0a007f23bbf38ffae79ed697fcb868d687656167d1b68769061ecd6948"
+      "bytes": 496,
+      "sha256": "8bf502ddcba567de9f725129918ef917e97c47099656f1b3b9a6f036a9f0a63c"
     },
     {
       "path": "dist/not-found.js",
@@ -634,8 +634,8 @@
     },
     {
       "path": "docs/AI_ASSISTANCE.md",
-      "bytes": 2750,
-      "sha256": "13f86655c341e791a1f77343975d00c62c08e60e4792aa0bc3c1b3e60370fb89"
+      "bytes": 2793,
+      "sha256": "2cebf123857d8f2d28216977c6897264ae2448d745bd31adb9d8ef26d037fcb6"
     },
     {
       "path": "docs/EXECUTION_ISOLATION.md",
@@ -764,8 +764,8 @@
     },
     {
       "path": "tests/brand.test.mjs",
-      "bytes": 1802,
-      "sha256": "117d9c3d664c7c9f20b3af2ee2adc2c80fddf84339fc8a1e567b0014171b800f"
+      "bytes": 3276,
+      "sha256": "d131abdaba278a969a98144ed039af6a88ca5e0620349cc5e1fccc2edb038e7f"
     },
     {
       "path": "tests/browser-csp.mjs",
