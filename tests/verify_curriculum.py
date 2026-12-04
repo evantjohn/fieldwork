@@ -64,6 +64,7 @@ for task in tasks:
     assert not problems, problems
     worked += 1
 practise = sum(1 for t in tasks if not t.get('check'))
+assert worked == practise, f'{practise - worked} Practise exercises have no worked example'
 worker = (root / 'dist/python-worker.js').read_text()
 ast.parse(worker.split('runPythonAsync(`',1)[1].split('`);',1)[0])
 print(f'{len(tasks)} exercises; {checked} reference-solution checks passed; {examples} Read and Try examples ran as stated; {worked} of {practise} Practise exercises have a worked example, and each passed its checks; worker Python parses.')

@@ -775,9 +775,110 @@ WORKED={
   expect="{'A': 0.3, 'B': None}\n",
   close='Group A is 12 out of 40, not the average of 3 out of 4 and 9 out of 36. The exercise checks both the pooled rate and a zero total.',
   terms=['`.iterrows( )`', '`float( )`']),
+ 'ml-accuracy':dict(problem='A forecaster said "wet" or "dry" for five days. How often were they right?',
+  steps=[
+   dict(text='Each position is one day: what the weather was, then what was forecast.',code='weather = ["wet", "dry", "wet",\n           "wet", "wet"]\nforecast = ["wet", "dry", "dry",\n            "wet", "dry"]'),
+   dict(text='Count the days where the two match.',code='hits = 0\nfor was, said in zip(weather, forecast):\n    if was == said:\n        hits += 1\nhits  # 3'),
+   dict(text='**Accuracy** is the share that matched: the matches divided by how many there were.',code='hits / len(weather)  # 0.6'),
+   dict(text='As a function. With no days at all there’s nothing to divide by, so it hands back `None`. All wrong is a real score: 0.',code='def match_rate(truths, guesses):\n    if not truths:\n        return None\n    hits = 0\n    for was, said in zip(truths, guesses):\n        if was == said:\n            hits += 1\n    return hits / len(truths)\n\nmatch_rate(weather, forecast)  # 0.6\nmatch_rate(["dry"], ["wet"])  # 0.0\nmatch_rate([], [])  # None')],
+  expect='',
+  close='In the exercise, the labels are 0 and 1, and the empty case hands back `None` in the same way.',
+  terms=['Accuracy']),
+ 'ml-baseline':dict(problem='Most emails are not spam. How often would a filter be right if it always said "ok"?',
+  steps=[
+   dict(text='A **baseline** is the simplest guess there is. A real model is only worth using if it beats it. The simplest guess here is always the most common label.',code='emails = ["ok", "ok", "spam", "ok", "ok"]'),
+   dict(text='**`.count( )`** counts how many times a value appears in a list.',code='emails.count("ok")  # 4\nemails.count("spam")  # 1'),
+   dict(text='Always guessing the most common label gets that many right. So a spam filter that’s right 80% of the time here is no better than one that always says "ok".',code='most = max(emails.count("ok"),\n           emails.count("spam"))\nmost / len(emails)  # 0.8'),
+   dict(text='As a function. When the labels are tied, the baseline gets half right. With no labels, there’s no baseline, so it hands back `None`.',code='def baseline(marks):\n    if not marks:\n        return None\n    most = max(marks.count("ok"),\n               marks.count("spam"))\n    return most / len(marks)\n\nbaseline(emails)  # 0.8\nbaseline(["ok", "spam"])  # 0.5\nbaseline([])  # None')],
+  expect='',
+  close='In the exercise, the labels are 0 and 1, so count those.',
+  terms=['baseline', '`.count( )`']),
+ 'ml-leak':dict(problem='Before a model sees numbers, each one is measured from an average. Should that average include the test data?',
+  source='train = [1, 2]\ntest = [6]\naverage = sum(train) / len(train)\nprint(test[0] - average)\nboth = train + test\nleaky = sum(both) / len(both)\nprint(test[0] - leaky)',
+  steps=[
+   dict(line=1,text='The **training data**: the values used to work things out.',values={'train': [1, 2]}),
+   dict(line=2,text='The **test data** is kept apart, to check how things go on values that weren’t used.',values={'test': [6]}),
+   dict(line=3,text='Getting data ready is called **preprocessing**. Here it works out the average from the training data only.',values={'average': 1.5}),
+   dict(line=4,text='The test value is measured from that average.',prints='4.5'),
+   dict(line=5,text='Now the wrong way: put the test value in with the training values.',values={'both': [1, 2, 6]}),
+   dict(line=6,text='An average that includes the test value is a **leak**: the test data has leaked into the preparation.',values={'leaky': 3.0}),
+   dict(line=7,text='The test value has pulled the average towards itself, so it looks closer to the training data than it really is. The test looks easier than new data would be.',prints='3.0')],
+  expect='4.5\n3.0\n',
+  close='In the exercise, which order works out the preprocessing from the training data only, before the test set is used?',
+  terms=['training data', 'test data', 'preprocessing', 'leak']),
+ 'ml-precision':dict(problem='A metal detector beeps when it thinks there’s treasure, and every beep means digging. When it beeps, how often is there really treasure?',
+  steps=[
+   dict(text='**Precision** asks: of the times it said yes, how often was it right? 1 means yes and 0 means no. A yes is called a **positive**, and a yes that was right is a **true positive**.',code='treasure = [1, 0, 1, 0, 1]\nbeeped = [1, 1, 1, 0, 1]'),
+   dict(text='It said yes 4 times.',code='beeped.count(1)  # 4'),
+   dict(text='Count the times there really was treasure and it beeped: both are 1.',code='right = 0\nfor real, said in zip(treasure, beeped):\n    if real == 1 and said == 1:\n        right += 1\nright  # 3'),
+   dict(text='Precision is the true positives out of the times it said yes.',code='right / beeped.count(1)  # 0.75'),
+   dict(text='As a function. If it never beeped, there’s nothing to divide by, so it hands back `None`. Right every time gives 1.0.',code='def beep_precision(truth, beeps):\n    said_yes = beeps.count(1)\n    if said_yes == 0:\n        return None\n    right = 0\n    for real, said in zip(truth, beeps):\n        if real == 1 and said == 1:\n            right += 1\n    return right / said_yes\n\nbeep_precision(treasure, beeped)  # 0.75\nbeep_precision([1, 0], [0, 0])  # None\nbeep_precision([1], [1])  # 1.0')],
+  expect='',
+  close='In the exercise, divide by the predicted positives, as here.',
+  terms=['Precision', 'positive', 'true positive']),
+ 'ml-recall':dict(problem='A smoke alarm should sound for every fire. Of the real fires, how many did it catch?',
+  steps=[
+   dict(text='**Recall** asks: of the real yeses, how many were found? It divides by the real ones, not by the times it said yes.',code='fire = [1, 0, 1, 1, 1]\nalarm = [1, 1, 0, 0, 1]'),
+   dict(text='There were 4 real fires.',code='fire.count(1)  # 4'),
+   dict(text='Count the fires where the alarm sounded.',code='caught = 0\nfor real, sounded in zip(fire, alarm):\n    if real == 1 and sounded == 1:\n        caught += 1\ncaught  # 2'),
+   dict(text='Recall is the fires caught out of all the real fires. The alarm that sounded with no fire doesn’t change recall, which only looks at the real fires. That false alarm is what precision measures.',code='caught / fire.count(1)  # 0.5'),
+   dict(text='As a function. With no real fires, there’s nothing to divide by, so it hands back `None`. Missing every fire gives 0.0.',code='def catch_rate(truth, said):\n    fires = truth.count(1)\n    if fires == 0:\n        return None\n    caught = 0\n    for real, sounded in zip(truth, said):\n        if real == 1 and sounded == 1:\n            caught += 1\n    return caught / fires\n\ncatch_rate(fire, alarm)  # 0.5\ncatch_rate([0, 0], [1, 0])  # None\ncatch_rate([1, 1], [0, 0])  # 0.0')],
+  expect='',
+  close='In the exercise, keep the same count of true positives, and divide by the actual positives.',
+  terms=['Recall']),
+ 'ai-validate':dict(problem='A sorting robot reports where it put an item and how heavy it was. Check its report before trusting it.',
+  steps=[
+   dict(text='Check the outer shape first. **`isinstance( )`** asks whether a value is a certain type. Anything that isn’t a dictionary is invalid, and checking it first means the later lines can safely use `.get( )`.',code='bins = ("paper", "glass")\n\ndef valid_item(item):\n    if not isinstance(item, dict):\n        return False'),
+   dict(text='`.get( )` gives `None` for a missing key, so a missing bin fails here too.',code='    if item.get("bin") not in bins:\n        return False'),
+   dict(text='The weight’s type must be exactly `int` or `float`. That leaves out `True` and `False`, which `isinstance( )` would count as whole numbers.',code='    weight = item.get("weight")\n    if type(weight) not in (int, float):\n        return False'),
+   dict(text='`0 <= weight <= 10` checks both ends at once.',code='    return 0 <= weight <= 10'),
+   dict(text='Here’s the whole check, tried on good and bad reports.',code='bins = ("paper", "glass")\n\ndef valid_item(item):\n    if not isinstance(item, dict):\n        return False\n    if item.get("bin") not in bins:\n        return False\n    weight = item.get("weight")\n    if type(weight) not in (int, float):\n        return False\n    return 0 <= weight <= 10\n\ngood = {"bin": "paper", "weight": 2.5}\nvalid_item(good)  # True\nvalid_item({"bin": "paper"})  # False\nvalid_item(None)  # False\nodd = {"bin": "glass", "weight": True}\nvalid_item(odd)  # False\nheavy = {"bin": "paper", "weight": 12}\nvalid_item(heavy)  # False',whole=True)],
+  expect='',
+  close='The exercise checks the same five cases: a valid result, a missing field, the wrong shape, a bool, and a number out of range.',
+  terms=['`isinstance( )`']),
+ 'ai-evaluate':dict(problem='Test a spell checker: compare its suggestions with the right words, and report the results together.',
+  steps=[
+   dict(text='Count how many words were checked and how many it got right.',code='def report(wanted, given):\n    checked = len(wanted)\n    right = 0\n    for want, got in zip(wanted, given):\n        if want == got:\n            right += 1'),
+   dict(text='With nothing checked, there’s no share to give, so use `None`.',code='    if checked == 0:\n        share = None\n    else:\n        share = right / checked'),
+   dict(text='Hand back the three results together in a dictionary.',code='    return {"right": right,\n            "checked": checked,\n            "share": share}'),
+   dict(text='Here’s the whole function, tried on two words and on none.',code='def report(wanted, given):\n    checked = len(wanted)\n    right = 0\n    for want, got in zip(wanted, given):\n        if want == got:\n            right += 1\n    if checked == 0:\n        share = None\n    else:\n        share = right / checked\n    return {"right": right,\n            "checked": checked,\n            "share": share}\n\nwords = ["cat", "dog"]\ntyped = ["cat", "dot"]\n# {\'right\': 1, \'checked\': 2, \'share\': 0.5}\nreport(words, typed)\nreport([], [])["share"]  # None',whole=True)],
+  expect='',
+  close='In the exercise, the keys are "correct", "total" and "accuracy".'),
+ 'ai-normalise':dict(problem='A quiz asks for a colour, and people type it in all sorts of ways. Tidy the answer, and accept only "red" or "blue".',
+  steps=[
+   dict(text='Clean first: strip the spaces and make it lower case.',code='" Red ".strip().lower()  # "red"'),
+   dict(text='Then check it against the answers you accept. Cleaning and checking are separate jobs.',code='"green" in ("red", "blue")  # False'),
+   dict(text='As a function. Anything else hands back `None`.',code='def tidy_colour(answer):\n    cleaned = answer.strip().lower()\n    if cleaned in ("red", "blue"):\n        return cleaned\n    return None\n\ntidy_colour(" BLUE ")  # "blue"\ntidy_colour("Red")  # "red"\ntidy_colour("Green")  # None',whole=True)],
+  expect='',
+  close='In the exercise, the two labels to accept are "yes" and "no".'),
+ 'ai-cost':dict(problem='A print shop charges £40 per 1,000 colour pages and £5 per 1,000 plain pages. What do 250 colour and 600 plain pages cost?',
+  steps=[
+   dict(text='A price **per 1,000** is for a thousand pages, so divide the page count by 1,000 before using the price.',code='250 / 1000 * 40  # 10.0'),
+   dict(text='The same for the plain pages.',code='600 / 1000 * 5  # 3.0'),
+   dict(text='Add the two parts. As a function, it works for any page counts, including none.',code='def print_cost(colour, plain):\n    colour_part = colour / 1000 * 40\n    plain_part = plain / 1000 * 5\n    return colour_part + plain_part\n\nprint_cost(250, 600)  # 13.0\nprint_cost(0, 0)  # 0.0')],
+  expect='',
+  close='A **token** is a small piece of text, often part of a word. AI models count what they read and write in tokens, and prices are often given per million. In the exercise, the prices are per million, so divide by 1,000,000. Python lets you write it as `1_000_000`, with underscores to make it easier to read.',
+  terms=['per 1,000', 'token']),
+ 'ai-holdout':dict(problem='A rule was tuned until it passed the example "yep". What happens with a word it hasn’t seen?',
+  source='def is_yes(text):\n    return text in ("yes", "yep")\n\ntuned = is_yes("yep")\nfresh = is_yes("yeah")\nprint(tuned, fresh)',
+  steps=[
+   dict(line=1,text='**Tuning** means changing something until it passes your examples. This rule was tuned until it passed "yep": an answer counts as yes if it’s one of the words in its list.'),
+   dict(line=4,text='This checks "yep", an example it was tuned to pass.',values={'text': 'yep'}),
+   dict(line=2,text='"yep" is in the list, so it hands back `True`, stored in `tuned`.',values={'tuned': True}),
+   dict(line=5,text='Now a new word it has never seen: "yeah".',values={'text': 'yeah'}),
+   dict(line=2,text='"yeah" isn’t in the list, so it hands back `False`, stored in `fresh`.',values={'fresh': False}),
+   dict(line=6,text='Perfect on what it was tuned on, wrong on something new.',prints='True False')],
+  expect='True False\n',
+  close='A score on the examples you tuned with can’t show whether a rule **generalises**: does well on cases it wasn’t tuned on. Examples kept aside and used once can. In the exercise, which step does that?',
+  terms=['Tuning', 'generalises']),
 }
 for task in tasks:
  if task['id'] in WORKED: task['workedExample']=WORKED[task['id']]
+# A trace shows each value as Python would. JSON can't carry that: 3.0 would reach the page as 3.
+def shown(value): return '"%s"' % value if isinstance(value, str) else repr(value)
+for task in tasks:
+ for step in task.get('workedExample', {}).get('steps', []) if task['type'] == 'predict' else []:
+  if step.get('values'): step['shown']={k:shown(v) for k,v in step['values'].items()}
 
 # A small diagnostic spans core skills; it informs the recommendation without claiming retention.
 diag=['v-trace','d-edge','l-count','c-lookup','f-mean','r-test','io-json','pd-filter']

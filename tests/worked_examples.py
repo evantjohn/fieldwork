@@ -277,11 +277,16 @@ def runtime_problems(task, example):
         else:
             for i, step in enumerate(example['steps']):
                 before, after = r['events'][i][1], r['after'][i]
+                # The page shows 'shown', Python's own text for each value; JSON can turn 3.0 into 3.
+                # Where it's there, check it, so the page shows exactly what Python holds.
+                values = {k: ast.literal_eval(v) for k, v in step['shown'].items()} if step.get('shown') else step.get('values', {})
+                if step.get('shown') and set(step['shown']) != set(step.get('values', {})):
+                    problems.append(f'{where} trace step {i+1}: shown and values name different variables')
                 changed = {k for k in after if k not in before or before[k] != after[k]}
-                missing = changed - set(step.get('values', {}))
+                missing = changed - set(values)
                 if missing:
                     problems.append(f'{where} trace step {i+1}: changes {sorted(missing)} but doesn’t show it')
-                for k, v in step.get('values', {}).items():
+                for k, v in values.items():
                     if k not in after or after[k] != v or type(after[k]) is not type(v):
                         problems.append(f'{where} trace step {i+1}: says {k} is {v!r}, it’s {after.get(k)!r}')
                 if step.get('error') and (i != len(example['steps']) - 1 or step['error'] != r['error']):
@@ -350,7 +355,7 @@ def later_ideas(src, chapter, explained=frozenset()):
             elif isinstance(f, ast.Name):
                 taught = {'print': 0, 'int': 1, 'range': 3, 'enumerate': 3,
                           'len': 4, 'sum': 4, 'min': 4, 'max': 4, 'sorted': 4, 'list': 4, 'dict': 4, 'set': 4,
-                          'str': 4, 'float': 4, 'tuple': 4, 'type': 6, 'open': 7, 'zip': 8, 'next': 8}
+                          'str': 4, 'float': 4, 'tuple': 4, 'type': 6, 'open': 7, 'zip': 8, 'next': 8, 'isinstance': 11}
                 need(f.id + '()', taught.get(f.id, 99))
             elif isinstance(f, ast.Attribute):
                 methods = {'append': 3, 'get': 4, 'add': 4, 'copy': 4, 'items': 4, 'keys': 4, 'values': 4}
@@ -418,7 +423,16 @@ def static_problems(task, example, chapter, bridge=''):
         line = line.strip()
         if line and not STRUCTURE.match(line) and line not in starter and (line in code or line in spans):
             problems.append(f'{where}: repeats the exercise’s line "{line}"')
-    shared = (assigned_names(code) & names_in(exercise_source(task) + '\n' + starter)) - CONVENTION
+    theirs = exercise_source(task) + '\n' + starter
+    try:
+        their_names = names_in(theirs)
+    except SyntaxError:
+        # A multiple-choice workflow question's "source" is a sentence, not code: no names to reuse.
+        # Any other source must parse.
+        if task['type'] != 'predict' or 'choices' not in task:
+            problems.append(f'{where}: the exercise’s own code doesn’t parse')
+        their_names = set()
+    shared = (assigned_names(code) & their_names) - CONVENTION
     if shared:
         problems.append(f'{where}: reuses the exercise’s names {sorted(shared)}')
     bold = {re.sub(r'\(\s*\)$', '', b.strip('`')).strip() for b in re.findall(r'\*\*(.+?)\*\*', ' '.join(prose))}
@@ -426,12 +440,6 @@ def static_problems(task, example, chapter, bridge=''):
     later = sorted({i for src in code_parts for i in later_ideas(src, chapter, explained)}, key=lambda x: x[1])
     if later:
         problems.append(f'{where}: uses ideas from later chapters: ' + ', '.join(f'{a} (Chapter {b})' for a, b in later))
-    if task['type'] == 'predict':
-        # Values reach the page as JSON, which drops the .0 from a float such as 25.0.
-        whole_floats = [k for st in example['steps'] for k, v in st.get('values', {}).items()
-                        if isinstance(v, float) and v.is_integer()]
-        if whole_floats:
-            problems.append(f'{where}: trace values {whole_floats} are whole-number floats, which the page would show without .0')
     width = TRACE_WIDTH if task['type'] == 'predict' else WIDTH
     long = [l for src in shown for l in src.splitlines() if len(l) > width]
     if long:

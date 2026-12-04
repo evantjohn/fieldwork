@@ -286,7 +286,7 @@ function brokenLabel(steps,i){
 function workedExampleHTML(w,t){
  let body;
  if(t.type==='predict')body=`<pre class="numbered-code">${w.source.split('\n').map(line=>`<span>${esc(line)}</span>`).join('')}</pre><ol class="trace-rows">${w.steps.map(s=>{
-   const values=Object.entries(s.values||{}).map(([k,v])=>`<code>${esc(k)}</code> is <code>${esc(pyValue(v))}</code>`);
+   const values=Object.entries(s.values||{}).map(([k,v])=>`<code>${esc(k)}</code> is <code>${esc(s.shown?.[k]??pyValue(v))}</code>`);
    const after=[values.length?`Now ${listWords(values)}.`:'',s.prints!=null?`Prints <code>${esc(s.prints)}</code>.`:'',s.error?`Stops with <code>${esc(s.error)}</code>.`:''].filter(Boolean).join(' ');
    return `<li><strong>Line ${s.line}</strong><span>${inline(s.text)}</span>${after?`<span class="trace-after">${after}</span>`:''}</li>`;}).join('')}</ol>`;
  else if(t.type==='parsons')body=`<ol class="order-rows">${w.lines.map(([line,why])=>`<li><pre>${esc(line)}</pre><p>${inline(why)}</p></li>`).join('')}</ol>${(w.swappable||[]).map(([a,b])=>`<p>Lines ${a+1} and ${b+1} could swap: neither uses the other.</p>`).join('')}`;
