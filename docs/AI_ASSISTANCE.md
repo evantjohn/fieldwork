@@ -18,6 +18,34 @@ behavioural tests, runtime hashes and dated browser evidence make specific claim
 inspectable. They do not establish learning gains, independent security certification
 or completed physical-device and screen-reader acceptance.
 
+## How I used AI
+
+I used Codex extensively to build Fieldwork, then brought in Claude and Claude
+Code for further review and polish. AI contributed a substantial amount of the
+code, initial learning content, tests and documentation. I set the learning goals
+and requirements, reviewed the results and decided which changes to take forward.
+
+My feedback changed the product along the way. Early design work fixed
+accessibility issues but barely changed how the site looked. Later versions were
+cleaner, but Home still asked people to attempt code before properly explaining
+the platform. I pushed back on both. I also reconsidered choices I'd introduced
+myself, including the original purple identity, before choosing muted sage.
+
+Claude helped me plan and review the later work, and Claude Code carried it out.
+Before approving each phase, I asked for evidence: before-and-after screenshots, a
+test for each bug fix, byte-identical captures to show the CSS refactor changed
+nothing visible, and no weakened test assertions. The evidence mattered: while
+drafting this README, Claude Code caught and corrected two inaccurate feature
+claims it had written itself.
+
+I haven't personally verified every implementation detail or automated result. The
+recorded tests and browser evidence help me inspect particular claims, but they
+don't show that people learn effectively from Fieldwork.
+
+I'm still learning how to review AI-generated work well. A second tool gives me
+another perspective, but I still need to understand what I'm accepting and
+recognise when I need more evidence.
+
 ## Pip and the logo
 
 Pip and the Fieldwork logo are my original concepts. Pip is a small robot guide with

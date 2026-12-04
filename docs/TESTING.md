@@ -18,6 +18,33 @@ migration, protocol validation, the actual shipped SQLite WASM, Python reference
 solutions, distribution hashes/notices and publication scope. Synthetic backup
 fixtures are explicitly labelled in `tests/fixtures/`; never substitute real work.
 
+## Run it locally
+
+You need a current Node.js LTS and Python 3.9 or later (tested on 3.9.6). There
+are no npm dependencies to install.
+
+```bash
+python3 scripts/serve.py
+```
+
+Then open `http://127.0.0.1:8000`. Use this server rather than opening
+`dist/index.html` directly: it sends the same response headers as the host, which
+the code sandbox needs.
+
+To run the checks:
+
+```bash
+npm run check                    # every first-party module parses
+npm test                         # unit tests: progress, scheduling, backups, runner protocol, SQL
+python3 tests/verify_curriculum.py   # every Python reference solution passes its checks (needs pandas)
+npm run audit                    # runtime hashes, notices and distribution contents
+python3 scripts/public_source.py # only reviewed files are published
+python3 -m unittest discover -s tests -p 'test_release*.py'
+```
+
+The browser tests use Playwright 1.56.1, installed outside the repository.
+[Testing](TESTING.md) explains how to point them at it.
+
 ## Browser checks
 
 Start the header-aware server with `python3 scripts/serve.py`. Optional Playwright
@@ -148,3 +175,61 @@ FIELDWORK_RELEASE_REPORT, matching the other local browser runners. It now asser
 that Escape then Tab explicitly focuses the enabled Run or Stop button, rather
 than relying on a browser preference that may skip buttons (as observed in actual
 Mac Safari). Ordinary Tab still indents and Shift+Tab retains reverse navigation.
+
+## What's verified, and what isn't
+
+**Checked automatically:**
+
+- Every Python reference solution passes its exercise's checks (81 exercises,
+  170 checks), and every module parses.
+- Unit tests cover scheduling, progress labels, backups and migration, the runner
+  protocol, and SQL execution against the shipped SQLite build.
+- Browser tests in Chrome cover the first-visit and returning journeys, keyboard
+  use, focus, forced colours, larger text, phone and desktop widths, every code
+  editor's accessible name, and the sandbox's isolation from saved progress.
+- Runtime files match their recorded hashes, and every third-party component has
+  its licence notice.
+- Every page sends a content security policy that blocks JavaScript `eval` and
+  inline scripts, including inside the code sandbox. Chrome tests run locally
+  confirm Python, pandas and SQL work under it and that the sandbox frame and worker
+  enforce it. On 3 December 2026 the host check, the CSP check and the journey
+  tests also passed in Chrome against the pilot preview. It was published to the
+  live site on 4 December 2026. It hasn't been checked in Firefox.
+- The public preview passed the host check on 2 December 2026: all 89 files are
+  served exactly as built, with the expected content types, security headers,
+  caching and cross-origin rules. The Chrome journey tests also pass against the
+  live site.
+
+- On 4 December 2026, the release with a worked example for every Practise
+  exercise passed the host check, the CSP check, the journey tests and the
+  worked-example tests in Chrome against its preview. Every worked example also ran
+  in the app's own Python (3.13.2), through the code sandbox. The same checks passed
+  against the live site once it was deployed.
+
+**Checked by hand:**
+
+- On 2 December 2026, the live site behaved the same as in Chrome in Safari 26.2 on
+  macOS and on an iPhone 16 Pro Max (iOS 18.6.2). These were checks of normal use,
+  not the full device checklist.
+- On 4 December 2026, the release with worked examples was checked by hand on its
+  preview in Safari 26.2 on macOS and on an iPhone 16 Pro Max (iOS 18.6.2): Python
+  ran, quiz feedback appeared and practice worked as expected, with no new issues.
+  These were checks of normal use, not the full device checklist.
+- On 3 December 2026, the pilot preview, including the content security policy,
+  was checked by hand. In Safari 26.2 on macOS, Python ran and quiz feedback
+  appeared; two issues were found and fixed (a "Not quite." heading and an empty
+  "More help & tools" panel on quiz questions). In Safari on an iPhone 16 Pro Max
+  (iOS 18.6.2), code ran, questions and feedback appeared, and practice worked as
+  expected. These were checks of normal use, not the full device checklist.
+
+**Not verified:**
+
+- iPad and Android devices, and spoken screen readers.
+- A full Python journey on the live site, including backups and restore.
+- Learning outcomes. The review intervals, session sizes and progress labels are
+  fixed rules that haven't been tested with learners.
+- The sandbox hasn't had an independent security review. Checks are for
+  feedback, not tamper-proof grading.
+
+[Known limitations](KNOWN_LIMITATIONS.md) lists everything outstanding, and
+the [verification summary](../audit/VERIFICATION_RESULTS.md) records each result.

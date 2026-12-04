@@ -3,14 +3,14 @@ from pathlib import Path, PurePosixPath
 import json,re,subprocess
 
 ROOT_FILES={'AGENTS.md','DESIGN.md','README.md','LICENSE','LICENSE-CONTENT','NOTICE','SECURITY.md','THIRD_PARTY_NOTICES.md','package.json','build_content.py','.gitignore'}
-DOCS={'AI_ASSISTANCE.md','EXECUTION_ISOLATION.md','KNOWN_LIMITATIONS.md',
+DOCS={'ABOUT.md','AI_ASSISTANCE.md','ARCHITECTURE.md','EXECUTION_ISOLATION.md','KNOWN_LIMITATIONS.md','LICENSING.md',
       'LANGUAGE_PLAN.md','PORTFOLIO_CASE_STUDY.md','PROGRESS_AND_TRACKS.md',
       'RELEASE_CHECKLIST.md','SQL_RUNTIME_AUDIT.md','STARTUP_PERFORMANCE.md','TESTING.md'}
 AUDITS={'README.md','LICENSING_REVIEW.md','VERIFICATION_RESULTS.md',
         'component-register.json','embedded-notice-register.json','file-register.json','icon-map.json',
         'release-candidate.json','release-qa.json','runtime-verification.json',
         'sqlite-runtime-verification.json','upstream-retrieval.json','startup-performance.json'}
-IMAGES={'home.png','python-exercise.png','sql-exercise.png'}
+IMAGES={'home.png','python-exercise.png','sql-exercise.png','worked-example.png'}
 FORBIDDEN={'.git','.aws','.codex','.agents','node_modules','__pycache__','owner-notes','release-output'}
 CREDENTIAL=re.compile(r'\b(?:gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|AKIA[A-Z0-9]{16}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,})\b|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----')
 
