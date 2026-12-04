@@ -1,5 +1,22 @@
 # Verification summary
 
+## Logo and site fixes release, live site — 4 December 2026
+
+Candidate `f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2`,
+build c32b4cc on main, merged from `site-fixes` on 4 December 2026. The README-only
+commit 63372c6 that followed doesn't change the candidate. This section records the
+live-site results and the local runs on main that followed them; only checks that
+actually ran are listed. Chrome
+159.0.8154.59 through Playwright 1.56.1. No Firefox, device or spoken-reader result
+is claimed for this candidate.
+
+| Where | Check | Result |
+| --- | --- | --- |
+| Live site, https://fieldwork-learn.pages.dev, this candidate | Host check (`verify_host.py`, public website workflow) | PASS at 20:58 UTC, after waiting for Cloudflare's deploy to finish, and again at 22:09 UTC: 91 of 91 files served as built, CSP on all 91, no credentials sent |
+| Live site, this candidate | CSP, sage journeys, worked examples, isolation, UI audit, UX, release QA | PASS between 20:58 and 21:10 UTC: 5, 46, 6, 24, 16, 9 and 9 of the same; 75 examples and 98 programs in Pyodide's Python 3.13.2 through the real worker |
+| Local, this candidate (main c32b4cc) | `npm test` | PASS by 21:10 UTC: 60 of 60, including legacy migration and backup parsing |
+| Local, this candidate (main c32b4cc) | `npm run audit` (`check_release.py`), `public_source.py`, release-tool tests | PASS by 21:10 UTC: 180 public files; 44 of 44 release-tool tests |
+
 ## Worked examples release — 4 December 2026
 
 Candidate `3ef600391b4abf885746f491d170fb327cae231378711abc66855211b4aaf086`,

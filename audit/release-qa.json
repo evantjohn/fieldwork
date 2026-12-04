@@ -1,45 +1,45 @@
 {
   "schema": 2,
   "date": "2026-12-04",
-  "candidate_sha256": "3ef600391b4abf885746f491d170fb327cae231378711abc66855211b4aaf086",
+  "candidate_sha256": "f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2",
   "scope_frozen": true,
   "final_bundle_created": false,
   "shared_checks": {
     "execution_security": {
       "status": "passed",
-      "candidate_sha256": "3ef600391b4abf885746f491d170fb327cae231378711abc66855211b4aaf086",
+      "candidate_sha256": "f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2",
       "evidence": {
         "path": "audit/VERIFICATION_RESULTS.md",
-        "sha256": "4b497fa69de30540e77d2b142e90773b3164b5c9986b3c27d6f8089c2fd23302"
+        "sha256": "51f37d884a71c3d324363e8280c46d245b5a076ed43011ee091293c255ade732"
       },
-      "reason": "4 December 2026, this candidate: isolation 24 of 24 and CSP 5 of 5 in Chrome 159 locally; CSP 5 of 5 on the branch preview. Chrome only; not a Firefox, device or spoken-reader pass."
+      "reason": "4 December 2026, this candidate, on the live site https://fieldwork-learn.pages.dev between 20:58 and 21:10 UTC: isolation 24 of 24 and CSP 5 of 5 in Chrome 159. Chrome only; not a Firefox, device or spoken-reader pass."
     },
     "python_sql_execution": {
       "status": "passed",
-      "candidate_sha256": "3ef600391b4abf885746f491d170fb327cae231378711abc66855211b4aaf086",
+      "candidate_sha256": "f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2",
       "evidence": {
         "path": "audit/VERIFICATION_RESULTS.md",
-        "sha256": "4b497fa69de30540e77d2b142e90773b3164b5c9986b3c27d6f8089c2fd23302"
+        "sha256": "51f37d884a71c3d324363e8280c46d245b5a076ed43011ee091293c255ade732"
       },
-      "reason": "4 December 2026, this candidate: 170 reference-solution checks and 75 worked examples in Python 3.9.6; 98 worked-example programs in Pyodide 3.13.2 through the real worker, locally and on the branch preview; Python and SQL runs in the isolation and sage suites in Chrome 159."
+      "reason": "4 December 2026, this candidate, on the live site between 20:58 and 21:10 UTC: 75 worked examples and 98 programs in Pyodide 3.13.2 through the real worker; Python and SQL runs in the isolation and sage suites in Chrome 159. Live-site runs only; the local reference-solution checks aren't part of this record."
     },
     "progress_migration_restore": {
       "status": "passed",
-      "candidate_sha256": "3ef600391b4abf885746f491d170fb327cae231378711abc66855211b4aaf086",
+      "candidate_sha256": "f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2",
       "evidence": {
         "path": "audit/VERIFICATION_RESULTS.md",
-        "sha256": "4b497fa69de30540e77d2b142e90773b3164b5c9986b3c27d6f8089c2fd23302"
+        "sha256": "51f37d884a71c3d324363e8280c46d245b5a076ed43011ee091293c255ade732"
       },
-      "reason": "4 December 2026, this candidate: unit tests 53 of 53, including legacy migration and backup parsing; the UX suite’s backup ownership check in Chrome 159. Not a device restore."
+      "reason": "4 December 2026, this candidate: unit tests 60 of 60 locally on main c32b4cc by 21:10 UTC, including legacy migration and backup parsing; the UX suite's backup ownership check in Chrome 159 on the live site. Not a device restore."
     },
     "distribution_review": {
       "status": "passed",
-      "candidate_sha256": "3ef600391b4abf885746f491d170fb327cae231378711abc66855211b4aaf086",
+      "candidate_sha256": "f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2",
       "evidence": {
         "path": "audit/VERIFICATION_RESULTS.md",
-        "sha256": "4b497fa69de30540e77d2b142e90773b3164b5c9986b3c27d6f8089c2fd23302"
+        "sha256": "51f37d884a71c3d324363e8280c46d245b5a076ed43011ee091293c255ade732"
       },
-      "reason": "4 December 2026, this candidate: npm run audit, check_release.py, public_source.py (177 files) and 40 release-tool tests passed."
+      "reason": "4 December 2026, this candidate: npm run audit (check_release.py), public_source.py (180 files) and 44 release-tool tests passed locally on main c32b4cc by 21:10 UTC."
     },
     "known_limitations": {
       "status": "passed",
@@ -58,13 +58,13 @@
           "status": "partial",
           "workflow": "public_website",
           "candidate_sha256": "3ef600391b4abf885746f491d170fb327cae231378711abc66855211b4aaf086",
-          "reason": "4 December 2026, this candidate on its branch preview, checked by hand by the owner in Safari 26.2 on macOS: Python ran, quiz feedback appeared and practice worked as expected, with no new issues. Earlier, on 3 December 2026, the pilot preview (build 0f9cbad, candidate fae3aac8) was checked the same way; two issues found on the Mac were fixed in a911f48. Checks of normal use, not the full device checklist."
+          "reason": "4 December 2026, the worked-examples build (candidate 3ef60039, not the current one) on its branch preview, checked by hand by the owner in Safari 26.2 on macOS: Python ran, quiz feedback appeared and practice worked as expected, with no new issues. Earlier, on 3 December 2026, the pilot preview (build 0f9cbad, candidate fae3aac8) was checked the same way; two issues found on the Mac were fixed in a911f48. Checks of normal use, not the full device checklist."
         },
         "iphone": {
           "status": "partial",
           "workflow": "public_website",
           "candidate_sha256": "3ef600391b4abf885746f491d170fb327cae231378711abc66855211b4aaf086",
-          "reason": "4 December 2026, this candidate on its branch preview, checked by hand by the owner in Safari on an iPhone 16 Pro Max, iOS 18.6.2: Python ran, quiz feedback appeared and practice worked as expected, with no new issues. Earlier, on 3 December 2026, the pilot preview (build 0f9cbad, candidate fae3aac8) was checked the same way; two issues found on the Mac were fixed in a911f48. Checks of normal use, not the full device checklist."
+          "reason": "4 December 2026, the worked-examples build (candidate 3ef60039, not the current one) on its branch preview, checked by hand by the owner in Safari on an iPhone 16 Pro Max, iOS 18.6.2: Python ran, quiz feedback appeared and practice worked as expected, with no new issues. Earlier, on 3 December 2026, the pilot preview (build 0f9cbad, candidate fae3aac8) was checked the same way; two issues found on the Mac were fixed in a911f48. Checks of normal use, not the full device checklist."
         },
         "ipad": {
           "status": "not_tested",
@@ -94,22 +94,22 @@
         "public_host_privacy_integrity": {
           "status": "passed",
           "workflow": "public_website",
-          "candidate_sha256": "3ef600391b4abf885746f491d170fb327cae231378711abc66855211b4aaf086",
+          "candidate_sha256": "f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2",
           "evidence": {
-            "path": "audit/host-verification-2026-12-04.json",
-            "sha256": "6ef2411fcd1841e8a009e20e45fae7003beecf467eb42b5f52e781c8a11e840a"
+            "path": "audit/host-verification-2026-12-04-live-f5930e55.json",
+            "sha256": "b549187005ecdac08dc5290f223ffeb30cf26eb5f81e08b5f6cc2f3ecc058306"
           },
-          "reason": "4 December 2026, this candidate: on the anonymous branch preview https://worked-examples.fieldwork-learn.pages.dev, and at 15:28 UTC on the live site https://fieldwork-learn.pages.dev: 91 of 91 files served as built, CSP on all 91, no credentials sent. The reports are kept locally, like other generated QA output; their results are in audit/VERIFICATION_RESULTS.md."
+          "reason": "4 December 2026, this candidate, on the live site https://fieldwork-learn.pages.dev at 20:58 UTC, after waiting for Cloudflare's deploy to finish, and again at 22:09 UTC: 91 of 91 files served as built, CSP on all 91, no credentials sent. The report is kept locally, like other generated QA output; its results are in audit/VERIFICATION_RESULTS.md."
         },
         "desktop_chrome": {
           "status": "passed",
           "workflow": "public_website",
-          "candidate_sha256": "3ef600391b4abf885746f491d170fb327cae231378711abc66855211b4aaf086",
+          "candidate_sha256": "f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2",
           "evidence": {
             "path": "audit/VERIFICATION_RESULTS.md",
-            "sha256": "4b497fa69de30540e77d2b142e90773b3164b5c9986b3c27d6f8089c2fd23302"
+            "sha256": "51f37d884a71c3d324363e8280c46d245b5a076ed43011ee091293c255ade732"
           },
-          "reason": "4 December 2026, this candidate, Chrome 159.0.8154.59: worked examples 6, sage 46, CSP 5, isolation 24, UI audit 16, UX 9 and release QA 9 checks passed locally; host, CSP, sage and worked examples passed on the branch preview."
+          "reason": "4 December 2026, this candidate, Chrome 159.0.8154.59, on the live site between 20:58 and 21:10 UTC: worked examples 6, sage 46, CSP 5, isolation 24, UI audit 16, UX 9 and release QA 9 checks passed."
         },
         "desktop_firefox": {
           "status": "passed",
