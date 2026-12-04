@@ -449,7 +449,7 @@ function complete(passOverride){if(!active)return;const skipped=passOverride===f
  if(session.kind==='diagnostic')state.diagnostic.finished=true;else state.sessions[dayKey()].finished=true;
  save();location.hash='session-complete';renderSummary();return;}
  const stored=save();active=null;toast(stored?(skipped?'Saved for another day.':'Attempt saved. A fresh attempt later will check what stayed with you.'):'Could not save in this browser. Export your work before leaving.');if(homeInline){homeInline=false;history.replaceState(null,'','#home');learning();$('#home-title')?.focus({preventScroll:true});return;}go(chapterReturn(t).slice(1));}
-// Chapters with steps (the pilot): Read, Try, Practise, Check. Read and Try record nothing.
+// Chapters with steps: Read, Try, Practise and Check (Check only where a chapter has Check exercises). Read and Try record nothing.
 function chapterNumber(index){return STAGES[0]?.id==='basics'?index:index+1;}
 function chapterReturn(t){return stageOf(t.stage)?.steps?`#chapter/${t.stage}/${t.check?'check':'practise'}`:'#chapter/'+t.stage;}
 function inline(text){return esc(text).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`(.+?)`/g,'<code>$1</code>');}
