@@ -147,6 +147,37 @@ class HostModeTests(unittest.TestCase):
                     verify_host(['--url','https://site.invalid','--output',str(output)])
                 report=json.loads(output.read_text());self.assertEqual(report['overall'],'failed')
                 self.assertTrue(all(not row['csp'] for row in report['assets']))
+    def _deploying_host(self,stale_requests):
+        """A mock host that serves the old app.js (and 404 for a new file) for its first requests."""
+        state={'n':0}
+        class Response:
+            def __init__(self,request):
+                path=urlsplit(request.full_url).path;state['n']+=1
+                behind=state['n']<=stale_requests
+                self.code=404 if behind and path=='/sandbox-bridge.js' else 200
+                self.body=b'old build' if behind and path=='/app.js' else (ROOT/'dist'/path.lstrip('/')).read_bytes()
+                self.headers=Message()
+                for key,value in response_headers(path,(ROOT/'dist/_headers').read_text()).items():self.headers[key]=value
+                self.headers['Content-Type']='application/wasm' if path.endswith('.wasm') else 'text/javascript' if path.endswith('.js') else 'application/octet-stream'
+            def read(self):return self.body
+            def close(self):pass
+        class Opener:
+            def open(self,request,timeout):return Response(request)
+        return Opener()
+    def test_host_check_waits_for_a_deploy_to_finish(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output=Path(directory)/'report.json';printed=io.StringIO()
+            with patch('verify_host.build_opener',return_value=self._deploying_host(30)),patch('verify_host.time.sleep'),contextlib.redirect_stdout(printed):
+                verify_host(['--url','https://site.invalid','--output',str(output),'--wait','600'])
+            self.assertIn('Waiting for the host to finish deploying',printed.getvalue())
+            self.assertEqual(json.loads(output.read_text())['overall'],'passed')
+    def test_host_check_reports_a_deploy_that_never_finishes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output=Path(directory)/'report.json';printed=io.StringIO()
+            with patch('verify_host.build_opener',return_value=self._deploying_host(10**9)),patch('verify_host.time.sleep'),patch('verify_host.time.monotonic',side_effect=[0,0,5,10,15,20]+[999]*50),contextlib.redirect_stdout(printed),self.assertRaises(SystemExit):
+                verify_host(['--url','https://site.invalid','--output',str(output),'--wait','60'])
+            self.assertIn('still serves a different build',printed.getvalue())
+            self.assertEqual(json.loads(output.read_text())['overall'],'failed')
     def test_mock_access_wall_fails_anonymous_public_acceptance(self):
         with tempfile.TemporaryDirectory() as directory:
             output=Path(directory)/'report.json'
