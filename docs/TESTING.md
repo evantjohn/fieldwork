@@ -31,6 +31,7 @@ node tests/browser-ux-matrix.mjs
 node tests/browser-ui-audit.mjs
 node tests/browser-sage-journeys.mjs
 node tests/browser-csp.mjs
+node tests/browser-worked-examples.mjs
 ```
 
 Set `FIELDWORK_PLAYWRIGHT_MODULE` for an external module installation. An installed
@@ -66,6 +67,15 @@ violations; and the page, the sandbox frame and its worker report the expected
 policies when they block a request or inline script. Code injected through the
 browser's debugging protocol is exempt from the `eval` rule, so the test relies on
 loads and requests, and on learner code's own `eval` attempt.
+
+`browser-worked-examples.mjs` checks every worked example in the app's own Python.
+Each program in each example runs through the real worker, and
+`tests/worked_examples.py`, the same checks `verify_curriculum.py` runs locally,
+runs inside the worker to confirm traces, values and comments. It then opens each
+example at 390 and 1440 px: no code line wraps or scrolls, and none shows its
+exercise's solution. It also checks that predictions and ordering questions offer
+theirs after a wrong answer, and that the starting check never does. Set
+`FIELDWORK_WORKED_OUTPUT` for its screenshots.
 
 `browser-sage-journeys.mjs` exercises the separated Home/Get started/My learning
 entry journey, authored beginner support, real Python/SQL starting routes, daily

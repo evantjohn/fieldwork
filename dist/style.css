@@ -1468,5 +1468,24 @@ h1,h2,h3,#feedback{scroll-margin-top:80px}
 .worked-example-box ol{margin:12px 0;padding-left:1.4em}
 .worked-example-box li{margin-bottom:12px}
 .worked-example-box li p{margin:0 0 6px}
-.worked-example-box pre{margin:0 0 0 -1.4em;padding-bottom:2px;white-space:pre;overflow-wrap:normal;overflow-x:auto;font-size:.8rem}
+.worked-example-box pre{margin:0;padding-bottom:2px;white-space:pre;overflow-wrap:normal;overflow-x:auto;font-size:.8rem}
+.worked-example-box li>pre{margin-left:-1.4em}
+.worked-example-box .broken-label{color:var(--warning-ink);font-size:var(--type-small);font-weight:600}
+/* A prediction's example: the snippet with line numbers, then one short row per line Python runs. */
+.worked-example-box .numbered-code{margin:12px 0;counter-reset:line}
+.worked-example-box .numbered-code span{display:block}
+.worked-example-box .numbered-code span::before{counter-increment:line;content:counter(line);display:inline-block;width:2ch;margin-right:1.5ch;text-align:right;color:var(--text-muted)}
+.worked-example-box .trace-rows{list-style:none;padding-left:0}
+.worked-example-box .trace-rows li{display:flex;flex-direction:column;gap:2px;margin:0;padding:8px 0;border-top:1px solid var(--line)}
+.worked-example-box .trace-rows li:last-child{border-bottom:1px solid var(--line)}
+.worked-example-box .trace-rows strong{font-size:var(--type-small)}
+.worked-example-box .trace-after{color:var(--text-muted);font-size:var(--type-small)}
+/* An ordering example: the lines in order, numbered like the snippet above, each with why it comes there. */
+.worked-example-box .order-rows{list-style:none;padding-left:0;counter-reset:line}
+.worked-example-box .order-rows li>pre{margin-left:0}
+.worked-example-box .order-rows li>pre::before{counter-increment:line;content:counter(line);display:inline-block;width:2ch;margin-right:1.5ch;text-align:right;color:var(--text-muted)}
+.worked-example-box .order-rows li>p{margin:2px 0 0 3.5ch}
+.worked-example-box>p{margin:10px 0 0}
+.quiz-feedback .quiz-example-link{margin-top:6px;padding:0;color:var(--warning-ink);text-decoration:underline;text-underline-offset:2px}
+#quiz-example:not(:empty){margin-top:4px}
 @media(max-width:560px){.worked-example-box{padding:14px}.worked-example-box pre{font-size:.74rem}}

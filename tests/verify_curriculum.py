@@ -47,20 +47,23 @@ for stage in stages:
             exec(compile(item['code'], 'try', 'exec'), {'__name__': '__main__'})
         assert out.getvalue() == item['original'], (stage['id'], item['title'])
         examples += 1
-# Worked examples run as shown, print what they say, and never contain the exercise's own solution.
+# Worked examples run as shown, print what they say, use only ideas taught so far
+# and never contain the exercise's own solution. Check exercises have none.
+import sys
+sys.dont_write_bytecode = True  # no __pycache__ in the repo
+sys.path.insert(0, str(root / 'tests'))
+import worked_examples
+stage_index = {s['id']: i for i, s in enumerate(stages)}
 worked = 0
 for task in tasks:
     example = task.get('workedExample')
     if not example:
         continue
-    code = '\n'.join(step['code'] for step in example['steps'])
-    out = io.StringIO()
-    with contextlib.redirect_stdout(out):
-        exec(compile(code, 'worked', 'exec'), {'__name__': '__main__'})
-    assert out.getvalue() == example['expect'], (task['id'], 'worked example output')
-    solution_lines = [line.strip() for line in task['solution'].splitlines() if line.strip() and line.strip() not in task.get('starter', '')]
-    assert not any(line in code for line in solution_lines), (task['id'], 'worked example repeats the solution')
+    assert not task.get('check'), (task['id'], 'Check exercises have no worked example')
+    problems = worked_examples.problems(task, example, stage_index[task['stage']])
+    assert not problems, problems
     worked += 1
+practise = sum(1 for t in tasks if not t.get('check'))
 worker = (root / 'dist/python-worker.js').read_text()
 ast.parse(worker.split('runPythonAsync(`',1)[1].split('`);',1)[0])
-print(f'{len(tasks)} exercises; {checked} reference-solution checks passed; {examples} Read and Try examples ran as stated; {worked} worked example ran as stated; worker Python parses.')
+print(f'{len(tasks)} exercises; {checked} reference-solution checks passed; {examples} Read and Try examples ran as stated; {worked} of {practise} Practise exercises have a worked example, and each passed its checks; worker Python parses.')

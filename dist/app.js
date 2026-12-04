@@ -263,12 +263,37 @@ function activityShell(content){
 function activityToolsHTML(t,s){
  // Check exercises have no help, and quizzes have no tools: never show an empty panel.
  if(t.check||!['code','debug'].includes(t.type))return '';
- return `<details class="activity-tools" id="activity-tools" ${active.attempts||active.solutionShown?'':'hidden'} ${active.solutionShown?'open':''}><summary>More help & tools</summary><div class="activity-tool-buttons">${track.supportsTrace?`<button class="text-button" data-action="trace">${ic('map')}Follow the code step by step</button>`:''}${active.solutionShown?'':`<button class="text-button" data-action="solution">${t.workedExample?'See a worked example':'Study an example solution'}</button>`}</div>${active.solutionShown?(t.workedExample?workedExampleHTML(t.workedExample):`<div class="solution-box" id="solution-box" tabindex="-1"><strong>An example to study</strong><pre>${esc(t.solution)}</pre><p>Try writing it again on another day, without looking.</p></div>`):''}</details>`;
+ return `<details class="activity-tools" id="activity-tools" ${active.attempts||active.solutionShown?'':'hidden'} ${active.solutionShown?'open':''}><summary>More help & tools</summary><div class="activity-tool-buttons">${track.supportsTrace?`<button class="text-button" data-action="trace">${ic('map')}Follow the code step by step</button>`:''}${active.solutionShown||session?.kind==='diagnostic'?'':`<button class="text-button" data-action="solution">${t.workedExample?'See a worked example':'Study an example solution'}</button>`}</div>${active.solutionShown?(t.workedExample?workedExampleHTML(t.workedExample,t):`<div class="solution-box" id="solution-box" tabindex="-1"><strong>An example to study</strong><pre>${esc(t.solution)}</pre><p>Try writing it again on another day, without looking.</p></div>`):''}</details>`;
 }
-// A similar problem, solved in numbered steps. It never shows the exercise's own answer.
-function workedExampleHTML(w){
- return `<div class="solution-box worked-example-box" id="solution-box" tabindex="-1"><strong>A worked example</strong><p>${inline(w.problem)}</p><ol>${w.steps.map(step=>`<li><p>${inline(step.text)}</p><pre>${esc(step.code)}</pre></li>`).join('')}</ol><p>${inline(w.close)}</p></div>`;
+// A worked example: a similar problem, never the exercise's own answer. Code and debug
+// exercises get numbered steps, predictions a line-by-line trace, ordering questions the
+// lines in order with why. Shapes and rules: the fieldwork-lesson skill.
+const WORKED_BRIDGE='The exercise puts this inside a function that’s already started for you. Where this example prints its answer, your function hands it back with `return`.';
+function pyValue(v,top=true){
+ if(v===null)return 'None';if(v===true)return 'True';if(v===false)return 'False';
+ if(typeof v==='string')return top?`"${v}"`:`'${v}'`;
+ if(Array.isArray(v))return '['+v.map(x=>pyValue(x,false)).join(', ')+']';
+ if(typeof v==='object')return '{'+Object.entries(v).map(([k,x])=>`'${k}': ${pyValue(x,false)}`).join(', ')+'}';
+ return String(v);
 }
+function listWords(items){return items.length<2?items.join(''):items.slice(0,-1).join(', ')+' and '+items.at(-1);}
+function brokenLabel(steps,i){
+ const whole=steps.findIndex((s,j)=>j>i&&s.whole),fix=whole>=0?whole:Math.max(...steps.map((s,j)=>s.code?j:-1));
+ return 'This version has the problem. '+(fix===i+1?'The next step fixes it.':`Step ${fix+1} fixes it.`);
+}
+function workedExampleHTML(w,t){
+ let body;
+ if(t.type==='predict')body=`<pre class="numbered-code">${w.source.split('\n').map(line=>`<span>${esc(line)}</span>`).join('')}</pre><ol class="trace-rows">${w.steps.map(s=>{
+   const values=Object.entries(s.values||{}).map(([k,v])=>`<code>${esc(k)}</code> is <code>${esc(pyValue(v))}</code>`);
+   const after=[values.length?`Now ${listWords(values)}.`:'',s.prints!=null?`Prints <code>${esc(s.prints)}</code>.`:'',s.error?`Stops with <code>${esc(s.error)}</code>.`:''].filter(Boolean).join(' ');
+   return `<li><strong>Line ${s.line}</strong><span>${inline(s.text)}</span>${after?`<span class="trace-after">${after}</span>`:''}</li>`;}).join('')}</ol>`;
+ else if(t.type==='parsons')body=`<ol class="order-rows">${w.lines.map(([line,why])=>`<li><pre>${esc(line)}</pre><p>${inline(why)}</p></li>`).join('')}</ol>${(w.swappable||[]).map(([a,b])=>`<p>Lines ${a+1} and ${b+1} could swap: neither uses the other.</p>`).join('')}`;
+ else body=`<ol>${w.steps.map((s,i)=>`<li><p>${inline(s.text)}</p>${s.broken?`<p class="broken-label">${brokenLabel(w.steps,i)}</p>`:''}${s.code?`<pre>${esc(s.code)}</pre>`:''}</li>`).join('')}</ol>`;
+ return `<div class="solution-box worked-example-box" id="solution-box" tabindex="-1"><strong>A worked example</strong><p>${inline(w.problem)}</p>${body}<p>${inline(w.close)}</p>${w.bridge?`<p>${inline(WORKED_BRIDGE)}</p>`:''}</div>`;
+}
+// Predictions and ordering questions offer theirs after a wrong answer, beside the hint. Never in the starting check.
+function quizExampleOffered(t){return !!t.workedExample&&session?.kind!=='diagnostic';}
+function quizExampleHTML(){const t=taskOf(active.id);return active.exampleShown&&!active.passed&&quizExampleOffered(t)?workedExampleHTML(t.workedExample,t):'';}
 function activityResultHTML(){
  const t=taskOf(active.id),diagnostic=session?.kind==='diagnostic';
  const explanation=t.explanation||feedback?.message||'Your code passed every check.';
@@ -292,7 +317,7 @@ function errorGuidance(error){
 }
 function activityFeedbackHTML(){
  if(homeInline&&!feedback)return '<p class="activity-feedback-note">Run your code to see the checks here. Your draft saves as you type; passing the checks records the exercise.</p>';
- if(feedback?.quiz)return feedback.pass?'':`<div id="quiz-feedback" class="quiz-feedback" tabindex="-1" role="group" aria-labelledby="quiz-feedback-title" aria-describedby="quiz-feedback-hint">${mascot('think','pip-feedback')}<div><strong id="quiz-feedback-title">Not quite</strong><p id="quiz-feedback-hint">${esc(feedback.hint)}</p></div></div>`;
+ if(feedback?.quiz)return feedback.pass?'':`<div id="quiz-feedback" class="quiz-feedback" tabindex="-1" role="group" aria-labelledby="quiz-feedback-title" aria-describedby="quiz-feedback-hint">${mascot('think','pip-feedback')}<div><strong id="quiz-feedback-title">Not quite</strong><p id="quiz-feedback-hint">${esc(feedback.hint)}</p>${quizExampleOffered(taskOf(active.id))&&!active.exampleShown?'<button class="text-button quiz-example-link" data-action="quiz-example">See a worked example</button>':''}</div></div>`;
  if(!feedback||feedback.loading||active.passed||feedback.message)return '';
  if(feedback.outdated)return '<p class="activity-feedback-note">Select Run & check again to test the code now in your editor.</p>';
  if(feedback.error){if(track.id==='python')return errorBlockHTML(feedback.error);const short=feedback.error.trim().split('\n').at(-1);return `<div class="activity-error"><strong>${esc(short)}</strong><p class="error-guidance">${esc(errorGuidance(short))}</p><details><summary>Show the full error</summary><pre>${esc(feedback.error)}</pre></details></div>`;}
@@ -311,7 +336,7 @@ function renderPractice(){
  const autoSupport=beginnerSupport;beginnerSupport=false;if(autoSupport)markSupport();
  const concept=`<details class="activity-concept concept-details" ${autoSupport?'open':''}><summary data-action="concept">New to this idea?</summary><p>${esc(s.lesson)}</p><h2>A chapter example</h2><pre class="activity-example"><code>${esc(s.example)}</code></pre><small>${autoSupport?'This attempt counts as supported because the help is open. Try without it another day.':'Opening this help counts this attempt as supported. Try without it another day.'}</small></details>`;
  const answer=t.type==='predict'?`<div class="activity-answer-card"><pre class="activity-example"><code>${esc(t.source)}</code></pre><div class="choice-list" role="group" aria-label="Choose your answer">${t.choices.map((choice,i)=>`<button class="choice ${active.choice===i?'selected':''}" data-action="choice" data-value="${i}" aria-pressed="${active.choice===i}"><span class="choice-letter">${String.fromCharCode(65+i)}</span><span class="choice-text">${esc(choice)}</span><small class="choice-selection" ${active.choice===i?'':'hidden'}>Selected</small></button>`).join('')}</div><button id="check-answer" class="button primary activity-check" data-action="check-choice" ${view.canCheck?'':'disabled'}>Check your answer</button></div>`:t.type==='parsons'?`<div class="activity-answer-card"><p id="order-status" class="sr-only" role="status" aria-live="polite"></p><div class="parsons-list">${active.order.map((n,i)=>`<div class="parsons-row"><span class="line-index">${i+1}</span><code>${esc(t.lines[n])}</code><div><button class="icon-button" data-action="move" data-index="${i}" data-direction="-1" aria-label="Move line ${i+1} up" ${i===0?'disabled':''}>${ic('chevron')}</button><button class="icon-button" data-action="move" data-index="${i}" data-direction="1" aria-label="Move line ${i+1} down" ${i===active.order.length-1?'disabled':''}>${ic('chevron')}</button></div></div>`).join('')}</div><button class="button primary activity-check" data-action="check-order">Check the order</button></div>`:`<div class="activity-code-card" style="--editor-lines:${Math.min(14,Math.max(6,code.split('\n').length))}"><div class="editor-card"><div class="editor-title dark"><span id="exercise-editor-label">${ic('code')}Your ${track.title} ${track.id==='sql'?'query':'code'}</span><button class="text-button" data-action="editor-size" aria-expanded="false" aria-controls="exercise-editor-body">Expand editor</button></div><div class="editor-body" id="exercise-editor-body"><div class="line-numbers" aria-hidden="true">${code.split('\n').map((_,i)=>i+1).join('\n')}</div><textarea name="code" id="code-editor" aria-describedby="editor-shortcuts" maxlength="50000" aria-labelledby="exercise-editor-label" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">${esc(code)}</textarea></div></div><small id="editor-shortcuts" class="editor-shortcuts">Tab indents. Press Escape, then Tab to move forward; Shift+Tab moves back. Ctrl/⌘+Enter runs your code.</small><div class="activity-run-row" id="run-controls">${runControls()}</div><div id="run-summary" class="activity-run-summary" role="status" aria-live="polite">${runSummaryHTML()}</div></div>`;
- activityShell(`<section id="question-stage" data-type="${t.type}" ${view.phase==='result'&&!isQuiz(t)?'hidden':''}><div class="activity-intro"><div id="activity-mascot">${mascot(view.mood,'pip-activity')}</div><div class="activity-heading"><h1>${esc(title)}</h1>${prompt?`<p class="activity-question">${esc(prompt)}</p>`:''}<p id="pip-coach" role="status" aria-live="polite" aria-atomic="true" class="activity-instruction">${esc(view.guide)}</p></div></div>${t.check?'':concept}${fixture}${answer}<div id="feedback" class="activity-feedback" ${isQuiz(t)?'':'aria-live="polite"'}>${activityFeedbackHTML()}</div><div class="activity-quiet-actions">${t.check?'':`<button class="text-button" data-action="hint" ${active.hintCount>=t.hints.length?'disabled':''}>${ic('spark')}<span>${active.hintCount>=t.hints.length?'All nudges opened':active.hintCount?'Another nudge from Pip':'A nudge from Pip'}</span></button>`}<button class="text-button" data-action="skip">${session?.kind==='diagnostic'||t.type==='predict'?'Skip this question':'Skip this exercise'}</button></div><div id="hints" class="activity-hints" aria-live="polite">${t.hints.slice(0,active.hintCount).map((hint,i)=>`<div class="hint"><strong>Pip’s nudge ${i+1}</strong><p>${esc(hint)}</p></div>`).join('')}</div>${activityToolsHTML(t,s)}<div id="trace-panel">${traceResult?traceHTML():''}</div></section><section id="result-stage" class="activity-result" ${view.phase==='result'?'':'hidden'}>${view.phase==='result'?activityResultHTML():''}</section>`);
+ activityShell(`<section id="question-stage" data-type="${t.type}" ${view.phase==='result'&&!isQuiz(t)?'hidden':''}><div class="activity-intro"><div id="activity-mascot">${mascot(view.mood,'pip-activity')}</div><div class="activity-heading"><h1>${esc(title)}</h1>${prompt?`<p class="activity-question">${esc(prompt)}</p>`:''}<p id="pip-coach" role="status" aria-live="polite" aria-atomic="true" class="activity-instruction">${esc(view.guide)}</p></div></div>${t.check?'':concept}${fixture}${answer}<div id="feedback" class="activity-feedback" ${isQuiz(t)?'':'aria-live="polite"'}>${activityFeedbackHTML()}</div>${isQuiz(t)?`<div id="quiz-example">${quizExampleHTML()}</div>`:''}<div class="activity-quiet-actions">${t.check?'':`<button class="text-button" data-action="hint" ${active.hintCount>=t.hints.length?'disabled':''}>${ic('spark')}<span>${active.hintCount>=t.hints.length?'All nudges opened':active.hintCount?'Another nudge from Pip':'A nudge from Pip'}</span></button>`}<button class="text-button" data-action="skip">${session?.kind==='diagnostic'||t.type==='predict'?'Skip this question':'Skip this exercise'}</button></div><div id="hints" class="activity-hints" aria-live="polite">${t.hints.slice(0,active.hintCount).map((hint,i)=>`<div class="hint"><strong>Pip’s nudge ${i+1}</strong><p>${esc(hint)}</p></div>`).join('')}</div>${activityToolsHTML(t,s)}<div id="trace-panel">${traceResult?traceHTML():''}</div></section><section id="result-stage" class="activity-result" ${view.phase==='result'?'':'hidden'}>${view.phase==='result'?activityResultHTML():''}</section>`);
  // Keep editor, feedback and trace in one independent column: opening a long
  // fixture or explanation must not push results away from the submitted code.
  if(isQuiz(t)){$('#feedback').after($('#result-stage'));if(view.phase==='result')lockQuiz();}
@@ -341,7 +366,7 @@ function updateFeedback(){
    if(view.phase==='result'){
      $('#result-stage').innerHTML=activityResultHTML();
      // Quiz results appear below the answers; the check handler moves focus there.
-     if(quiz){$('#feedback').innerHTML='';lockQuiz();}
+     if(quiz){$('#feedback').innerHTML='';if($('#quiz-example'))$('#quiz-example').innerHTML='';lockQuiz();}
      else if(!wasResult){$('#result-title')?.focus({preventScroll:true});if(homeInline)$('#result-stage').scrollIntoView({block:'nearest'});else window.scrollTo({top:0,behavior:'instant'});}
    }else{
      $('#pip-coach').textContent=view.guide;$('#activity-mascot').innerHTML=mascot(view.mood,'pip-activity');
@@ -562,6 +587,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.platform-tools')){$
   if(a==='trace-close'){const box=el.closest('#trace-panel,#result-trace-panel');traceResult=null;if(box)box.innerHTML='';$('[data-action="trace"]')?.focus();return;}
  if(a==='stop')return stopRun();
  if(a==='choice'){active.choice=Number(el.dataset.value);active.passed=false;feedback=null;updateFeedback();document.querySelectorAll('.choice').forEach(b=>{b.classList.toggle('selected',b===el);b.setAttribute('aria-pressed',b===el);b.querySelector('.choice-selection').hidden=b!==el;});return;}
+ if(a==='quiz-example'){markSupport();active.exampleShown=true;$('#quiz-example').innerHTML=quizExampleHTML();el.remove();$('#solution-box')?.focus();return;}
  if(a==='check-choice')return checkChoice();
  if(a==='check-order')return checkOrder();
  if(a==='move'){
