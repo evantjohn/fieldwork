@@ -24,16 +24,18 @@ async function check(label,work,width=1440){
 async function go(p,route){await p.goto(base+'/#'+route);await p.locator('main h1').waitFor();}
 const tasksOf=p=>p.evaluate(()=>import('./content.js').then(m=>({tasks:m.TASKS.filter(t=>t.workedExample),stages:m.STAGES.map(s=>({id:s.id,steps:!!s.steps}))})));
 // One run through the real worker, as the app makes it: a fresh isolated runner each time.
-const run=(p,code)=>p.evaluate(async code=>{
+const run=(p,code,packages)=>p.evaluate(async ([code,packages])=>{
  const {IsolatedPythonRunner}=await import('./runner.js');
  return new Promise((resolve,reject)=>{
   const runner=new IsolatedPythonRunner(),timer=setTimeout(()=>{runner.terminate();reject(new Error('QA timeout'));},120000);
   runner.onerror=e=>{clearTimeout(timer);runner.terminate();reject(new Error(String(e)));};
   runner.onmessage=async({data})=>{if(data.type==='error'||data.type==='result'){clearTimeout(timer);await runner.terminate();resolve(data);}};
-  runner.postMessage({id:1,code});
+  runner.postMessage({id:1,code,...(packages?.length?{packages}:{})});
  });
-},code);
+},[code,packages]);
 const pyString=value=>JSON.stringify(JSON.stringify(value));
+// Lines that are only structure, as in STRUCTURE in worked_examples.py: any example of the idea needs them.
+const STRUCTURE=/^(try:|else:|finally:|except \w+:|continue|break|pass|return( None| True| False)?|if __name__ == "__main__":|def __init__\(self\):)$/;
 const openExercise=async(p,t,stages)=>{
  const steps=stages.find(s=>s.id===t.stage).steps;
  await go(p,'chapter/'+t.stage+(steps?'/practise':''));
@@ -60,14 +62,14 @@ try{
   let programs=0,version='';
   for(const t of tasks){
    const harness=`${verifier}\nimport json as _j\n_task=_j.loads(${pyString(t)})\n_ex=_j.loads(${pyString(t.workedExample)})\nprint(_j.dumps({"problems":runtime_problems(_task,_ex),"programs":programs(_task,_ex),"version":sys.version.split()[0]}))`;
-   const checked=await run(p,harness);
+   const checked=await run(p,harness,t.packages); // pandas loads only where the exercise needs it
    assert.equal(checked.type,'result',t.id+': '+JSON.stringify(checked));assert.equal(checked.error,null,t.id+': '+checked.error);
    const report=JSON.parse(checked.output.trim().split('\n').at(-1));version=report.version;
    assert.deepEqual(report.problems,[],t.id);
    // Each program a learner could copy, run on its own, as the app would run it.
    for(const program of report.programs){
     if(program.endless)continue; // shown never finishing; the verifier above confirms that with a step limit
-    const result=await run(p,program.code);programs++;
+    const result=await run(p,program.code,t.packages);programs++;
     assert.equal(result.type,'result',t.id+' '+program.label);
     if(program.error)assert((result.error||'').includes(program.error),`${t.id} ${program.label}: expected ${program.error}, got ${result.error}`);
     else assert.equal(result.error,null,`${t.id} ${program.label}: ${result.error}`);
@@ -85,7 +87,7 @@ try{
    const overflow=await box.evaluate(b=>[...b.querySelectorAll('pre')].filter(pre=>pre.scrollWidth>pre.clientWidth+1).map(pre=>pre.textContent.slice(0,60)));
    assert.deepEqual(overflow,[],t.id+': code lines fit without scrolling');
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),t.id+': no sideways page scroll');
-   const text=await box.innerText(),own=(t.type==='predict'?t.source:t.type==='parsons'?t.lines.join('\n'):t.solution).split('\n').map(l=>l.trim()).filter(l=>l&&!/^(try:|else:|finally:|except \w+:|continue|break|pass|return( None| True| False)?)$/.test(l)&&!(t.starter||'').includes(l));
+   const text=await box.innerText(),own=(t.type==='predict'?t.source:t.type==='parsons'?t.lines.join('\n'):t.solution).split('\n').map(l=>l.trim()).filter(l=>l&&!STRUCTURE.test(l)&&!(t.starter||'').includes(l));
    for(const line of own)assert(!text.includes(line),`${t.id}: shows the exercise’s line "${line}"`);
    const w=t.workedExample,rows=t.type==='predict'?'.trace-rows>li':t.type==='parsons'?'.order-rows>li':'ol>li';
    assert.equal(await box.locator(rows).count(),(w.steps||w.lines).length,t.id+': one row per step');

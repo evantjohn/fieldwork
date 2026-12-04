@@ -404,7 +404,11 @@ try{
   assert.equal((await p.locator('#read-title').innerText()).trim(),'2.1 How the exercises are set up');
   await p.locator('[data-action="snippet-run"]').click();await p.locator('.snippet-output .console-output').waitFor({timeout:120000});
   assert.equal((await p.locator('.snippet-output .console-output').innerText()).trim(),'120\n180');
-  await go(p,'chapter/decisions/read/2');assert.equal((await p.locator('#read-title').innerText()).trim(),'2.2 The idea');
+  await go(p,'chapter/decisions/read/2');assert.equal((await p.locator('#read-title').innerText()).trim(),'2.2 Choosing what runs');
+  // Its example can be changed in place: age 4 runs the first ticket line.
+  await p.fill('#snippet-read-2',(await p.locator('#snippet-read-2').inputValue()).replace('age = 12','age = 4'));
+  await p.locator('[data-snippet="read-2"] [data-action="snippet-run"]').click();await p.locator('.snippet-output .console-output').waitFor({timeout:120000});
+  assert.equal((await p.locator('.snippet-output .console-output').innerText()).trim(),'free');
   await go(p,'chapter/decisions/try');await p.fill('#snippet-try-0','def in_minutes(hours):\n    return hours * 60\n\nprint(in_minutes(5))\nprint(in_minutes(3))');
   await p.locator('[data-snippet="try-0"] [data-action="snippet-run"]').click();
   await p.waitForFunction(()=>document.querySelector('#try-response-0').innerText.includes('handed back 300'),null,{timeout:120000});

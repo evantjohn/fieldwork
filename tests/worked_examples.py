@@ -22,7 +22,9 @@ import ast, copy, io, re, sys, tokenize
 WIDTH = 42        # characters; 44 fit in the panel at 390 px, two kept spare for wider fonts
 TRACE_WIDTH = 39  # a traced snippet also shows line numbers
 # Lines that are only structure, which any example of the idea needs. They don't count as repeating a solution.
-STRUCTURE = re.compile(r'^(try:|else:|finally:|except \w+:|continue|break|pass|return( None| True| False)?)$')
+STRUCTURE = re.compile(r'^(try:|else:|finally:|except \w+:|continue|break|pass|return( None| True| False)?|if __name__ == "__main__":|def __init__\(self\):)$')
+# Names fixed by Python convention, which any example of the idea uses.
+CONVENTION = {'self'}
 
 
 class Endless(Exception):
@@ -295,8 +297,18 @@ def runtime_problems(task, example):
 
 # ------------------------------------------------------------ static checks
 
-def later_ideas(src, chapter):
-    """Ideas in src that Fieldwork teaches after this chapter, as (idea, chapter)."""
+# Operators, by the chapter that teaches them. Anything not listed isn't taught yet.
+OPERATORS = {'Add': 0, 'Sub': 0, 'Mult': 0, 'Div': 0, 'USub': 0, 'UAdd': 0,
+             'Lt': 2, 'Gt': 2, 'LtE': 2, 'GtE': 2, 'Eq': 2, 'NotEq': 2, 'Not': 2, 'And': 2, 'Or': 2,
+             'Is': 3, 'IsNot': 3, 'In': 4, 'NotIn': 4}
+SYMBOLS = {'Mod': '%', 'FloorDiv': '//', 'Pow': '**', 'MatMult': '@', 'Invert': '~', 'BitAnd': '&',
+           'BitOr': '|', 'BitXor': '^', 'LShift': '<<', 'RShift': '>>', 'NotEq': '!=', 'Is': 'is',
+           'IsNot': 'is not', 'In': 'in', 'NotIn': 'not in'}
+
+
+def later_ideas(src, chapter, explained=frozenset()):
+    """Ideas in src that Fieldwork teaches after this chapter, as (idea, chapter).
+    explained: names the example's own text explains in bold, which may come from an import."""
     found = []
 
     def need(idea, at):
@@ -305,7 +317,17 @@ def later_ideas(src, chapter):
     tree = ast.parse(src)
     for_targets = {id(n.target) for n in ast.walk(tree) if isinstance(n, ast.For)}
     # Functions the example defines, and functions passed in as parameters, are the example's own.
-    own = {n.name for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)} | {n.arg for n in ast.walk(tree) if isinstance(n, ast.arg)}
+    own = {n.name for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.ClassDef))} | {n.arg for n in ast.walk(tree) if isinstance(n, ast.arg)}
+    # A name brought in by an import counts as taught only where the example explains it in bold.
+    imported = {a.asname or a.name for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) for a in n.names}
+    own |= imported & set(explained)
+    for name in sorted(imported - set(explained)):
+        found.append((f'{name}, imported but not explained in bold', 99))
+    for node in ast.walk(tree):
+        ops = [node.op] if isinstance(node, (ast.BinOp, ast.UnaryOp, ast.BoolOp, ast.AugAssign)) else list(node.ops) if isinstance(node, ast.Compare) else []
+        for op in ops:
+            kind = type(op).__name__
+            need(SYMBOLS.get(kind, kind), OPERATORS.get(kind, 99))
     for node in ast.walk(tree):
         kind = type(node).__name__
         if kind in ('If', 'Compare', 'BoolOp', 'IfExp'): need(kind.lower(), 2)
@@ -328,7 +350,7 @@ def later_ideas(src, chapter):
             elif isinstance(f, ast.Name):
                 taught = {'print': 0, 'int': 1, 'range': 3, 'enumerate': 3,
                           'len': 4, 'sum': 4, 'min': 4, 'max': 4, 'sorted': 4, 'list': 4, 'dict': 4, 'set': 4,
-                          'str': 4, 'float': 4, 'tuple': 4, 'type': 6, 'open': 7}
+                          'str': 4, 'float': 4, 'tuple': 4, 'type': 6, 'open': 7, 'zip': 8, 'next': 8}
                 need(f.id + '()', taught.get(f.id, 99))
             elif isinstance(f, ast.Attribute):
                 methods = {'append': 3, 'get': 4, 'add': 4, 'copy': 4, 'items': 4, 'keys': 4, 'values': 4}
@@ -396,10 +418,12 @@ def static_problems(task, example, chapter, bridge=''):
         line = line.strip()
         if line and not STRUCTURE.match(line) and line not in starter and (line in code or line in spans):
             problems.append(f'{where}: repeats the exercise’s line "{line}"')
-    shared = assigned_names(code) & names_in(exercise_source(task) + '\n' + starter)
+    shared = (assigned_names(code) & names_in(exercise_source(task) + '\n' + starter)) - CONVENTION
     if shared:
         problems.append(f'{where}: reuses the exercise’s names {sorted(shared)}')
-    later = sorted({i for src in code_parts for i in later_ideas(src, chapter)}, key=lambda x: x[1])
+    bold = {re.sub(r'\(\s*\)$', '', b.strip('`')).strip() for b in re.findall(r'\*\*(.+?)\*\*', ' '.join(prose))}
+    explained = {w for b in bold for w in re.findall(r'[A-Za-z_]\w*', b)}
+    later = sorted({i for src in code_parts for i in later_ideas(src, chapter, explained)}, key=lambda x: x[1])
     if later:
         problems.append(f'{where}: uses ideas from later chapters: ' + ', '.join(f'{a} (Chapter {b})' for a, b in later))
     if task['type'] == 'predict':

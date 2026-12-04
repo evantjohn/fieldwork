@@ -643,6 +643,138 @@ WORKED={
   expect='',
   error='ValueError',
   close='`except` only catches the error it names. In the exercise, which error does line 2 raise, and does the `except` line name it?'),
+ 'io-json':dict(problem='A weather service replies with JSON text. How much rain does it report?',
+  steps=[
+   dict(text='**JSON** is a way of writing data as text, so programs can send it to each other. It looks like a Python dictionary, but it’s a string. **`import json`** loads Python’s tools for it.',code='import json\n\nreply = \'{"city": "Leeds", "rain": 3}\'\ntype(reply) is str  # True'),
+   dict(text='**`json.loads( )`** turns JSON text into Python values: here, a dictionary. Then look up a key as usual.',code='data = json.loads(reply)\ndata["rain"]  # 3'),
+   dict(text='A 0 in the JSON stays 0, a real value.',code='json.loads(\'{"rain": 0}\')["rain"]  # 0')],
+  expect='',
+  close='In the exercise, load the text first, then look up its field.',
+  terms=['JSON', '`import json`', '`json.loads( )`']),
+ 'io-csv':dict(problem='A café logs its visitors in CSV text, one row per day. How many visitors came in total?',
+  steps=[
+   dict(text='**CSV** is text where each line is a row and commas separate the columns. The first line names the columns. `import csv` loads Python’s CSV tools, and **`from io import StringIO`** brings in one tool, `StringIO`, from Python’s `io` tools.',code='import csv\nfrom io import StringIO\n\nlog = "day,visitors\\nMon,40\\nTue,25\\n"'),
+   dict(text='**`StringIO( )`** lets text act like a file. **`csv.DictReader`** reads it a row at a time, each row a dictionary keyed by the column names. **`list( )`** collects every row into a list. Every value is text.',code='rows = list(csv.DictReader(StringIO(log)))\nrows[0]["visitors"]  # "40"'),
+   dict(text='So turn each value into a number before adding it.',code='visitors = 0\nfor day in rows:\n    visitors += int(day["visitors"])\nprint(visitors)  # prints 65'),
+   dict(text='Text with only the header line has no rows, so a total would stay 0.',code='header_only = StringIO("day,visitors\\n")\nlist(csv.DictReader(header_only))  # []')],
+  expect='65\n',
+  close='In the exercise, add the totals the same way, and hand back the number.',
+  terms=['CSV', '`from io import StringIO`', '`StringIO( )`', '`csv.DictReader`', '`list( )`']),
+ 'io-write':dict(problem='Save a shopping note to a file, then change it.',
+  steps=[
+   dict(text='`note_path` is the file’s **path**: its name and where it’s kept. The file is made inside this page, not on your computer. **`open( )`** opens a file, and `"w"` means write: it creates the file, or replaces what’s in it. **UTF-8** is the standard way to store text, including letters like é. A **`with`** block closes the file when it ends, even if something goes wrong, and `as note` names the open file.',code='note_path = "/tmp/fieldwork-note.txt"\nwith open(note_path, "w",\n          encoding="utf-8") as note:\n    note.write("Buy milk")'),
+   dict(text='Read it back to check. Without `"w"`, `open( )` reads.',code='with open(note_path,\n          encoding="utf-8") as note:\n    print(note.read())  # prints Buy milk'),
+   dict(text='Writing again with `"w"` replaces the old text instead of adding to it.',code='with open(note_path, "w",\n          encoding="utf-8") as note:\n    note.write("Buy bread")\nwith open(note_path,\n          encoding="utf-8") as note:\n    print(note.read())  # prints Buy bread')],
+  expect='Buy milk\nBuy bread\n',
+  close='In the exercise, write the message inside a `with` block. The function doesn’t need to hand anything back.',
+  terms=['path', '`open( )`', 'UTF-8', '`with`']),
+ 'io-roundtrip':dict(problem='A game saves its settings as JSON. The same settings should always give exactly the same text.',
+  steps=[
+   dict(text='**`json.dumps( )`** turns Python values into JSON text. `sort_keys=True` puts the keys in alphabetical order. In JSON, `True` is written `true`.',code='import json\n\nsettings = {"volume": 7, "music": True}\nsaved = json.dumps(settings,\n                   sort_keys=True)\n# prints {"music": true, "volume": 7}\nprint(saved)'),
+   dict(text='Loading the text gives back an equal dictionary: a **round trip**.',code='json.loads(saved) == settings  # True'),
+   dict(text='Without sorting, the keys come out in the order they were added. So the same settings, added in another order, give different text.',code='same = {"music": True, "volume": 7}\nsame == settings  # True\n# prints {"music": true, "volume": 7}\nprint(json.dumps(same))\n# prints {"volume": 7, "music": true}\nprint(json.dumps(settings))')],
+  expect='{"music": true, "volume": 7}\n{"music": true, "volume": 7}\n{"volume": 7, "music": true}\n',
+  close='In the exercise, hand back the text from `json.dumps( )` with sorted keys.',
+  terms=['`json.dumps( )`', 'round trip']),
+ 'io-main':dict(problem='A game’s file prints a line, then checks how it was started. Run it directly: what does it print?',
+  source='print("setting up")\n\nif __name__ == "__main__":\n    print("starting the game")',
+  steps=[
+   dict(line=1,text='This line runs whenever the file is loaded.',prints='setting up'),
+   dict(line=3,text='**`__name__`** is a name Python sets for every file. When you run the file itself, it holds `"__main__"`, so this is `True`.'),
+   dict(line=4,text='So the indented line runs too.',prints='starting the game')],
+  expect='setting up\nstarting the game\n',
+  close='When another file imports this one, `__name__` holds this file’s own name instead. In the exercise, is the `if` `True` or `False`?',
+  terms=['`__name__`']),
+ 'io-lines':dict(problem='A guest list file has spaces around some names and an empty line. Read the names, tidied, without the blanks.',
+  steps=[
+   dict(text='First, a small file to read: spaces around the names and an empty line in the middle.',code='guests_path = "/tmp/fieldwork-guests.txt"\nwith open(guests_path, "w",\n          encoding="utf-8") as out:\n    out.write(" Ada \\n\\n Ben\\n")'),
+   dict(text='A file opened for reading can be looped over one line at a time. Each line ends with a line break, which `.strip( )` removes along with the spaces. Empty text counts as false, so `if tidy:` skips the blank line.',code='names = []\nwith open(guests_path,\n          encoding="utf-8") as guests:\n    for entry in guests:\n        tidy = entry.strip()\n        if tidy:\n            names.append(tidy)\nprint(names)  # prints [\'Ada\', \'Ben\']')],
+  expect="['Ada', 'Ben']\n",
+  close='An empty file has no lines, so the list stays empty. In the exercise, hand back the list once the file is read.'),
+ 'o-class':dict(problem='Make a piggy bank that remembers how much is saved, where every bank keeps its own amount.',
+  steps=[
+   dict(text='A **class** describes a kind of object. **`__init__`** runs when a new object is made. **`self`** is that object, so `self.saved = 0` gives each new bank its own `saved`, starting at 0.',code='class PiggyBank:\n    def __init__(self):\n        self.saved = 0'),
+   dict(text='A function inside a class is a **method**. `deposit` adds to this bank’s own `saved`. It goes inside the class, indented like `__init__`.',code='    def deposit(self, coins):\n        self.saved += coins'),
+   dict(text='Here’s the whole class, used for two banks. Calling `PiggyBank()` makes a new bank. In `mine.deposit(5)`, Python passes `mine` as `self` for you, so you give only `coins`. Each bank keeps its own amount.',code='class PiggyBank:\n    def __init__(self):\n        self.saved = 0\n\n    def deposit(self, coins):\n        self.saved += coins\n\nmine = PiggyBank()\nyours = PiggyBank()\nmine.deposit(5)\nmine.deposit(2)\nmine.saved  # 7\nyours.saved  # 0',whole=True)],
+  expect='',
+  close='In the exercise, a new counter starts at 0, and adding to one mustn’t change another.',
+  terms=['class', '`__init__`', '`self`', 'method']),
+ 'o-comp':dict(problem='From a list of words, get the length of each word longer than 2 letters, in order.',
+  steps=[
+   dict(text='With a loop, which you already know.',code='words = ["a", "tree", "is", "green"]\nby_loop = []\nfor word in words:\n    if len(word) > 2:\n        by_loop.append(len(word))\nby_loop  # [4, 5]'),
+   dict(text='A **list comprehension** builds the same list in one expression: what goes in the list, then the `for` part, then an optional `if` part that decides which items count. Inside its brackets it can run over several lines, which often reads more clearly.',code='sizes = [len(word)\n         for word in words\n         if len(word) > 2]\nsizes  # [4, 5]'),
+   dict(text='An empty list gives an empty list.',code='[len(word) for word in []]  # []')],
+  expect='',
+  close='In the exercise, what goes in the list, and which waits count?',
+  terms=['list comprehension']),
+ 'o-generator':dict(problem='Hand back the names that start with A, one at a time, only when asked.',
+  steps=[
+   dict(text='**`yield`** hands back one value and pauses the function there. A function with `yield` is a **generator**: calling it doesn’t run it yet.',code='def starts_with_a(names):\n    for name in names:\n        if name.startswith("A"):\n            yield name'),
+   dict(text='Calling it gives a generator object. Nothing has been checked yet.',code='people = ["Ada", "Ben", "Al"]\nfound = starts_with_a(people)\n# prints <class \'generator\'>\nprint(type(found))'),
+   dict(text='**`next( )`** asks for the next value; `list( )` collects all the rest.',code='next(found)  # "Ada"\nlist(found)  # [\'Al\']'),
+   dict(text='With nothing to look through, there’s nothing to hand back.',code='list(starts_with_a([]))  # []')],
+  expect="<class 'generator'>\n",
+  close='In the exercise, `yield` each wait over 18 instead of building a list.',
+  terms=['`yield`', 'generator', '`next( )`']),
+ 'o-hint':dict(problem='This function’s hint says it takes a whole number. What happens when it’s given text?',
+  source='def label(code: int) -> str:\n    return "Room " + str(code)\n\nname = label("B4")\nprint(name)',
+  steps=[
+   dict(line=1,text='`code: int` and `-> str` are **type hints**: notes saying `code` should be a whole number and the result text. Python doesn’t check them.'),
+   dict(line=4,text='This calls `label` with "B4", which is text. Python doesn’t stop: the hint is only a note.',values={'code': 'B4'}),
+   dict(line=2,text='`str(code)` is still "B4", so the function hands back "Room B4", and line 4 stores it in `name`.',values={'name': 'Room B4'}),
+   dict(line=5,text='It prints the label, with no error.',prints='Room B4')],
+  expect='Room B4\n',
+  close='Hints help people and tools read code, but Python runs it the same either way. In the exercise, what does `echo` hand back?',
+  terms=['type hints']),
+ 'o-zip':dict(problem='Mark a quiz: compare the given answers with the right ones, and count how many match.',
+  steps=[
+   dict(text='**`zip( )`** pairs up two lists position by position.',code='given = ["a", "c", "b"]\nright = ["a", "b", "b"]\n# [(\'a\', \'a\'), (\'c\', \'b\'), (\'b\', \'b\')]\nlist(zip(given, right))'),
+   dict(text='Loop over the pairs, and count the ones that match.',code='score = 0\nfor mine, answer in zip(given, right):\n    if mine == answer:\n        score += 1\nscore  # 2'),
+   dict(text='Empty lists make no pairs, so the count stays 0.',code='list(zip([], []))  # []')],
+  expect='',
+  close='In the exercise, count the pairs that differ instead; when every pair matches, that count is 0.',
+  terms=['`zip( )`']),
+ 'pd-filter':dict(problem='A library’s loans are in a table. Keep only the books that are still out, with every column.',
+  steps=[
+   dict(text='**pandas** is a library for working with tables. **`import pandas as pd`** loads it under the short name `pd`. A **DataFrame** is a table: each key becomes a column, and each list holds that column’s values.',code='import pandas as pd\n\nloans = pd.DataFrame({\n    "book": ["Emma", "Dune", "Kim"],\n    "status": ["out", "back", "out"]})'),
+   dict(text='Comparing a column with a value checks every row. The result is a column of `True` and `False`, called a **mask**. **`.tolist( )`** turns a column into a plain list, so you can see its values.',code='# [True, False, True]\n(loans["status"] == "out").tolist()'),
+   dict(text='Put the mask in square brackets to keep only the `True` rows, with all their columns.',code='out_now = loans[loans["status"] == "out"]\n# [\'Emma\', \'Kim\']\nout_now["book"].tolist()'),
+   dict(text='`loans` itself still has all 3 rows: the mask makes a new table.',code='len(loans)  # 3')],
+  expect='',
+  close='An empty table gives an empty result. In the exercise, the column to compare is "RTT Part Type".',
+  terms=['pandas', '`import pandas as pd`', 'DataFrame', 'mask', '`.tolist( )`']),
+ 'pd-group':dict(problem='A shop chain’s sales table ends with an "All" row, the total of the others. Add up sales for each shop.',
+  steps=[
+   dict(text='The last row is already a total. Adding it in again would count every sale twice.',code='import pandas as pd\n\nsales = pd.DataFrame({\n    "shop": ["Ely", "Hull", "Ely", "All"],\n    "sold": [5, 2, 4, 11]})'),
+   dict(text='So remove it first.',code='shops = sales[sales["shop"] != "All"]\nlen(shops)  # 3'),
+   dict(text='**`groupby( )`** gathers the rows for each shop. `["sold"].sum()` adds each shop’s sales, and `.to_dict()` makes a dictionary.',code='by_shop = shops.groupby("shop")["sold"]\n# {\'Ely\': 9, \'Hull\': 2}\nby_shop.sum().to_dict()')],
+  expect='',
+  close='With a single shop, you get a one-entry dictionary. In the exercise, the total row’s name is "Total".',
+  terms=['`groupby( )`']),
+ 'pd-axis':dict(problem='A table holds two test scores for each pupil. Each pupil’s total should be 13 and 17; the code gives 14 and 16.',
+  steps=[
+   dict(text='Run it. Each row is one pupil. **`axis=0`** adds down each column, giving one total per subject, not per pupil.',code='import pandas as pd\n\nscores = pd.DataFrame({"maths": [6, 8],\n                       "art": [7, 9]})\n# prints [14, 16]\nprint(scores.sum(axis=0).tolist())',broken=True),
+   dict(text='**`axis=1`** adds across each row instead: one total per pupil. Here’s the whole program, fixed. With one pupil, there’d be one total.',code='import pandas as pd\n\nscores = pd.DataFrame({"maths": [6, 8],\n                       "art": [7, 9]})\n# prints [13, 17]\nprint(scores.sum(axis=1).tolist())',whole=True)],
+  expect='[13, 17]\n',
+  close='The exercise has the same mix-up. Which way should it add?',
+  terms=['`axis=0`', '`axis=1`']),
+ 'pd-missing':dict(problem='A weather station missed some readings. How many are missing?',
+  steps=[
+   dict(text='Missing readings show as **NaN**, short for “not a number”. `float("nan")` makes a NaN directly, and pandas turns `None` into NaN too. 0 is a real reading, not a missing one.',code='import pandas as pd\n\nreadings = pd.DataFrame({\n    "temp": [0, None, 5, float("nan")]})'),
+   dict(text='**`.isna( )`** marks each missing entry `True`.',code='# [False, True, False, True]\nreadings["temp"].isna().tolist()'),
+   dict(text='Adding the marks counts the `True`s. `int( )` turns pandas’ number into a plain whole number.',code='int(readings["temp"].isna().sum())  # 2'),
+   dict(text='With nothing missing, the count is 0.',code='full = pd.DataFrame({"temp": [1, 2]})\nint(full["temp"].isna().sum())  # 0')],
+  expect='',
+  close='In the exercise, count the missing entries in the "total" column the same way.',
+  terms=['NaN', '`.isna( )`']),
+ 'pd-rate':dict(problem='Exam results are in rows by group. Work out each group’s pass rate from the pooled counts. A group where nobody sat has no rate.',
+  steps=[
+   dict(text='Each row is one exam sitting. Group B had nobody sit.',code='import pandas as pd\n\nresults = pd.DataFrame({\n    "group": ["A", "A", "B"],\n    "passed": [3, 9, 0],\n    "sat": [4, 36, 0]})'),
+   dict(text='Add each group’s passes and sittings separately, so bigger sittings count for more. Two sets of square brackets pick more than one column: the inner pair is a list of column names.',code='by_group = results.groupby("group")\nboth = by_group[["passed", "sat"]]\ntotals = both.sum()'),
+   dict(text='**`.iterrows( )`** goes through a table a row at a time, giving each row’s label and its values. Divide once per group, and use `None` where nobody sat. **`float( )`** turns pandas’ number into a plain one, as `int( )` did.',code='rates = {}\nfor group, sums in totals.iterrows():\n    sat = sums["sat"]\n    if sat == 0:\n        rates[group] = None\n    else:\n        share = sums["passed"] / sat\n        rates[group] = float(share)\n# prints {\'A\': 0.3, \'B\': None}\nprint(rates)')],
+  expect="{'A': 0.3, 'B': None}\n",
+  close='Group A is 12 out of 40, not the average of 3 out of 4 and 9 out of 36. The exercise checks both the pooled rate and a zero total.',
+  terms=['`.iterrows( )`', '`float( )`']),
 }
 for task in tasks:
  if task['id'] in WORKED: task['workedExample']=WORKED[task['id']]
@@ -678,12 +810,11 @@ STEPS={
   {'title':'Change one number','pip':'This is the percentage example from 1.2. Change `late = 60` to `late = 30`. Before you run it, guess the new percentage.','code':'total = 240\nlate = 60\npercentage = late / total * 100\nprint(percentage)','original':'25.0\n','expect':'12.5\n','done':'Half as many people late, so half the percentage. Python recalculated everything from line 3 down.','changed':'The percentage changed. Try `late = 30` to compare with the original.','same':'Change `late = 60` to `late = 30`, then select Run again.'},
   {'title':'Change the name','pip':'Change `"Sam"` to your own name. Keep the quote marks.','code':'first_name = "Sam"\nprint("Hello, " + first_name)','original':'Hello, Sam\n','done':'The greeting changed because `first_name` now holds a different string. The second line didn’t change at all.','same':'Change `"Sam"` to your own name, then select Run again.'}]}}
 # Chapter 2 opens with how its exercises are set up: Chapters 2 to 4 are written inside a
-# function before Chapter 5 teaches functions. Its second Read screen is the chapter's idea,
-# goal and example, unchanged from its single page. It has no Check step yet.
-decisions=next(s for s in stages if s['id']=='decisions')
+# function before Chapter 5 teaches functions. Its second Read screen teaches comparisons and
+# if, elif and else; its example can be edited in place. It has no Check step yet.
 STEPS['decisions']={'read':[
   {'title':'How the exercises are set up','blocks':['From this chapter on, most exercises start with a line that’s already written for you, like the first line below.','That line starts a **function**: a named set of steps. Your code goes underneath it, indented by four spaces, so Python knows it belongs to the function.','The name in brackets, `hours` here, is the value the function is given. The checks give it several different values, so don’t set it yourself.','**`return`** hands the answer back and ends the function. Where earlier exercises printed an answer, these hand it back with `return`.','The last two lines use the function, the way the checks do. Run it.'],'code':'def in_minutes(hours):\n    return hours * 60\n\nprint(in_minutes(2))\nprint(in_minutes(3))','after':['`in_minutes(2)` gives `hours` the value 2, so the function hands back 120. Chapter 5 explains functions fully. Until then, write your code under the line that’s started for you.']},
-  {'title':'The idea','blocks':[decisions['lesson'],'**You’re working toward:** '+decisions['goal']],'code':decisions['example']}],
+  {'title':'Choosing what runs','blocks':['A **comparison** asks Python about two values and answers `True` or `False`. `<` means less than, `>` more than, `<=` at most, `>=` at least, `==` equal to and `!=` not equal to. Two equals signs compare; one gives a name a value.','**`if`** runs its indented lines only when its comparison is `True`. **`elif`** ("else if") is tested only when everything above it was `False`. **`else`** catches the rest. Only one runs.','`age <= 12` includes 12; `age < 12` doesn’t. Decide where the edge goes first.','**`and`** needs both comparisons `True`, **`or`** needs at least one, and **`not`** flips `True` and `False`.','Run it, then try `age` as 4 and 13. Which ticket line runs?'],'code':'age = 12\nif age < 5:\n    ticket = "free"\nelif age <= 12:\n    ticket = "child"\nelse:\n    ticket = "adult"\nprint(ticket)','editable':True}],
  'try':[
   {'title':'Change the value it’s given','pip':'Change the 2 in `in_minutes(2)` to 5, then select Run.','code':'def in_minutes(hours):\n    return hours * 60\n\nprint(in_minutes(2))\nprint(in_minutes(3))','original':'120\n180\n','expect':'300\n180\n','done':'The function didn’t change, only the value it was given. `hours` was 5 this time, so it handed back 300.','changed':'The output changed. Try `in_minutes(5)` to compare.','same':'Change the 2 in `in_minutes(2)` to 5, then select Run again.'}]}
 for s in stages:
