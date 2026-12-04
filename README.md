@@ -1,8 +1,8 @@
 # Fieldwork
 
-Try it: [fieldwork-learn.pages.dev](https://fieldwork-learn.pages.dev). This is a
-public preview; see [What's verified, and what
-isn't](#whats-verified-and-what-isnt).
+Try it: [fieldwork-learn.pages.dev](https://fieldwork-learn.pages.dev), or watch the
+[48-second demo video](https://youtu.be/CEoBhuQ5Zmk). This is a public preview;
+see [What's verified, and what isn't](#whats-verified-and-what-isnt).
 
 Fieldwork is a free website for practising Python. You read a short
 explanation, write or fix a small piece of code, and real checks run it in your
