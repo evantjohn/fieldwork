@@ -156,7 +156,8 @@ More detail: [execution boundary](docs/EXECUTION_ISOLATION.md),
 - On 4 December 2026, the release with a worked example for every Practise
   exercise passed the host check, the CSP check, the journey tests and the
   worked-example tests in Chrome against its preview. Every worked example also ran
-  in the app's own Python (3.13.2), through the code sandbox.
+  in the app's own Python (3.13.2), through the code sandbox. The same checks passed
+  against the live site once it was deployed.
 
 **Checked by hand:**
 
