@@ -36,8 +36,8 @@ purple to the current sage, keeping their shapes.
 On 4 December 2026, at my request, Claude Code redrew the logo as a clean vector,
 because the wobbles from the original tracing showed at large sizes. It keeps the
 same shape, proportions and colours: the f is now one constant-width line with
-round ends, with the crossbar as a second stroke, and the stone is unchanged. Pip
-hasn't changed.
+round ends and smooth, even bends, with the crossbar as a second stroke that joins
+it flush, and the stone is unchanged. Pip hasn't changed.
 
 Neither is covered by the MIT or CC BY 4.0 licences; all rights reserved.
 

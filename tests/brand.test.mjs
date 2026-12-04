@@ -29,3 +29,29 @@ test('every place that shows the mark uses these files',async()=>{
  assert.match(notFound,/<img src="\/brand-mark\.svg" width="32" height="32" alt="">/,'404 page');
  assert.match(index,/<link rel="icon" href="\.\/mark\.svg" type="image\/svg\+xml">/,'favicon');
 });
+
+// The line's commands: [letter, ...numbers].
+const commands=d=>[...d.matchAll(/([MHVA])([^MHVA]*)/g)].map(([,c,n])=>[c,...n.trim().split(/[ ,]+/).map(Number)]);
+
+test('every bend is an arc wider than half the stroke, so no inner edge folds into a notch',()=>{
+ const [line]=strokes(mark),half=9.4/2;
+ const cmds=commands(line);
+ assert.deepEqual([...new Set(cmds.map(c=>c[0]))].sort(),['A','H','M','V'],'straight runs and circular arcs only');
+ for(const c of cmds.filter(c=>c[0]==='A')){assert.equal(c[1],c[2],'circular');assert.ok(c[1]>=half+1.5,`radius ${c[1]} leaves a rounded inner edge`);}
+});
+
+test('the crossbar starts on the line where it runs level, so the two join flush',()=>{
+ const [line,crossbar]=strokes(mark);
+ const [[,x,y],[,end]]=commands(crossbar);
+ // Points where the line passes: the end of each command.
+ let at=[0,0];const points=[];
+ for(const c of commands(line)){at=c[0]==='H'?[c[1],at[1]]:c[0]==='V'?[at[0],c[1]]:[c.at(-2),c.at(-1)];points.push({c:c[0],p:at});}
+ const i=points.findIndex(({p})=>p[0]===x&&p[1]===y);
+ assert.ok(i>0,'the crossbar starts on a point of the line');
+ // Between two arcs that turn opposite ways, so the line is level there.
+ const arcs=commands(line).filter(c=>c[0]==='A');
+ const before=commands(line)[i],after=commands(line)[i+1];
+ assert.equal(before[0],'A');assert.equal(after[0],'A');assert.notEqual(before[5],after[5]);
+ assert.ok(end>x,'the crossbar runs right from there');
+ assert.ok(arcs.length>=4);
+});
