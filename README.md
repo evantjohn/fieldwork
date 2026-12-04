@@ -25,16 +25,16 @@ A free website for practising Python in the browser, built with AI agents.
 
 Fieldwork is a static site of plain HTML, CSS and JavaScript, with no backend and
 no tracking, hosted on Cloudflare Pages. Python runs in your browser
-through Pyodide, in a sandboxed worker that can't reach your saved progress. Pip,
-the guide, says authored lines. No AI model is connected to the application.
+through Pyodide, in a sandboxed worker that can't reach your saved progress. Pip's
+hints are written in advance, and no AI model is connected to the site.
 [How it's built](docs/ARCHITECTURE.md) has the detail.
 
 ## How I built it with AI
 
-I used Codex extensively to build Fieldwork, then brought in Claude and Claude
-Code for further review and polish. AI contributed a substantial amount of the
-code, initial learning content, tests and documentation. I set the learning goals
-and requirements, reviewed the results and decided which changes to take forward.
+Codex built the first version. For the later work, I set the standards: the voice
+and how a lesson is written are captured as Claude Code skills, and the design rules
+are in [DESIGN.md](DESIGN.md). Claude reviewed the work in a separate chat. The
+agents wrote most of the code and drafted much of the content.
 The [AI development note](docs/AI_ASSISTANCE.md) records where AI contributed and
 what the automated checks do and don't establish.
 
@@ -55,13 +55,10 @@ lists every check and how to run it.
 
 ```bash
 python3 scripts/serve.py    # then open http://127.0.0.1:8000
-npm run check
 npm test
-python3 tests/verify_curriculum.py
-npm run audit
-python3 scripts/public_source.py
-python3 -m unittest discover -s tests -p 'test_release*.py'
 ```
+
+[Testing](docs/TESTING.md) has the other checks.
 
 ## Status and limits
 
@@ -98,3 +95,6 @@ smaller sections that I could understand and review properly before expanding.
 Code and docs are MIT, lessons are CC BY 4.0, and Pip and the logo are all rights
 reserved.
 See [NOTICE](NOTICE) and [Licences](docs/LICENSING.md).
+
+Feedback: through the site or [fieldworklearn@gmail.com](mailto:fieldworklearn@gmail.com).
+To report a security issue, see [SECURITY.md](SECURITY.md).
