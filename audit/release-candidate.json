@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "scope": "Frozen product and licensing inputs; QA-only scripts/docs are separate",
-  "candidate_sha256": "f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2",
+  "candidate_sha256": "ce2e378f7d84a1a3512e5d773e3a2cc3a797cee8fc9e7f445f8f1ba4ad25809c",
   "files": [
     {
       "path": "LICENSE",
@@ -17,7 +17,7 @@
     },
     {
       "path": "build_content.py",
-      "sha256": "dfbecefd1408af11aa2b281ab8dcafe7cdb98df846e5bd84d85237f48e762496"
+      "sha256": "dd54699e2c528e51e5772f457e3dc005c26854cb4286cc5650261589a2165139"
     },
     {
       "path": "dist/404.html",
@@ -37,7 +37,7 @@
     },
     {
       "path": "dist/app.js",
-      "sha256": "31038563bdf30ad26d2987f41a43fb3ad11050cff4211547b3bbf5aebac97ccf"
+      "sha256": "0970bdb9ed10102606638ca70c54356e89dd117e8dd4963434a5b2fa1536ebb9"
     },
     {
       "path": "dist/brand-mark.svg",
@@ -45,11 +45,11 @@
     },
     {
       "path": "dist/content.js",
-      "sha256": "35bf43fed5595b599044941a20827c047ace725889e066eef2bca41edf9644e2"
+      "sha256": "e30e98a780937a159841b1a12245c9dd8fc8518357a3e21b4373659e072d46f3"
     },
     {
       "path": "dist/engine.js",
-      "sha256": "6eece21142fd34b034538a7cf648bb9694f9a45f4da69a9496e9a358ebb35b41"
+      "sha256": "bf5d784e1b4de5a168f66390d7d5e9f18852357d5a2ef49d7e9590feaa15cb0f"
     },
     {
       "path": "dist/fonts/Manrope-latin.woff2",
@@ -377,7 +377,7 @@
     },
     {
       "path": "dist/style.css",
-      "sha256": "35903ad5a8dea21f518e6a59aff9a923374d90689e68fad91352790a45d253b6"
+      "sha256": "795a2696b224c43e482cd373ebcb811a9dfae1c9d459d00660511b5b1a3e4228"
     },
     {
       "path": "dist/tokens.css",
@@ -385,7 +385,7 @@
     },
     {
       "path": "dist/tracks.js",
-      "sha256": "8c9d8d6271263dd371b7796c53298e7c4c39aa240fc92e8d08856afd49d88422"
+      "sha256": "87b530a65a4258e468e2a8118fd937168199d73c39545badc452fc325d11c5f5"
     }
   ]
 }
