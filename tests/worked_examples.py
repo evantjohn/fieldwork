@@ -490,3 +490,79 @@ def static_problems(task, example, chapter, bridge=''):
 def problems(task, example, chapter, bridge=''):
     found, _ = static_problems(task, example, chapter, bridge)
     return found + runtime_problems(task, example)
+
+
+# ------------------------------------------------------------ Read and Try screens
+
+# Ideas a Read screen teaches before the chapter that covers them fully. Chapter 2's first Read
+# screen explains def and return, because its exercises are written inside a function.
+READ_EARLY = {'functiondef': 2, 'return': 2}
+
+
+def _flat(blocks):
+    for b in blocks:
+        if isinstance(b, list):
+            yield from _flat(b)
+        else:
+            yield b
+
+
+def screen_text(item):
+    """Everything a Read or Try screen says, as one string."""
+    return ' '.join(_flat(item.get('blocks', []) + item.get('after', []) + [item.get('pip', ''), item.get('done', '')]))
+
+
+def screen_problems(stage, chapter):
+    """Read and Try code uses only ideas taught up to this chapter, and every '# prints' or
+    '# value' comment in it is true. (verify_curriculum checks that it runs as stated.)"""
+    problems = []
+    steps = stage.get('steps', {})
+    for kind, items in (('Read', steps.get('read', [])), ('Try', steps.get('try', []))):
+        for item in items:
+            where = f'{stage["id"]} {kind} "{item["title"]}"'
+            src = item['code']
+            try:
+                ast.parse(src)
+            except SyntaxError:
+                # A screen about errors may show code Python can't read; it must say so.
+                if not item.get('expectError'):
+                    problems.append(f'{where}: the code doesn’t parse')
+                continue
+            bold = {re.sub(r'\(\s*\)$', '', b.strip('`')).strip() for b in re.findall(r'\*\*(.+?)\*\*', screen_text(item))}
+            explained = {w for b in bold for w in re.findall(r'[A-Za-z_]\w*', b)}
+            later = [(idea, at) for idea, at in later_ideas(src, chapter, explained)
+                     if READ_EARLY.get(idea, 99) > chapter
+                     # A screen about errors calls a misspelt name on purpose.
+                     and not (item.get('expectError') and at == 99 and idea.endswith('()'))]
+            if later:
+                problems.append(f'{where}: uses ideas from later chapters: ' + ', '.join(f'{a} (Chapter {b})' for a, b in sorted(set(later), key=lambda x: x[1])))
+            if comment_claims(src) and not item.get('expectError'):
+                problems.extend(check_comments(src, run(src), where))
+    return problems
+
+
+def check_solution_problems(tasks, stages):
+    """No Read or Try screen and no worked example contains a line of a Check exercise's
+    solution. Lines given in the exercise's starter, and lines that are only structure, don't count."""
+    solution_lines = {}
+    for task in tasks:
+        if task.get('check'):
+            starter = task.get('starter', '')
+            for line in task['solution'].splitlines():
+                line = line.strip()
+                if line and not STRUCTURE.match(line) and line not in starter:
+                    solution_lines.setdefault(line, task['id'])
+    places = []
+    for stage in stages:
+        steps = stage.get('steps', {})
+        for kind in ('read', 'try'):
+            for item in steps.get(kind, []):
+                spans = '\n'.join(re.findall(r'`([^`]+)`', screen_text(item)))
+                places.append((f'{stage["id"]} {kind.title()} "{item["title"]}"', item['code'] + '\n' + spans))
+    for task in tasks:
+        example = task.get('workedExample')
+        if example:
+            spans = '\n'.join(re.findall(r'`([^`]+)`', ' '.join(example_prose(task, example))))
+            places.append((f'{task["id"]} worked example', '\n'.join(example_code(task, example)) + '\n' + spans))
+    return [f'{where}: contains the line "{line}" from Check exercise {owner}'
+            for where, haystack in places for line, owner in solution_lines.items() if line in haystack]
