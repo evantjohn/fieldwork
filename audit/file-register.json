@@ -829,8 +829,8 @@
     },
     {
       "path": "tests/browser-ui-audit.mjs",
-      "bytes": 21045,
-      "sha256": "cc52e4e204f725daf0bdd5ebaa35e940407c5868531205d19ab0f18052351792"
+      "bytes": 21048,
+      "sha256": "3d2da1471993cd25016718a1e27e98eae5732b49a0dc26342ca866bcaddb4cee"
     },
     {
       "path": "tests/browser-ux-matrix.mjs",
