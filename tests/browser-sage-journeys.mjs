@@ -398,27 +398,50 @@ try{
   await openExercise(p,'v-trace','values');assert.equal(await p.locator('[data-action="reset-code"]').count(),0,'no Reset on a prediction question');
   assert.deepEqual(dialogs,[],'no browser dialogs');
  },width);
- for(const width of [1440,390])await check('Chapter 2 opens with how its exercises are set up, and has no empty Check step, at '+width,async p=>{
+ for(const width of [1440,390])await check('Chapter 2 opens with how its exercises are set up, and ends with its Check step, at '+width,async p=>{
   await go(p,'chapter/decisions');assert.equal(new URL(p.url()).hash,'#chapter/decisions/read');
-  assert.deepEqual((await p.locator('.chapter-steps li').allInnerTexts()).map(t=>t.replace(/\d/g,'').trim()),['Read','Try','Practise'],'no Check step without Check exercises');
+  assert.deepEqual((await p.locator('.chapter-steps li').allInnerTexts()).map(t=>t.replace(/\d/g,'').trim()),['Read','Try','Practise','Check'],'four steps, Check last');
   assert.equal((await p.locator('#read-title').innerText()).trim(),'2.1 How the exercises are set up');
   await p.locator('[data-action="snippet-run"]').click();await p.locator('.snippet-output .console-output').waitFor({timeout:120000});
   assert.equal((await p.locator('.snippet-output .console-output').innerText()).trim(),'120\n180');
-  await go(p,'chapter/decisions/read/2');assert.equal((await p.locator('#read-title').innerText()).trim(),'2.2 Choosing what runs');
+  await go(p,'chapter/decisions/read/3');assert.equal((await p.locator('#read-title').innerText()).trim(),'2.3 Choosing what runs');
   // Its example can be changed in place: age 4 runs the first ticket line.
-  await p.fill('#snippet-read-2',(await p.locator('#snippet-read-2').inputValue()).replace('age = 12','age = 4'));
-  await p.locator('[data-snippet="read-2"] [data-action="snippet-run"]').click();await p.locator('.snippet-output .console-output').waitFor({timeout:120000});
+  await p.fill('#snippet-read-3',(await p.locator('#snippet-read-3').inputValue()).replace('age = 12','age = 4'));
+  await p.locator('[data-snippet="read-3"] [data-action="snippet-run"]').click();await p.locator('.snippet-output .console-output').waitFor({timeout:120000});
   assert.equal((await p.locator('.snippet-output .console-output').innerText()).trim(),'free');
   await go(p,'chapter/decisions/try');await p.fill('#snippet-try-0','def in_minutes(hours):\n    return hours * 60\n\nprint(in_minutes(5))\nprint(in_minutes(3))');
   await p.locator('[data-snippet="try-0"] [data-action="snippet-run"]').click();
   await p.waitForFunction(()=>document.querySelector('#try-response-0').innerText.includes('handed back 300'),null,{timeout:120000});
   await go(p,'chapter/decisions/practise');const next=p.locator('.step-nav a');
-  assert.equal((await next.innerText()).trim(),'Start Chapter 3: Loops & small algorithms','Practise ends by leading on to the next chapter');
-  assert.equal(await next.getAttribute('href'),'#chapter/loops');
-  await p.goto(base+'/#chapter/decisions/check');await p.waitForFunction(()=>location.hash==='#chapter/decisions/read');
+  assert.equal((await next.innerText()).trim(),'Continue to Check','Practise leads on to Check');
+  assert.equal(await next.getAttribute('href'),'#chapter/decisions/check');
+  await go(p,'chapter/decisions/check');assert.equal(await p.locator('.exercise-card').count(),3);
+  assert(!(await p.locator('.chapter-steps').innerText()).includes('New'),'a new learner sees no New marker');
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert.equal(await nothingSaved(p),null,'Read and Try save nothing');
   if(width===390)await shot(p,'chapter-2-read-390');
+ },width);
+ for(const width of [1440,390])await check('a learner who finished Chapter 2 before its Check step existed sees it marked New, and the chapter stays finished, at '+width,async p=>{
+  await go(p,'home');
+  const before=await p.evaluate(async()=>{const {freshState,statsFor,recommendedStage}=await import('./engine.js'),{getTrack}=await import('./tracks.js'),{saveProgress}=await import('./progress.js');
+   const track=getTrack('python'),s=freshState();s.diagnostic={finished:true,results:[]};
+   // Every Chapter 2 Practise exercise passed without help, on three days over a week, before the Check exercises were added.
+   const days=['2026-12-01','2026-12-04','2026-12-09'];
+   s.records=track.tasks.filter(t=>t.stage==='decisions'&&!t.check).map((t,i)=>({taskId:t.id,stage:'decisions',pass:true,assisted:false,at:days[i%3]+'T10:00:00.000Z',confidence:'sure',mode:'practice'}));
+   saveProgress(localStorage,track,s);
+   const old=track.tasks.filter(t=>!t.added),st=statsFor('decisions',s,old),now=statsFor('decisions',s,track.tasks);
+   return {was:{level:st.level,solved:st.solved,total:st.total},is:{level:now.level,solved:now.solved,total:now.total},next:recommendedStage(s,track.stages,track.tasks)};});
+  assert.deepEqual(before.is,before.was,'progress, totals and Retained are what they were before the Check step existed');
+  assert.equal(before.is.level,'retained');
+  assert.notEqual(before.next,'decisions','the recommendation still moves on from Chapter 2');
+  await p.reload();await go(p,'chapter/decisions/read');
+  const check=p.locator('.chapter-steps li').last();
+  assert.equal((await check.innerText()).replace(/\d/g,'').replace(/\s+/g,' ').trim(),'Check New');
+  await go(p,'chapter/decisions/check');
+  assert((await p.locator('.step-intro').innerText()).includes('These are new since you finished this chapter, so it stays finished while you try them.'));
+  assert.equal(await p.locator('.exercise-card').count(),3);
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await shot(p,'chapter-2-check-new-'+width);
  },width);
  await check('the Help dialog describes the logo in the agreed words',async p=>{
   await go(p,'home');await p.locator('[data-action="guide"]').first().click();await p.locator('#guide-dialog .brand-story summary').click();
