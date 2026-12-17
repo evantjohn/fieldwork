@@ -69,9 +69,14 @@ screens = [p for s in stages for p in worked_examples.screen_problems(s, stage_i
 assert not screens, screens
 leaks = worked_examples.check_solution_problems(tasks, stages)
 assert not leaks, leaks
+# An exercise's starter, predict code and solution use only ideas taught by its chapter, apart
+# from the known exceptions each later batch will fix.
+early, stale = worked_examples.exercise_idea_problems(tasks, stages)
+assert not early, early
+assert not stale, stale
 practise = sum(1 for t in tasks if not t.get('check'))
 assert worked == practise, f'{practise - worked} Practise exercises have no worked example'
 worker = (root / 'dist/python-worker.js').read_text()
 ast.parse(worker.split('runPythonAsync(`',1)[1].split('`);',1)[0])
 checks = sum(1 for t in tasks if t.get('check'))
-print(f'{len(tasks)} exercises; {checked} reference-solution checks passed; {examples} Read and Try examples ran as stated and use only ideas taught so far; no screen or worked example shows a line of the {checks} Check solutions; {worked} of {practise} Practise exercises have a worked example, and each passed its checks; worker Python parses.')
+print(f'{len(tasks)} exercises; {checked} reference-solution checks passed; {examples} Read and Try examples ran as stated and use only ideas taught so far; no screen or worked example shows a line of the {checks} Check solutions; exercise code uses only ideas taught so far, apart from {len(worked_examples.KNOWN_EARLY_IDEAS)} known exceptions in later chapters; {worked} of {practise} Practise exercises have a worked example, and each passed its checks; worker Python parses.')

@@ -566,3 +566,58 @@ def check_solution_problems(tasks, stages):
             places.append((f'{task["id"]} worked example', '\n'.join(example_code(task, example)) + '\n' + spans))
     return [f'{where}: contains the line "{line}" from Check exercise {owner}'
             for where, haystack in places for line, owner in solution_lines.items() if line in haystack]
+
+
+# ------------------------------------------------------------ exercise code
+
+# Questions whose source describes a workflow in words rather than code.
+NOT_CODE = {'ml-leak', 'ai-holdout'}
+
+# Exercises that use an idea before Fieldwork teaches it, with the batch that will fix each one.
+# The check fails on any use not listed here, and on any listed use that has gone, so the list
+# shrinks as batches land.
+KNOWN_EARLY_IDEAS = {
+    ('l-enumerate', 'solution', 'tuple'): 'Batch 1, Chapter 3',
+    ('l-enumerate', 'solution', 'listcomp'): 'Batch 1, Chapter 3',
+    ('c-unique', 'solution', 'setcomp'): 'Batch 2, Chapter 4',
+    ('c-filter', 'solution', 'listcomp'): 'Batch 2, Chapter 4',
+    ('c-tuple', 'solution', 'f-string'): 'Batch 2, Chapter 4',
+    ('f-optional', 'solution', 'listcomp'): 'Batch 3, Chapter 5',
+    ('r-average', 'starter', 'generatorexp'): 'Not yet planned, Chapter 6',
+    ('r-average', 'solution', 'generatorexp'): 'Not yet planned, Chapter 6',
+    ('io-csv', 'solution', 'generatorexp'): 'Not yet planned, Chapter 7',
+    ('io-lines', 'solution', 'listcomp'): 'Not yet planned, Chapter 7',
+}
+
+
+def exercise_idea_problems(tasks, stages, known=KNOWN_EARLY_IDEAS):
+    """An exercise's starter code, predict code and reference solution use only ideas taught by
+    its chapter. Returns (problems, stale): uses that aren't known exceptions, and known
+    exceptions that no longer occur."""
+    chapter_of = {s['id']: i for i, s in enumerate(stages)}
+    problems, found = [], set()
+    for task in tasks:
+        chapter = chapter_of[task['stage']]
+        for part in ('starter', 'source', 'lines', 'solution'):
+            src = task.get(part)
+            if src is None:
+                continue
+            src = '\n'.join(src) if isinstance(src, list) else src
+            try:
+                tree = ast.parse(src)
+            except SyntaxError:
+                # A starter can be broken on purpose: fixing it is the exercise.
+                if not (part == 'starter' or (part == 'source' and task['id'] in NOT_CODE)):
+                    problems.append(f'{task["id"]} {part}: the code doesn’t parse')
+                continue
+            # An exercise's statement introduces what it imports.
+            imported = {a.asname or a.name for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom)) for a in n.names}
+            for idea, at in sorted(set(later_ideas(src, chapter, imported)), key=lambda x: x[1]):
+                if READ_EARLY.get(idea, 99) <= chapter:
+                    continue
+                key = (task['id'], part, idea)
+                found.add(key)
+                if key not in known:
+                    problems.append(f'{task["id"]} {part} (Chapter {chapter}): uses {idea}, taught in Chapter {at}')
+    stale = [f'{k[0]} {k[1]}: no longer uses {k[2]}; remove it from KNOWN_EARLY_IDEAS' for k in known if k not in found]
+    return problems, stale

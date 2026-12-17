@@ -68,3 +68,46 @@ class CheckSolutionsStayHidden(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+DEMO_STAGES = [{'id': 'zero'}, {'id': 'one'}, {'id': 'two'}, {'id': 'three'}]
+
+
+def task(stage_id, **parts):
+    return {'id': 'x-demo', 'stage': stage_id, 'type': 'code', **parts}
+
+
+class ExerciseCode(unittest.TestCase):
+    def test_a_solution_using_a_later_idea_is_flagged(self):
+        found, _ = w.exercise_idea_problems([task('two', solution='def ok(s):\n    return s in ("a", "b")')], DEMO_STAGES, known={})
+        self.assertTrue(any('uses in, taught in Chapter 4' in p for p in found), found)
+
+    def test_starter_and_predict_code_are_checked_too(self):
+        starter, _ = w.exercise_idea_problems([task('one', starter='for n in range(3):\n    pass\n', solution='print(1)')], DEMO_STAGES, known={})
+        source, _ = w.exercise_idea_problems([task('one', type='predict', source='x = [1]\nprint(x)')], DEMO_STAGES, known={})
+        self.assertTrue(any('x-demo starter' in p for p in starter), starter)
+        self.assertTrue(any('x-demo source' in p for p in source), source)
+
+    def test_the_same_idea_once_taught_passes(self):
+        found, _ = w.exercise_idea_problems([task('three', solution='for n in range(3):\n    print(n)')], DEMO_STAGES, known={})
+        self.assertEqual(found, [])
+
+    def test_functions_are_allowed_from_chapter_2(self):
+        code = 'def over(n):\n    return n > 18'
+        self.assertEqual(w.exercise_idea_problems([task('two', solution=code)], DEMO_STAGES, known={})[0], [])
+        self.assertTrue(w.exercise_idea_problems([task('one', solution='def f():\n    return 1')], DEMO_STAGES, known={})[0])
+
+    def test_a_known_exception_passes_and_a_fixed_one_is_reported_stale(self):
+        tasks = [task('two', solution='def ok(s):\n    return s in ("a", "b")')]
+        known = {('x-demo', 'solution', 'in'): 'Batch 2', ('x-demo', 'solution', 'tuple'): 'Batch 2',
+                 ('x-demo', 'solution', 'listcomp'): 'Batch 2'}
+        found, stale = w.exercise_idea_problems(tasks, DEMO_STAGES, known=known)
+        self.assertEqual(found, [])
+        self.assertEqual(len(stale), 1)
+        self.assertIn('no longer uses listcomp', stale[0])
+
+    def test_a_broken_starter_is_allowed_but_a_broken_solution_is_not(self):
+        found, _ = w.exercise_idea_problems([task('zero', starter='print("hi)\n', solution='print("hi")')], DEMO_STAGES, known={})
+        self.assertEqual(found, [])
+        found, _ = w.exercise_idea_problems([task('zero', solution='print("hi)')], DEMO_STAGES, known={})
+        self.assertTrue(any('doesn’t parse' in p for p in found), found)
