@@ -583,7 +583,8 @@ KNOWN_EARLY_IDEAS = {
     ('c-filter', 'solution', 'listcomp'): 'Batch 2, Chapter 4',
     ('c-tuple', 'solution', 'f-string'): 'Batch 2, Chapter 4',
     ('f-optional', 'solution', 'listcomp'): 'Batch 3, Chapter 5',
-    ('r-average', 'starter', 'generatorexp'): 'Not yet planned, Chapter 6',
+    # Learners see this starter, so the Chapter 3 batch rewrites it with ideas taught by Chapter 6.
+    ('r-average', 'starter', 'generatorexp'): 'Batch 1, Chapter 3',
     ('r-average', 'solution', 'generatorexp'): 'Not yet planned, Chapter 6',
     ('io-csv', 'solution', 'generatorexp'): 'Not yet planned, Chapter 7',
     ('io-lines', 'solution', 'listcomp'): 'Not yet planned, Chapter 7',
