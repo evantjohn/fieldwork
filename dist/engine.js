@@ -28,7 +28,21 @@ export function validateState(raw, tasks) {
   s.createdAt=typeof raw.createdAt==='string'?raw.createdAt:s.createdAt;
   return s;
 }
+// Exercises added to a chapter after a learner had already solved everything else in it (a Check
+// step added later, for example). Until the learner passes one, it doesn't count towards that
+// chapter for them: the chapter stays finished, and the app marks the exercise New.
+export function addedSinceFinished(stage, state, tasks) {
+  const own=tasks.filter(t=>t.stage===stage),later=new Set();
+  const passedOn=new Map();
+  for(const r of state.records)if(r.pass&&r.mode!=='diagnostic'&&r.stage===stage){const day=dayKey(r.at);if(!passedOn.has(r.taskId)||day<passedOn.get(r.taskId))passedOn.set(r.taskId,day);}
+  for(const t of own.filter(t=>t.added&&!passedOn.has(t.id))){
+    const before=own.filter(o=>!o.added||o.added<t.added);
+    if(before.length&&before.every(o=>passedOn.has(o.id)&&passedOn.get(o.id)<t.added))later.add(t.id);
+  }
+  return later;
+}
 export function statsFor(stage, state, tasks, now=new Date()) {
+  const later=addedSinceFinished(stage,state,tasks);
   const rows=state.records.filter(r=>r.stage===stage&&r.mode!=='diagnostic');
   const independent=rows.filter(r=>r.pass&&!r.assisted&&['code','debug'].includes(tasks.find(t=>t.id===r.taskId)?.type));
   const days=[...new Set(independent.map(r=>dayKey(r.at)))].sort();
@@ -42,7 +56,7 @@ export function statsFor(stage, state, tasks, now=new Date()) {
     const interval=last.pass&&!last.assisted?INTERVALS[Math.min(Math.max(days.length-1,0),INTERVALS.length-1)]:1;
     const d=new Date(dayKey(last.at)+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+interval);due=d.toISOString().slice(0,10);
   }
-  return {level,rows,independent,days,unique,solved:solved.size,total:tasks.filter(t=>t.stage===stage).length,due,isDue:due!==null&&due<=dayKey(now),last};
+  return {level,rows,independent,days,unique,solved:solved.size,total:tasks.filter(t=>t.stage===stage&&!later.has(t.id)).length,later,due,isDue:due!==null&&due<=dayKey(now),last};
 }
 export function recommendedStage(state, stages, tasks) {
   if(state.pin&&stages.some(s=>s.id===state.pin)) return state.pin;
@@ -54,7 +68,7 @@ export function recommendedStage(state, stages, tasks) {
     start=Math.max(0,stages.findIndex(s=>s.id===baseline));
   }
   // A working stage advances after every task is solved; retention is tracked separately.
-  return stages.slice(start).find(s=>statsFor(s.id,state,tasks).solved<tasks.filter(t=>t.stage===s.id).length)?.id||stages.at(-1).id;
+  return stages.slice(start).find(s=>{const st=statsFor(s.id,state,tasks);return st.solved<st.total;})?.id||stages.at(-1).id;
 }
 export function buildSession(state,stages,tasks,now=new Date()) {
  const today=dayKey(now), current=recommendedStage(state,stages,tasks);
@@ -62,18 +76,21 @@ export function buildSession(state,stages,tasks,now=new Date()) {
  const chosen=[];
  const add=t=>{if(t&&!chosen.some(x=>x.id===t.id))chosen.push(t);};
  const doneToday=new Set(state.records.filter(r=>r.mode!=='diagnostic'&&dayKey(r.at)===today).map(r=>r.taskId));
+ // New exercises in a chapter the learner had finished are offered on the chapter page, not as a
+ // review or a next step.
+ const later=new Set(stages.flatMap(s=>[...addedSinceFinished(s.id,state,tasks)]));
  const due=stages.map(s=>({s,st:statsFor(s.id,state,tasks,now)})).filter(x=>x.st.isDue).sort((a,b)=>a.st.due.localeCompare(b.st.due));
  for(const {s} of due.slice(0,Math.max(1,Math.floor(count/2)))) {
-   const pool=tasks.filter(t=>t.stage===s.id&&['code','debug'].includes(t.type)&&!doneToday.has(t.id));
+   const pool=tasks.filter(t=>t.stage===s.id&&['code','debug'].includes(t.type)&&!later.has(t.id)&&!doneToday.has(t.id));
    const priority=t=>{const rows=state.records.filter(r=>r.taskId===t.id&&r.mode!=='diagnostic');const last=rows.at(-1);return last&&!last.pass?(last.confidence==='confident'?-3:-2):last?.assisted?-1:0;};
    pool.sort((a,b)=>priority(a)-priority(b)||state.records.filter(r=>r.taskId===a.id).length-state.records.filter(r=>r.taskId===b.id).length);
    add(pool[0]);
  }
  const passed=new Set(state.records.filter(r=>r.pass&&r.mode!=='diagnostic').map(r=>r.taskId));
- for(const t of tasks.filter(t=>t.stage===current&&!passed.has(t.id)&&!doneToday.has(t.id))) {if(chosen.length>=count)break;add(t);}
+ for(const t of tasks.filter(t=>t.stage===current&&!passed.has(t.id)&&!later.has(t.id)&&!doneToday.has(t.id))) {if(chosen.length>=count)break;add(t);}
  // When a chapter was finished today, choose the following chapter rather than repeat successes.
  const start=stages.findIndex(s=>s.id===current);
- for(const s of [...stages.slice(start),...stages.slice(0,start)])for(const t of tasks.filter(t=>t.stage===s.id&&!passed.has(t.id)&&!doneToday.has(t.id))) {if(chosen.length<count)add(t);}
+ for(const s of [...stages.slice(start),...stages.slice(0,start)])for(const t of tasks.filter(t=>t.stage===s.id&&!passed.has(t.id)&&!later.has(t.id)&&!doneToday.has(t.id))) {if(chosen.length<count)add(t);}
  if(!chosen.length) {
    for(const t of tasks.filter(t=>t.stage===current&&!doneToday.has(t.id)))if(chosen.length<count)add(t);
  }

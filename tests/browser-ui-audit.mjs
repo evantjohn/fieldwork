@@ -108,7 +108,8 @@ try{
    await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:output+'/'+track.id+'-playground-'+viewport.width+'.png',fullPage:true});
    await page.emulateMedia({forcedColors:'active'});assert(await page.locator('#editor-shortcuts').isVisible());assert(await page.getByRole('textbox',{name:track.id==='sql'?'SQL query editor':'Python code editor',exact:true}).isVisible());await page.screenshot({path:output+'/'+track.id+'-playground-forced-'+viewport.width+'.png',fullPage:true});await page.emulateMedia({forcedColors:'none'});
   }
-  assert.equal(measured.length,78); // 70 code/debug exercises, 6 Check exercises, 2 Playgroundsobservations['editors'+viewport.width]=measured;
+  assert.equal(measured.length,81); // 70 code/debug exercises, 9 Check exercises, 2 Playgrounds
+  observations['editors'+viewport.width]=measured;
  },viewport);
  await check('shared route text remains readable and reflows on mobile',async page=>{
   const failures=[];for(const route of ['home','start','start/python','start/sql','learning','chapters','projects','notes','about','settings','tracks','playground']){

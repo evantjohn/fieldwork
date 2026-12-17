@@ -2,7 +2,7 @@
 
 Fieldwork is a static website for practising Python and SQL, with authored guidance,
 executable exercises, progress saved in the browser and Pip as its guide. Learners see
-Python only: 81 exercises in 12 chapters. SQL (9 queries in 3 chapters) is hidden for
+Python only: 84 exercises in 12 chapters. SQL (9 queries in 3 chapters) is hidden for
 the first release with `listed:false` in `dist/tracks.js`; keep its code, lessons,
 runtime, tests and saved progress working so it can return.
 

@@ -180,8 +180,8 @@ Mac Safari). Ordinary Tab still indents and Shift+Tab retains reverse navigation
 
 **Checked automatically:**
 
-- Every Python reference solution passes its exercise's checks (81 exercises,
-  170 checks), and every module parses.
+- Every Python reference solution passes its exercise's checks (84 exercises,
+  181 checks), and every module parses.
 - Unit tests cover scheduling, progress labels, backups and migration, the runner
   protocol, and SQL execution against the shipped SQLite build.
 - Browser tests in Chrome cover the first-visit and returning journeys, keyboard

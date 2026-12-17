@@ -12,7 +12,7 @@ A free website for practising Python in the browser, built with AI agents.
 ## What it does
 
 - **Short steps with real checks.** You read a short explanation, write or fix a
-  small piece of code, and real checks run it in your browser. There are 81 Python
+  small piece of code, and real checks run it in your browser. There are 84 Python
   exercises in 12 chapters.
 - **Feedback that names the problem.** Each check tests one stated requirement and
   says which one failed.

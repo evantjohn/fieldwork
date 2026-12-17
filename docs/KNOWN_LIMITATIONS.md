@@ -2,10 +2,14 @@
 
 Fieldwork is a public preview at
 [fieldwork-learn.pages.dev](https://fieldwork-learn.pages.dev). Public-launch
-acceptance is still open. This first release teaches Python only (81 exercises).
+acceptance is still open. This first release teaches Python only (84 exercises).
 SQL's nine queries, runner, tests and any saved SQL progress are kept but hidden
 from learners until SQL moves to the newer chapter format.
 
+- **Exercises use invented data and simplified rules,** such as waiting-time bands
+  and ticket age limits. Some borrow real figures, like the NHS 18-week
+  referral-to-treatment standard, but none of the rules is clinical guidance or an
+  official definition.
 - **Release workflows are separate.** Public website launch does not require a
   signed ZIP or preview-login restrictions. Protected staging and the optional
   signed archive have their own checks. Prospective-learner orientation is
