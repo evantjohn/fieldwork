@@ -90,7 +90,7 @@
     {
       "path": "audit/release-candidate.json",
       "bytes": 13663,
-      "sha256": "88815c36d2d3bb7c650e430fccc89af5750be72609c03bb726db6b6fce0d9661"
+      "sha256": "19171c01bfb7df96e1f97452dc644f066b7a759813e8ddd3d08f1b04bbdcee61"
     },
     {
       "path": "audit/release-qa.json",
@@ -184,8 +184,8 @@
     },
     {
       "path": "dist/_headers",
-      "bytes": 643,
-      "sha256": "4967e80afc11bcb0854ff7619eecfaffc199d9bf67d5356fae762bd8bd712561"
+      "bytes": 731,
+      "sha256": "349b68dbc0f16db0948b44fa959eeee07394a39e2107c9f9ccdbf9ea154222fd"
     },
     {
       "path": "dist/activity.js",
@@ -694,8 +694,8 @@
     },
     {
       "path": "docs/TESTING.md",
-      "bytes": 12591,
-      "sha256": "1ee746c0e59211eacc0be71fd1763815829a8f7ee0402360b4e5ad59f9b3fb8d"
+      "bytes": 13162,
+      "sha256": "aed1317d7dc7f2915f04d0711c88361da262da52d22fc5f7609fe398044232d0"
     },
     {
       "path": "docs/images/home.png",
@@ -764,8 +764,8 @@
     },
     {
       "path": "scripts/verify_host.py",
-      "bytes": 9986,
-      "sha256": "eeca5c2b4c5c3914f55cfff1933eeda5ba325c0815333fd2aadae58f7bf23daa"
+      "bytes": 10470,
+      "sha256": "d7814e4106ee8b5f624f79644cffcf72476b9a7281166e6793ffe0ab90bf71c9"
     },
     {
       "path": "scripts/verify_preview.py",
@@ -796,6 +796,11 @@
       "path": "tests/browser-csp.mjs",
       "bytes": 11097,
       "sha256": "9b2fd4fd921dcc7b5953113f2b340300594ef12afe916ad7ba7ed5340014029f"
+    },
+    {
+      "path": "tests/browser-firefox-python.mjs",
+      "bytes": 4015,
+      "sha256": "256ab0e856c63f3a016295f9deb6f9a7c3f4c001e54fb2cbc1075b8bad06bbe0"
     },
     {
       "path": "tests/browser-isolation.mjs",
@@ -909,8 +914,8 @@
     },
     {
       "path": "tests/test_release_headers.py",
-      "bytes": 3096,
-      "sha256": "fa5a311ba878c27cf466dee5e83a45c60d2d02b7b524220e7c7904bddc492b91"
+      "bytes": 4324,
+      "sha256": "0532d46391c6bf1729b33ecbe11bc2df052649736879f56a3274b60d5ac8559b"
     },
     {
       "path": "tests/test_release_lesson_checks.py",
