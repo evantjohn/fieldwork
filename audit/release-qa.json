@@ -1,45 +1,45 @@
 {
   "schema": 2,
-  "date": "2026-12-04",
-  "candidate_sha256": "f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2",
+  "date": "2026-12-17",
+  "candidate_sha256": "20239eccda597603ce2a1e2ea2145cffd5044d4e2849b9a76b3f1ecfe32c0287",
   "scope_frozen": true,
   "final_bundle_created": false,
   "shared_checks": {
     "execution_security": {
       "status": "passed",
-      "candidate_sha256": "f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2",
+      "candidate_sha256": "20239eccda597603ce2a1e2ea2145cffd5044d4e2849b9a76b3f1ecfe32c0287",
       "evidence": {
         "path": "audit/VERIFICATION_RESULTS.md",
-        "sha256": "51f37d884a71c3d324363e8280c46d245b5a076ed43011ee091293c255ade732"
+        "sha256": "754370a6a84c9707326a5b1455110f2e27fc6c295b098eb517d59d5a3eaa7a4e"
       },
-      "reason": "4 December 2026, this candidate, on the live site https://fieldwork-learn.pages.dev between 20:58 and 21:10 UTC: isolation 24 of 24 and CSP 5 of 5 in Chrome 159. Chrome only; not a Firefox, device or spoken-reader pass."
+      "reason": "17 December 2026, this candidate, on the live site https://fieldwork-learn.pages.dev between 17:33 and 17:45 UTC: isolation 24 of 24 and CSP 5 of 5 in Chrome 159. Chrome only; not a Firefox, device or spoken-reader pass."
     },
     "python_sql_execution": {
       "status": "passed",
-      "candidate_sha256": "f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2",
+      "candidate_sha256": "20239eccda597603ce2a1e2ea2145cffd5044d4e2849b9a76b3f1ecfe32c0287",
       "evidence": {
         "path": "audit/VERIFICATION_RESULTS.md",
-        "sha256": "51f37d884a71c3d324363e8280c46d245b5a076ed43011ee091293c255ade732"
+        "sha256": "754370a6a84c9707326a5b1455110f2e27fc6c295b098eb517d59d5a3eaa7a4e"
       },
-      "reason": "4 December 2026, this candidate, on the live site between 20:58 and 21:10 UTC: 75 worked examples and 98 programs in Pyodide 3.13.2 through the real worker; Python and SQL runs in the isolation and sage suites in Chrome 159. Live-site runs only; the local reference-solution checks aren't part of this record."
+      "reason": "17 December 2026, this candidate, on the live site between 17:33 and 17:45 UTC: 75 worked examples and 98 programs in Pyodide 3.13.2 through the real worker; Python and SQL runs in the isolation and sage suites in Chrome 159. Chrome only: Python does not start in Firefox 142 on this candidate (see audit/VERIFICATION_RESULTS.md)."
     },
     "progress_migration_restore": {
       "status": "passed",
-      "candidate_sha256": "f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2",
+      "candidate_sha256": "20239eccda597603ce2a1e2ea2145cffd5044d4e2849b9a76b3f1ecfe32c0287",
       "evidence": {
         "path": "audit/VERIFICATION_RESULTS.md",
-        "sha256": "51f37d884a71c3d324363e8280c46d245b5a076ed43011ee091293c255ade732"
+        "sha256": "754370a6a84c9707326a5b1455110f2e27fc6c295b098eb517d59d5a3eaa7a4e"
       },
-      "reason": "4 December 2026, this candidate: unit tests 60 of 60 locally on main c32b4cc by 21:10 UTC, including legacy migration and backup parsing; the UX suite's backup ownership check in Chrome 159 on the live site. Not a device restore."
+      "reason": "17 December 2026, this candidate: unit tests 68 of 68 locally on build 1428a4a, the same files as main 60bd530, including legacy migration and backup parsing; the UX suite's backup ownership check in Chrome 159 on the live site. Not a device restore."
     },
     "distribution_review": {
       "status": "passed",
-      "candidate_sha256": "f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2",
+      "candidate_sha256": "20239eccda597603ce2a1e2ea2145cffd5044d4e2849b9a76b3f1ecfe32c0287",
       "evidence": {
         "path": "audit/VERIFICATION_RESULTS.md",
-        "sha256": "51f37d884a71c3d324363e8280c46d245b5a076ed43011ee091293c255ade732"
+        "sha256": "754370a6a84c9707326a5b1455110f2e27fc6c295b098eb517d59d5a3eaa7a4e"
       },
-      "reason": "4 December 2026, this candidate: npm run audit (check_release.py), public_source.py (180 files) and 44 release-tool tests passed locally on main c32b4cc by 21:10 UTC."
+      "reason": "17 December 2026, this candidate: npm run audit (check_release.py), public_source.py (188 files) and 62 release-tool tests passed locally on build 1428a4a, the same files as main 60bd530."
     },
     "known_limitations": {
       "status": "passed",
@@ -94,31 +94,31 @@
         "public_host_privacy_integrity": {
           "status": "passed",
           "workflow": "public_website",
-          "candidate_sha256": "f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2",
+          "candidate_sha256": "20239eccda597603ce2a1e2ea2145cffd5044d4e2849b9a76b3f1ecfe32c0287",
           "evidence": {
-            "path": "audit/host-verification-2026-12-04-live-f5930e55.json",
-            "sha256": "b549187005ecdac08dc5290f223ffeb30cf26eb5f81e08b5f6cc2f3ecc058306"
+            "path": "audit/host-verification-2026-12-17-live-20239ecc.json",
+            "sha256": "19d143d61bba8b8337331a61092ad102604e68d566ec2618a0bc60b2c269f874"
           },
-          "reason": "4 December 2026, this candidate, on the live site https://fieldwork-learn.pages.dev at 20:58 UTC, after waiting for Cloudflare's deploy to finish, and again at 22:09 UTC: 91 of 91 files served as built, CSP on all 91, no credentials sent. The report is kept locally, like other generated QA output; its results are in audit/VERIFICATION_RESULTS.md."
+          "reason": "17 December 2026, this candidate, on the live site https://fieldwork-learn.pages.dev at 17:23 UTC, after waiting for Cloudflare's deploy to finish: 91 of 91 files served as built, CSP on all 91, no credentials sent. No analytics script on any page. The report is kept locally, like other generated QA output; its results are in audit/VERIFICATION_RESULTS.md."
         },
         "desktop_chrome": {
           "status": "passed",
           "workflow": "public_website",
-          "candidate_sha256": "f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2",
+          "candidate_sha256": "20239eccda597603ce2a1e2ea2145cffd5044d4e2849b9a76b3f1ecfe32c0287",
           "evidence": {
             "path": "audit/VERIFICATION_RESULTS.md",
-            "sha256": "51f37d884a71c3d324363e8280c46d245b5a076ed43011ee091293c255ade732"
+            "sha256": "754370a6a84c9707326a5b1455110f2e27fc6c295b098eb517d59d5a3eaa7a4e"
           },
-          "reason": "4 December 2026, this candidate, Chrome 159.0.8154.59, on the live site between 20:58 and 21:10 UTC: worked examples 6, sage 46, CSP 5, isolation 24, UI audit 16, UX 9 and release QA 9 checks passed."
+          "reason": "17 December 2026, this candidate, Chrome 159.0.8154.107, on the live site between 17:33 and 17:45 UTC: worked examples 6, sage 49, CSP 5, isolation 24, UI audit 16, UX 9 and release QA 9 checks passed."
         },
         "desktop_firefox": {
-          "status": "passed",
+          "status": "failed",
           "workflow": "public_website",
-          "reason": "Firefox 142.0.1 build 1495: 9 UX, 9 keyboard/recovery and 22 isolation/visitor groups passed; exact installed QA build, not a latest-version claim.",
-          "candidate_sha256": "e7316c12092ffc4ebe2021e834808f47c7d658ee7c5a383312bb50c4d9a2e74e",
+          "reason": "17 December 2026, this candidate, Firefox 142.0.1 build 1495 on the live site from 18:01 UTC: UX 9 of 9 passed, but Python does not start. The sandbox frame's requests for the Python runtime are blocked by the content security policy's connect-src 'self', so every release QA check that runs Python timed out; isolation was not completed.",
+          "candidate_sha256": "20239eccda597603ce2a1e2ea2145cffd5044d4e2849b9a76b3f1ecfe32c0287",
           "evidence": {
             "path": "audit/VERIFICATION_RESULTS.md",
-            "sha256": "2fc0e4095a169e88cf0e4fcde2b311350731f02a387b17ab592c6c62f6e3f730"
+            "sha256": "754370a6a84c9707326a5b1455110f2e27fc6c295b098eb517d59d5a3eaa7a4e"
           }
         },
         "voiceover_safari": {
