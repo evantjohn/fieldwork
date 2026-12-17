@@ -69,8 +69,8 @@
     },
     {
       "path": "audit/VERIFICATION_RESULTS.md",
-      "bytes": 29069,
-      "sha256": "51f37d884a71c3d324363e8280c46d245b5a076ed43011ee091293c255ade732"
+      "bytes": 30950,
+      "sha256": "754370a6a84c9707326a5b1455110f2e27fc6c295b098eb517d59d5a3eaa7a4e"
     },
     {
       "path": "audit/component-register.json",
@@ -94,8 +94,8 @@
     },
     {
       "path": "audit/release-qa.json",
-      "bytes": 9660,
-      "sha256": "4b563c629e4a104c6485210328ec51845d6de4aca3a7ecce4a171cf21959226b"
+      "bytes": 9927,
+      "sha256": "e5a24e0043770ef556583982dc9f1d8512cb3df73f6b97ccffccaae82d5283ad"
     },
     {
       "path": "audit/runtime-verification.json",

@@ -1,5 +1,21 @@
 # Verification summary
 
+## Chapter 2 release, live site — 17 December 2026
+
+Candidate `20239eccda597603ce2a1e2ea2145cffd5044d4e2849b9a76b3f1ecfe32c0287`,
+merged to main as 60bd530 from `chapter-2` (build 1428a4a, the same files). Only
+checks that actually ran are listed. Chrome 159.0.8154.107 and Firefox 142.0.1
+(Playwright build 1495, macOS arm64) through Playwright 1.56.1. No device or
+spoken-reader result is claimed for this candidate.
+
+| Where | Check | Result |
+| --- | --- | --- |
+| Live site, https://fieldwork-learn.pages.dev, this candidate | Host check (`verify_host.py`, public website workflow) | PASS at 17:23 UTC, after waiting for Cloudflare's deploy to finish: 91 of 91 files served as built, CSP on all 91, no credentials sent, no analytics script on any page |
+| Live site, this candidate, Chrome | CSP, sage journeys, worked examples, isolation, UI audit, UX, release QA | PASS between 17:33 and 17:45 UTC: 5, 49, 6, 24, 16, 9 and 9 of the same; 75 examples and 98 programs in Pyodide's Python 3.13.2 through the real worker |
+| Local, build 1428a4a, this candidate | Unit tests, curriculum, `npm run audit`, `public_source.py`, release-tool tests | PASS: 68 unit tests, including legacy migration and backup parsing; 84 exercises and 181 reference-solution checks; 188 public files; 62 release-tool tests. `check_release.py` also passed on the same files on the records branch |
+| Live site, this candidate, Firefox | UX | PASS at 18:01 UTC: 9 of 9 |
+| Live site, this candidate, Firefox | Release QA (keyboard and recovery) | FAIL from 18:01 UTC: keyboard editor checks passed, but every check that runs Python timed out and the run stopped. Python can't start in Firefox: the sandbox frame's requests for the Python runtime are blocked by the content security policy's `connect-src 'self'`, and the page shows "Python could not start." Isolation wasn't completed in Firefox |
+
 ## Logo and site fixes release, live site — 4 December 2026
 
 Candidate `f5930e5511b92190cc851cf40477a52d32313017b240aaafc3572a519af4ede2`,
