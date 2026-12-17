@@ -71,6 +71,13 @@ try{
  });
  const inView=(p,s)=>p.evaluate(s=>{const e=document.querySelector(s);if(!e)return false;const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;},s);
  const waitInView=(p,s)=>p.waitForFunction(s=>{const e=document.querySelector(s);if(!e)return false;const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;},s,{timeout:3000});
+ await check('a wrong-choice hint shows code words as code',async p=>{
+  await go(p,'chapter/decisions/practise');await p.locator('[data-action="exercise"][data-id="d-truth"]').first().click();
+  await p.locator('[data-action="choice"][data-value="0"]').click();await p.locator('[data-action="check-choice"]').click();
+  await p.locator('#quiz-feedback-hint').waitFor();
+  assert.equal((await p.locator('#quiz-feedback-hint code').allTextContents()).join('|'),'late');
+  assert.equal((await p.locator('#quiz-feedback-hint').textContent()).trim(),'late is 0. What does an if do with 0?');
+ });
  for(const width of [1440,390])await check('quiz feedback appears below the answers, in view and focused, for wrong and right answers at '+width,async p=>{
   // Prediction: a wrong answer, then the right one.
   await go(p,'chapter/values/practise');await p.locator('[data-action="exercise"][data-id="v-trace"]').first().click();
