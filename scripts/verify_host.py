@@ -13,6 +13,9 @@ from verify_preview_access import bare_origin
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):return None
 
+# The Python and SQL runtime folder on Fieldwork's own hosts: the live site and its previews.
+RUNTIME_SOURCES=['https://fieldwork-learn.pages.dev/runtime/','https://*.fieldwork-learn.pages.dev/runtime/']
+
 def csp_problems(policy):
     """Requirements every served page and file must meet; matching _headers alone is not enough."""
     if not policy:return ['no Content-Security-Policy header']
@@ -24,7 +27,9 @@ def csp_problems(policy):
     def require(name,values):
         if directives.get(name)!=values:problems.append(f"{name} must be {' '.join(values)}")
     for name in ('default-src','object-src','base-uri','form-action','frame-ancestors'):require(name,["'none'"])
-    require('connect-src',["'self'"]);require('worker-src',['blob:'])
+    # The sandbox frame inherits this policy, and Firefox doesn't count the site as 'self' inside
+    # it, so the runtime folder on the site's own hosts is named. Nothing else is allowed.
+    require('connect-src',["'self'",*RUNTIME_SOURCES]);require('worker-src',['blob:'])
     script=directives.get('script-src')
     if script is None:problems.append('script-src is missing')
     else:
@@ -32,6 +37,7 @@ def csp_problems(policy):
             if value not in ("'self'","'wasm-unsafe-eval'"):problems.append(f'script-src must not allow {value}')
     for name,values in directives.items():
         for value in values:
+            if name=='connect-src' and value in RUNTIME_SOURCES:continue
             if value in ('*','http:','https:','data:') or value.startswith(('http://','https://')):problems.append(f'{name} must not allow {value}')
     return problems
 

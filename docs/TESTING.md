@@ -59,6 +59,7 @@ node tests/browser-ui-audit.mjs
 node tests/browser-sage-journeys.mjs
 node tests/browser-csp.mjs
 node tests/browser-worked-examples.mjs
+FIELDWORK_QA_URL=<live site or branch preview> node tests/browser-firefox-python.mjs
 ```
 
 Set `FIELDWORK_PLAYWRIGHT_MODULE` for an external module installation. An installed
@@ -66,6 +67,13 @@ Chrome is the default single target; `FIELDWORK_BROWSER` can select Chromium,
 Firefox or WebKit, with `FIELDWORK_BROWSER_PATH` for its executable. The matrix
 accepts `FIELDWORK_BROWSER_EXECUTABLES`, a JSON engine-to-path map. Tests use fresh
 profiles and invented data. Playwright WebKit is not actual Safari.
+
+`browser-firefox-python.mjs` loads the Python runtime in Firefox and runs a Read
+screen example, an exercise and the Playground through the sandbox, failing on any
+policy violation. Firefox applies the page's policy inside the sandbox frame more
+strictly than Chrome, and the policy names only the site's own hosts, so run it, and
+the CSP and journey suites with `FIELDWORK_BROWSER=firefox`, against the live site or
+a branch preview. A local server can't load the runtime in Firefox.
 
 `browser-release-qa.mjs` exercises keyboard journeys, interrupted downloads,
 interpreter failure and refresh. Run `scripts/qa_slow_server.py` on port 8001 for
