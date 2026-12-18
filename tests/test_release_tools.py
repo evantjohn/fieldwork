@@ -1,5 +1,5 @@
 """Independent fail-closed workflows; every fixture is temporary and invented."""
-import hashlib,json,subprocess,sys,tempfile,unittest,contextlib,io
+import hashlib,json,socket,subprocess,sys,tempfile,threading,time,unittest,contextlib,io
 from unittest.mock import patch
 from email.message import Message
 from urllib.parse import urlsplit
@@ -10,6 +10,7 @@ from release_candidate import snapshot
 from release_gate import failures,SHARED_REQUIRED,WORKFLOW_REQUIRED
 from verify_host import parse_options,main as verify_host
 from serve import response_headers
+import qa_slow_proxy
 
 class ReleaseGateTests(unittest.TestCase):
     def setUp(self):
@@ -227,5 +228,41 @@ class HostModeTests(unittest.TestCase):
             with patch('verify_host.build_opener',side_effect=OSError('Synthetic unavailable network')),contextlib.redirect_stdout(io.StringIO()),self.assertRaises(SystemExit):
                 verify_host(['--url','https://site.invalid','--output',str(output)])
             self.assertEqual(json.loads(output.read_text())['overall'],'not_tested')
+
+class SlowProxyTests(unittest.TestCase):
+    """The throttling proxy used for Firefox's throttled-download check, on socket pairs only."""
+    def ask(self,request,**options):
+        client,proxy=socket.socketpair();opened=[]
+        def connect(address,timeout):opened.append(address);upstream,far=socket.socketpair();far.close();self.addCleanup(upstream.close);return upstream
+        worker=threading.Thread(target=qa_slow_proxy.handle,args=(proxy,0,0,'fieldwork-learn.pages.dev'),kwargs={'connect':connect},daemon=True);worker.start()
+        client.sendall(request);reply=client.recv(4096);worker.join(5);client.close();proxy.close()
+        return reply,opened
+    def test_tunnels_only_to_the_sites_own_hosts_on_https(self):
+        for target in (b'fieldwork-learn.pages.dev:443',b'release-tools.fieldwork-learn.pages.dev:443'):
+            with self.subTest(target=target):
+                reply,opened=self.ask(b'CONNECT '+target+b' HTTP/1.1\r\n\r\n')
+                self.assertTrue(reply.startswith(b'HTTP/1.1 200'));self.assertEqual(opened,[(target.decode().rsplit(':',1)[0],443)])
+    def test_refuses_other_hosts_ports_and_methods(self):
+        for request in (b'CONNECT example.com:443 HTTP/1.1\r\n\r\n',b'CONNECT evilfieldwork-learn.pages.dev:443 HTTP/1.1\r\n\r\n',
+                        b'CONNECT fieldwork-learn.pages.dev.example.com:443 HTTP/1.1\r\n\r\n',b'CONNECT fieldwork-learn.pages.dev:80 HTTP/1.1\r\n\r\n',
+                        b'GET http://fieldwork-learn.pages.dev/ HTTP/1.1\r\n\r\n'):
+            with self.subTest(request=request):
+                reply,opened=self.ask(request)
+                self.assertTrue(reply.startswith(b'HTTP/1.1 403'));self.assertEqual(opened,[])
+    def test_throttles_the_bytes_sent_back(self):
+        source,feed=socket.socketpair();destination,out=socket.socketpair()
+        payload=b'x'*(32*1024)
+        threading.Thread(target=lambda:(feed.sendall(payload),feed.close()),daemon=True).start()
+        received=[];reader=threading.Thread(target=lambda:received.extend(iter(lambda:out.recv(65536),b'')),daemon=True);reader.start()
+        started=time.monotonic();qa_slow_proxy.throttle(source,destination,64*1024,0.1);reader.join(5)
+        elapsed=time.monotonic()-started
+        for end in (source,destination,out,feed):end.close()
+        self.assertEqual(b''.join(received),payload);self.assertGreaterEqual(elapsed,0.55)
+    def test_listens_on_loopback_only(self):
+        listened=[]
+        class Stop(Exception):pass
+        def fake_server(address):listened.append(address);raise Stop
+        with patch('qa_slow_proxy.socket.create_server',side_effect=fake_server),self.assertRaises(Stop):qa_slow_proxy.serve(8899,1024,0,'fieldwork-learn.pages.dev')
+        self.assertEqual(listened,[('127.0.0.1',8899)])
 
 if __name__=='__main__':unittest.main()

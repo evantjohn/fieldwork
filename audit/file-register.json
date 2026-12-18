@@ -694,8 +694,8 @@
     },
     {
       "path": "docs/TESTING.md",
-      "bytes": 13854,
-      "sha256": "85ad4f594e3121167bb1a867c5efb80dda54c6ca8eba7f977d0245355570fc5c"
+      "bytes": 14339,
+      "sha256": "ac3bea495c6f9accdb072a1abc43644abaadeb7266b8bb8c06332b443a8190ff"
     },
     {
       "path": "docs/images/home.png",
@@ -743,6 +743,11 @@
       "sha256": "efd45d5d2666a99ac83877e1758efb12ef2008b8f57f13d7bd83df1494a22951"
     },
     {
+      "path": "scripts/qa_slow_proxy.py",
+      "bytes": 3146,
+      "sha256": "7d8b46c5d0c503e414bf21112621c4d4428cb5926942cc8955c3fae7bba48b6c"
+    },
+    {
       "path": "scripts/qa_slow_server.py",
       "bytes": 1295,
       "sha256": "c0e11b9be2958fccb4dc530ba9fc6e937e768c70a1c0d220c3fc7581d83bd9fd"
@@ -764,8 +769,8 @@
     },
     {
       "path": "scripts/verify_host.py",
-      "bytes": 10470,
-      "sha256": "d7814e4106ee8b5f624f79644cffcf72476b9a7281166e6793ffe0ab90bf71c9"
+      "bytes": 10974,
+      "sha256": "1289f8c813cd5676b27ebb4b2042b8fe5042d788104c203e4077b573d959a0ef"
     },
     {
       "path": "scripts/verify_preview.py",
@@ -824,8 +829,8 @@
     },
     {
       "path": "tests/browser-release-qa.mjs",
-      "bytes": 10840,
-      "sha256": "2bea770b6307879c7544571aafd23fe3034734b205710869ee79cb8f2c6dfe75"
+      "bytes": 11273,
+      "sha256": "fd4fb2f44dcc0a86729f695fd79cf84a5bedbd518085e019ca74a6c09e0dfda3"
     },
     {
       "path": "tests/browser-sage-journeys.mjs",
@@ -939,8 +944,8 @@
     },
     {
       "path": "tests/test_release_tools.py",
-      "bytes": 16586,
-      "sha256": "57889d546ec559ff41544ef3a0663069d65ab909110ce3d9af6d0213862f4560"
+      "bytes": 21959,
+      "sha256": "98c8aab1988c49123bda7fb2bc7ef898fa65462db785a93848bace67a9ee1c98"
     },
     {
       "path": "tests/verify_curriculum.py",

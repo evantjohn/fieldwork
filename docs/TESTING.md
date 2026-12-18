@@ -77,7 +77,11 @@ a branch preview. A local server can't load the runtime in Firefox.
 
 `browser-release-qa.mjs` exercises keyboard journeys, interrupted downloads,
 interpreter failure and refresh. Run `scripts/qa_slow_server.py` on port 8001 for
-its real byte-throttled HTTP cases. `browser-performance-matrix.mjs` measures first
+its real byte-throttled HTTP cases. Firefox can't load the runtime from a local
+server, so in Firefox run `scripts/qa_slow_proxy.py` instead, and set
+`FIELDWORK_SLOW_QA_URL` to the live site or a branch preview and
+`FIELDWORK_SLOW_PROXY=http://127.0.0.1:8899`. The throttled check then loads the
+real site, under its own policy, through the proxy at the same speed. `browser-performance-matrix.mjs` measures first
 use separately from repeated fresh interpreters.
 
 `browser-ui-audit.mjs` checks the Home/workspace audit fixes: drawer and arranged-code
