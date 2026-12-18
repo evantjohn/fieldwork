@@ -216,8 +216,11 @@ Mac Safari). Ordinary Tab still indents and Shift+Tab retains reverse navigation
   Firefox 142 against the branch preview, the new Firefox Python test, the CSP
   check, isolation and UX passed in full. The journey tests passed apart from one
   that counts an extra history entry after a broken link; Back still works. Release
-  QA passed apart from its throttled-download check, which runs only against a local
-  server, and a local server can't load the runtime in Firefox.
+  QA passed apart from its throttled-download check, which then ran only against a
+  local server, and a local server can't load the runtime in Firefox. Later that day,
+  against the live site with the throttled check through `scripts/qa_slow_proxy.py`,
+  release QA passed 9 of 9; in an earlier full run the throttled check timed out
+  waiting for Stop.
 - The public preview passed the host check on 2 December 2026: all 89 files are
   served exactly as built, with the expected content types, security headers,
   caching and cross-origin rules. The Chrome journey tests also pass against the
