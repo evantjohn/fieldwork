@@ -46,9 +46,9 @@
       "candidate_sha256": "3abd27a8214ecdf603deb61b053044f5d06fd2bc7ce87c7103300a917668fcf2",
       "evidence": {
         "path": "docs/KNOWN_LIMITATIONS.md",
-        "sha256": "5633d9cca767d8e74e26a423f5a2465874bca6cc646fbbe866797703e40465d4"
+        "sha256": "a1c756bfb1ed5963e6662001b4259af946b7da9e3655cd2c99330a45e95ba264"
       },
-      "reason": "Re-approved by the owner on 18 December 2026, including the browser-checks item and the invented-data item."
+      "reason": "Re-approved by the owner on 18 December 2026, including the browser-checks item, the invented-data item, the count of 87 exercises and the removal of the Firefox history item."
     }
   },
   "workflows": {
