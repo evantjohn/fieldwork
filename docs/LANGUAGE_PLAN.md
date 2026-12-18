@@ -5,7 +5,7 @@ for each language.
 
 | Track | Current scope | Future work |
 | --- | --- | --- |
-| Python | 84 exercises across 12 chapters; Pyodide execution and tracing | Complete release acceptance before extending lessons |
+| Python | 87 exercises across 12 chapters; Pyodide execution and tracing | Complete release acceptance before extending lessons |
 | SQL | Nine foundation queries covering SELECT, WHERE, ordering, aggregation, NULL and joins; real SQLite execution. Hidden from learners for the first release (`listed:false`); code, lessons, runtime, tests and saved progress are kept | Next: a Chapter 0 and the Read, Try, Practise, Check chapter format that Python's first chapters use, then list it again |
 
 No other language is planned. Pip asks learners which language to learn next, by

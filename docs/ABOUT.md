@@ -7,7 +7,7 @@ explanation, write or fix a small piece of code, and real checks run it in your
 browser. Chapters you've worked on come back for review after a gap. There's no
 account: progress is saved in the browser.
 
-Python has 84 exercises in 12 chapters. This first release teaches Python only.
+Python has 87 exercises in 12 chapters. This first release teaches Python only.
 SQL's lessons, runner and tests stay in the code, hidden from learners, and will
 return in the newer chapter format.
 
