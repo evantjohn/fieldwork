@@ -44,8 +44,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4403,
-      "sha256": "6476691b8317aabf7577ebae8b568a07770739b432222acce4f60a129f5132e2"
+      "bytes": 4430,
+      "sha256": "892ffae018e2b8617d02384aa4d0c27dc8c6f7a4f2f5d23d8bda5887ee8922c3"
     },
     {
       "path": "SECURITY.md",
@@ -90,7 +90,7 @@
     {
       "path": "audit/release-candidate.json",
       "bytes": 13663,
-      "sha256": "88815c36d2d3bb7c650e430fccc89af5750be72609c03bb726db6b6fce0d9661"
+      "sha256": "19171c01bfb7df96e1f97452dc644f066b7a759813e8ddd3d08f1b04bbdcee61"
     },
     {
       "path": "audit/release-qa.json",
@@ -184,8 +184,8 @@
     },
     {
       "path": "dist/_headers",
-      "bytes": 643,
-      "sha256": "4967e80afc11bcb0854ff7619eecfaffc199d9bf67d5356fae762bd8bd712561"
+      "bytes": 731,
+      "sha256": "349b68dbc0f16db0948b44fa959eeee07394a39e2107c9f9ccdbf9ea154222fd"
     },
     {
       "path": "dist/activity.js",
@@ -654,8 +654,8 @@
     },
     {
       "path": "docs/KNOWN_LIMITATIONS.md",
-      "bytes": 6221,
-      "sha256": "8220c68e30c0cfa8830636cdf503fe6303a9f00f8535e609509c388788c220d6"
+      "bytes": 5233,
+      "sha256": "5633d9cca767d8e74e26a423f5a2465874bca6cc646fbbe866797703e40465d4"
     },
     {
       "path": "docs/LANGUAGE_PLAN.md",
@@ -694,8 +694,8 @@
     },
     {
       "path": "docs/TESTING.md",
-      "bytes": 12591,
-      "sha256": "1ee746c0e59211eacc0be71fd1763815829a8f7ee0402360b4e5ad59f9b3fb8d"
+      "bytes": 13854,
+      "sha256": "85ad4f594e3121167bb1a867c5efb80dda54c6ca8eba7f977d0245355570fc5c"
     },
     {
       "path": "docs/images/home.png",
@@ -764,8 +764,8 @@
     },
     {
       "path": "scripts/verify_host.py",
-      "bytes": 9986,
-      "sha256": "eeca5c2b4c5c3914f55cfff1933eeda5ba325c0815333fd2aadae58f7bf23daa"
+      "bytes": 10470,
+      "sha256": "d7814e4106ee8b5f624f79644cffcf72476b9a7281166e6793ffe0ab90bf71c9"
     },
     {
       "path": "scripts/verify_preview.py",
@@ -794,8 +794,13 @@
     },
     {
       "path": "tests/browser-csp.mjs",
-      "bytes": 11097,
-      "sha256": "9b2fd4fd921dcc7b5953113f2b340300594ef12afe916ad7ba7ed5340014029f"
+      "bytes": 11871,
+      "sha256": "7c44b0f2198299dd61dd9a9151fff38198b5a94f96dff698abeab569ecc0b0c4"
+    },
+    {
+      "path": "tests/browser-firefox-python.mjs",
+      "bytes": 4015,
+      "sha256": "256ab0e856c63f3a016295f9deb6f9a7c3f4c001e54fb2cbc1075b8bad06bbe0"
     },
     {
       "path": "tests/browser-isolation.mjs",
@@ -909,8 +914,8 @@
     },
     {
       "path": "tests/test_release_headers.py",
-      "bytes": 3096,
-      "sha256": "fa5a311ba878c27cf466dee5e83a45c60d2d02b7b524220e7c7904bddc492b91"
+      "bytes": 4324,
+      "sha256": "0532d46391c6bf1729b33ecbe11bc2df052649736879f56a3274b60d5ac8559b"
     },
     {
       "path": "tests/test_release_lesson_checks.py",

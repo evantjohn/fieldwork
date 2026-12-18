@@ -37,4 +37,15 @@ class HeaderBoundaryTests(unittest.TestCase):
                        good.replace("; frame-ancestors 'none'",''),
                        good.replace("worker-src blob:","worker-src blob: data:")]:
             self.assertNotEqual(weaker,good);self.assertTrue(csp_problems(weaker),weaker)
+    def test_connect_src_names_only_the_runtime_folder_on_the_sites_own_hosts(self):
+        good=response_headers('/',(ROOT/'dist/_headers').read_text())['content-security-policy']
+        connect=next(part.split()[1:] for part in good.split(';') if part.split()[:1]==['connect-src'])
+        self.assertEqual(connect,["'self'",'https://fieldwork-learn.pages.dev/runtime/','https://*.fieldwork-learn.pages.dev/runtime/'])
+        for weaker in [good.replace('pages.dev/runtime/;','pages.dev/runtime/ https://example.com/runtime/;'),
+                       good.replace('https://fieldwork-learn.pages.dev/runtime/','https://fieldwork-learn.pages.dev/'),
+                       good.replace('https://*.fieldwork-learn.pages.dev/runtime/','https://*.pages.dev/runtime/'),
+                       good.replace('https://*.fieldwork-learn.pages.dev/runtime/','http://*.fieldwork-learn.pages.dev/runtime/'),
+                       good.replace("img-src 'self'","img-src 'self' https://fieldwork-learn.pages.dev/runtime/"),
+                       good.replace("script-src 'self'","script-src 'self' https://fieldwork-learn.pages.dev/runtime/")]:
+            self.assertNotEqual(weaker,good);self.assertTrue(csp_problems(weaker),weaker)
 if __name__=='__main__':unittest.main()

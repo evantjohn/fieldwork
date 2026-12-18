@@ -126,12 +126,22 @@ try{
   assert(pageResult.seen.length>=2,'page violations were reported: '+JSON.stringify(pageResult.seen));
   assert(pageResult.seen.every(v=>v.policy===expected),'page violations come from the header policy');
   // Start a run and keep its frame and worker alive while they are inspected.
+  // Firefox's EvalError doesn't quote the policy, so there the test listens in the worker for the violation itself.
+  const firefox=browserName==='firefox';
+  const workerStarted=firefox?page.waitForEvent('worker'):null;
   await page.evaluate(async()=>{const {createRunner}=await import('./runner.js');window.__runner=createRunner('python');
    window.__ran=new Promise(r=>{window.__runner.onmessage=({data})=>{if(data.type==='result'||data.type==='error')r(data);};});
    window.__runner.postMessage({id:1,code:'import js\ntry:\n    js.eval("1")\n    print("eval allowed")\nexcept Exception as error:\n    print(str(error))'});});
+  if(firefox)await (await workerStarted).evaluate(()=>{self.__evalViolations=[];self.addEventListener('securitypolicyviolation',e=>self.__evalViolations.push({directive:e.effectiveDirective,blocked:e.blockedURI,policy:e.originalPolicy}));});
   const learner=await page.evaluate(()=>window.__ran);
   assert.match(learner.output,/EvalError/,'learner eval is blocked');
+  if(firefox){
+   await page.waitForTimeout(500);
+   const reported=await page.workers()[0].evaluate(()=>self.__evalViolations);
+   assert(reported.some(v=>v.directive==='script-src'&&v.blocked==='eval'&&v.policy===expected),'the page policy reports the blocked eval: '+JSON.stringify(reported));
+  }else{
   assert(learner.output.includes("script-src 'self' 'wasm-unsafe-eval'"),'the page policy blocks learner eval: '+learner.output.slice(0,200));
+  }
   const frame=page.frames().find(f=>f!==page.mainFrame());
   assert(frame,'the sandbox frame exists');
   const frameResult=await blockedIn(frame);
