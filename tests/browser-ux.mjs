@@ -36,12 +36,12 @@ try{
   await route(page,'main');await page.reload();await page.locator('#welcome-title').waitFor();await home(page);
  });
  await check('chapter context, reflection save and stable returning Home',async page=>{
-  // Chapters without Read and Try keep the single-page layout. Chapter 3 is one.
-  await route(page,'chapter/loops');
+  // Chapters without Read and Try keep the single-page layout. Chapter 4 is one.
+  await route(page,'chapter/collections');
   const lesson=await page.locator('.lesson-grid').boundingBox(),start=await page.locator('.chapter-start').boundingBox();assert(lesson.y<start.y);
   const first=await page.locator('.chapter-start [data-action="exercise"]').getAttribute('data-id');
   await page.locator('.chapter-start [data-action="exercise"]').click();
-  assert.equal((await page.locator('.activity-exit').textContent()).trim(),'Back to chapter');assert.equal(await page.locator('.activity-exit').getAttribute('href'),'#chapter/loops');
+  assert.equal((await page.locator('.activity-exit').textContent()).trim(),'Back to chapter');assert.equal(await page.locator('.activity-exit').getAttribute('href'),'#chapter/collections');
   const correct=await page.evaluate(async id=>{const {TASKS}=await import('./content.js');const t=TASKS.find(t=>t.id===id);if(t.type!=='predict')throw new Error('expected a prediction first, got '+t.type);return t.answer;},first);
   await page.locator(`[data-action="choice"][data-value="${correct}"]`).click();await page.locator('[data-action="check-choice"]').click();
   await page.locator('.activity-reflection summary').click();await page.locator('#reflection-text').fill('QA ONLY — I tracked the value after each line.');await page.locator('[data-action="complete"]').click();

@@ -101,7 +101,7 @@ try{
   assert(await p.locator('[data-action="choice"][data-value="1"]').isDisabled(),'the answers are locked');
   assert(await p.locator('.activity-support-note').isVisible(),'the hint after a wrong answer counts as support');
   // Ordering: the starting order is wrong; then arrange the authored order.
-  await go(p,'chapter/loops');await p.locator('[data-action="exercise"][data-id="l-order"]').first().click();
+  await go(p,'chapter/loops/practise');await p.locator('[data-action="exercise"][data-id="l-order"]').first().click();
   await p.locator('[data-action="check-order"]').click();
   await waitInView(p,'#quiz-feedback');
   assert.equal(await p.evaluate(()=>document.activeElement?.id),'quiz-feedback');
@@ -452,6 +452,27 @@ try{
   assert.equal(await p.locator('.exercise-card').count(),3);
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await shot(p,'chapter-2-check-new-'+width);
+ },width);
+ for(const width of [1440,390])await check('Chapter 3 has six Read screens, two Try screens and a Check step, at '+width,async p=>{
+  await go(p,'chapter/loops');assert.equal(new URL(p.url()).hash,'#chapter/loops/read');
+  assert.deepEqual((await p.locator('.chapter-steps li').allInnerTexts()).map(t=>t.replace(/\d/g,'').trim()),['Read','Try','Practise','Check'],'four steps, Check last');
+  assert.equal((await p.locator('#read-title').innerText()).trim(),'3.1 Doing something for each value');
+  await p.locator('[data-action="snippet-run"]').click();await p.locator('.snippet-output .console-output').waitFor({timeout:120000});
+  assert.equal((await p.locator('.snippet-output .console-output').innerText()).trim(),'14\n19\n11\nDone');
+  await go(p,'chapter/loops/read/6');assert.equal((await p.locator('#read-title').innerText()).trim(),'3.6 Skipping a value');
+  await p.locator('[data-action="snippet-run"]').click();await p.locator('.snippet-output .console-output').waitFor({timeout:120000});
+  assert.equal((await p.locator('.snippet-output .console-output').innerText()).trim(),'3','0 is a real reading, so only None is skipped');
+  await go(p,'chapter/loops/try');await p.fill('#snippet-try-1','for day in range(1, 6):\n    print("Day", day)');
+  await p.locator('[data-snippet="try-1"] [data-action="snippet-run"]').click();
+  await p.waitForFunction(()=>document.querySelector('#try-response-1').innerText.includes('stop at 6'),null,{timeout:120000});
+  await go(p,'chapter/loops/practise');const next=p.locator('.step-nav a');
+  assert.equal((await next.innerText()).trim(),'Continue to Check','Practise leads on to Check');
+  assert.equal(await next.getAttribute('href'),'#chapter/loops/check');
+  await go(p,'chapter/loops/check');assert.equal(await p.locator('.exercise-card').count(),3);
+  assert(!(await p.locator('.chapter-steps').innerText()).includes('New'),'a new learner sees no New marker');
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert.equal(await nothingSaved(p),null,'Read and Try save nothing');
+  await shot(p,'chapter-3-check-'+width);
  },width);
  await check('the Help dialog describes the logo in the agreed words',async p=>{
   await go(p,'home');await p.locator('[data-action="guide"]').first().click();await p.locator('#guide-dialog .brand-story summary').click();

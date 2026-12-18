@@ -19,9 +19,9 @@ test('missing the first starting-check question starts at Chapter 0; passing it 
 });
 test('Check exercises have no hints, and the five moved exercises keep their IDs in Functions',()=>{
  const checks=TASKS.filter(t=>t.check);
- assert.deepEqual(checks.map(t=>t.id),['b-check-ready','b-check-greeting','b-check-hours','v-check-days','v-check-total','v-check-greeting','d-check-battery','d-check-grade','d-check-ride']);
+ assert.deepEqual(checks.map(t=>t.id),['b-check-ready','b-check-greeting','b-check-hours','v-check-days','v-check-total','v-check-greeting','d-check-battery','d-check-grade','d-check-ride','l-check-below','l-check-passing','l-check-pages']);
  // Check exercises added to a published chapter carry the day they went live.
- assert(checks.filter(t=>t.stage==='decisions').every(t=>/^\d{4}-\d{2}-\d{2}$/.test(t.added)));
+ assert(checks.filter(t=>['decisions','loops'].includes(t.stage)).every(t=>/^\d{4}-\d{2}-\d{2}$/.test(t.added)));
  assert(checks.every(t=>t.hints.length===0&&['code','debug'].includes(t.type)));
  for(const id of ['v-convert','v-label','v-clean','v-split','v-format'])assert.equal(TASKS.find(t=>t.id===id)?.stage,'functions',id);
 });
