@@ -1,5 +1,25 @@
 # Verification summary
 
+## Firefox fix release — 18 December 2026
+
+Candidate `3abd27a8214ecdf603deb61b053044f5d06fd2bc7ce87c7103300a917668fcf2`,
+merged to main as fb74f92 from `firefox-python`. The content security policy's
+`connect-src` now also names the runtime folder on the site's own hosts, so Python
+loads in Firefox inside the sandbox. Only checks that actually ran are listed.
+Chrome 159.0.8154.108 and Firefox 142.0.1 (Playwright build 1495, macOS arm64)
+through Playwright 1.56.1. No device or spoken-reader result is claimed.
+
+| Where | Check | Result |
+| --- | --- | --- |
+| Live site, https://fieldwork-learn.pages.dev, this candidate | Host check (`verify_host.py`, public website workflow) | PASS at 13:16 UTC, after Cloudflare's deploy finished at 13:15: 91 of 91 files served as built, the new policy on all 91, no credentials sent, no analytics script. A run at 13:14 failed because the old headers were still served; the deploy wait compares file bytes, not headers |
+| Live site, this candidate | Firefox Python test, Firefox and Chrome | PASS at 13:16 UTC: 3 of 3 in each |
+| Branch preview, this candidate, Chrome | Host check, Firefox Python test, CSP, sage journeys, isolation, worked examples | PASS on 17 December between 19:40 and 19:50 UTC: 91 of 91 files; 3, 5, 49, 24 and 6; 75 examples and 98 programs in Pyodide's Python 3.13.2 through the real worker. Host check and Python test repeated at 13:14 UTC on 18 December |
+| Branch preview, this candidate, Firefox | CSP, isolation, Firefox Python test, UX | PASS between 12:58 and 13:09 UTC on 18 December: 5, 24, 3 and 9 of the same, run one at a time |
+| Branch preview, this candidate, Firefox | Sage journeys | 48 of 49. One test counts an extra history entry after a broken chapter link when it navigates again after Back; Back itself works |
+| Branch preview, this candidate, Firefox | Release QA | 8 of 9. The throttled-download check runs only against a local server, which can't load the runtime in Firefox under this policy |
+| Local, this candidate | Unit tests, `npm run audit` (`check_release.py`), `public_source.py`, release-tool tests, UI audit, UX, release QA | PASS: 68 unit tests, including legacy migration and backup parsing; 189 public files; 63 release-tool tests at 13:17 UTC on main fb74f92. UI audit 16, UX 9 and release QA 9 in Chrome on 17 December |
+| Firefox runs on 17 December after 19:51 UTC | Journeys, isolation | Not counted: network errors, then the machine ran short of memory |
+
 ## Chapter 2 release, live site — 17 December 2026
 
 Candidate `20239eccda597603ce2a1e2ea2145cffd5044d4e2849b9a76b3f1ecfe32c0287`,

@@ -1,53 +1,54 @@
 {
   "schema": 2,
-  "date": "2026-12-17",
-  "candidate_sha256": "20239eccda597603ce2a1e2ea2145cffd5044d4e2849b9a76b3f1ecfe32c0287",
+  "date": "2026-12-18",
+  "candidate_sha256": "3abd27a8214ecdf603deb61b053044f5d06fd2bc7ce87c7103300a917668fcf2",
   "scope_frozen": true,
   "final_bundle_created": false,
   "shared_checks": {
     "execution_security": {
       "status": "passed",
-      "candidate_sha256": "20239eccda597603ce2a1e2ea2145cffd5044d4e2849b9a76b3f1ecfe32c0287",
+      "candidate_sha256": "3abd27a8214ecdf603deb61b053044f5d06fd2bc7ce87c7103300a917668fcf2",
       "evidence": {
         "path": "audit/VERIFICATION_RESULTS.md",
-        "sha256": "754370a6a84c9707326a5b1455110f2e27fc6c295b098eb517d59d5a3eaa7a4e"
+        "sha256": "c1d3ab5a6c74d61f6800cd30a9f01e1e47958bb8245e2af08793dfeaadf4bdb7"
       },
-      "reason": "17 December 2026, this candidate, on the live site https://fieldwork-learn.pages.dev between 17:33 and 17:45 UTC: isolation 24 of 24 and CSP 5 of 5 in Chrome 159. Chrome only; not a Firefox, device or spoken-reader pass."
+      "reason": "This candidate: isolation 24 of 24 and CSP 5 of 5 in Chrome 159 on the branch preview on 17 December 2026, and in Firefox 142 on the branch preview on 18 December 2026, run one at a time. Not a device or spoken-reader pass."
     },
     "python_sql_execution": {
       "status": "passed",
-      "candidate_sha256": "20239eccda597603ce2a1e2ea2145cffd5044d4e2849b9a76b3f1ecfe32c0287",
+      "candidate_sha256": "3abd27a8214ecdf603deb61b053044f5d06fd2bc7ce87c7103300a917668fcf2",
       "evidence": {
         "path": "audit/VERIFICATION_RESULTS.md",
-        "sha256": "754370a6a84c9707326a5b1455110f2e27fc6c295b098eb517d59d5a3eaa7a4e"
+        "sha256": "c1d3ab5a6c74d61f6800cd30a9f01e1e47958bb8245e2af08793dfeaadf4bdb7"
       },
-      "reason": "17 December 2026, this candidate, on the live site between 17:33 and 17:45 UTC: 75 worked examples and 98 programs in Pyodide 3.13.2 through the real worker; Python and SQL runs in the isolation and sage suites in Chrome 159. Chrome only: Python does not start in Firefox 142 on this candidate (see audit/VERIFICATION_RESULTS.md)."
+      "reason": "This candidate: 75 worked examples and 98 programs in Pyodide 3.13.2 through the real worker in Chrome 159 on the branch preview on 17 December 2026; the Firefox Python test 3 of 3 in Firefox 142 and Chrome 159 on the live site at 13:16 UTC on 18 December 2026; Python and SQL runs in the isolation and sage suites in both browsers on the preview."
     },
     "progress_migration_restore": {
       "status": "passed",
-      "candidate_sha256": "20239eccda597603ce2a1e2ea2145cffd5044d4e2849b9a76b3f1ecfe32c0287",
+      "candidate_sha256": "3abd27a8214ecdf603deb61b053044f5d06fd2bc7ce87c7103300a917668fcf2",
       "evidence": {
         "path": "audit/VERIFICATION_RESULTS.md",
-        "sha256": "754370a6a84c9707326a5b1455110f2e27fc6c295b098eb517d59d5a3eaa7a4e"
+        "sha256": "c1d3ab5a6c74d61f6800cd30a9f01e1e47958bb8245e2af08793dfeaadf4bdb7"
       },
-      "reason": "17 December 2026, this candidate: unit tests 68 of 68 locally on build 1428a4a, the same files as main 60bd530, including legacy migration and backup parsing; the UX suite's backup ownership check in Chrome 159 on the live site. Not a device restore."
+      "reason": "This candidate: unit tests 68 of 68 on main fb74f92 at 13:17 UTC on 18 December 2026, including legacy migration and backup parsing; the UX suite's backup ownership check in Chrome 159 locally and in Firefox 142 on the branch preview. Not a device restore."
     },
     "distribution_review": {
       "status": "passed",
-      "candidate_sha256": "20239eccda597603ce2a1e2ea2145cffd5044d4e2849b9a76b3f1ecfe32c0287",
+      "candidate_sha256": "3abd27a8214ecdf603deb61b053044f5d06fd2bc7ce87c7103300a917668fcf2",
       "evidence": {
         "path": "audit/VERIFICATION_RESULTS.md",
-        "sha256": "754370a6a84c9707326a5b1455110f2e27fc6c295b098eb517d59d5a3eaa7a4e"
+        "sha256": "c1d3ab5a6c74d61f6800cd30a9f01e1e47958bb8245e2af08793dfeaadf4bdb7"
       },
-      "reason": "17 December 2026, this candidate: npm run audit (check_release.py), public_source.py (188 files) and 62 release-tool tests passed locally on build 1428a4a, the same files as main 60bd530."
+      "reason": "18 December 2026, this candidate: npm run audit (check_release.py), public_source.py (189 files) and 63 release-tool tests passed on main fb74f92 at 13:17 UTC."
     },
     "known_limitations": {
       "status": "passed",
-      "candidate_sha256": "e7316c12092ffc4ebe2021e834808f47c7d658ee7c5a383312bb50c4d9a2e74e",
+      "candidate_sha256": "3abd27a8214ecdf603deb61b053044f5d06fd2bc7ce87c7103300a917668fcf2",
       "evidence": {
         "path": "docs/KNOWN_LIMITATIONS.md",
-        "sha256": "8178e131e4f675fa95565bb9973df332039fe4327049f68edb2194092fce0ca6"
-      }
+        "sha256": "5633d9cca767d8e74e26a423f5a2465874bca6cc646fbbe866797703e40465d4"
+      },
+      "reason": "Re-approved by the owner on 18 December 2026, including the browser-checks item and the invented-data item."
     }
   },
   "workflows": {
@@ -94,31 +95,31 @@
         "public_host_privacy_integrity": {
           "status": "passed",
           "workflow": "public_website",
-          "candidate_sha256": "20239eccda597603ce2a1e2ea2145cffd5044d4e2849b9a76b3f1ecfe32c0287",
+          "candidate_sha256": "3abd27a8214ecdf603deb61b053044f5d06fd2bc7ce87c7103300a917668fcf2",
           "evidence": {
-            "path": "audit/host-verification-2026-12-17-live-20239ecc.json",
-            "sha256": "19d143d61bba8b8337331a61092ad102604e68d566ec2618a0bc60b2c269f874"
+            "path": "audit/host-verification-2026-12-18-live-3abd27a8.json",
+            "sha256": "d8e337c7c0a557cecc2db998ede04457daecf6f5d8a7f9fae9d353cc53fdea67"
           },
-          "reason": "17 December 2026, this candidate, on the live site https://fieldwork-learn.pages.dev at 17:23 UTC, after waiting for Cloudflare's deploy to finish: 91 of 91 files served as built, CSP on all 91, no credentials sent. No analytics script on any page. The report is kept locally, like other generated QA output; its results are in audit/VERIFICATION_RESULTS.md."
+          "reason": "18 December 2026, this candidate, on the live site https://fieldwork-learn.pages.dev at 13:16 UTC, after Cloudflare's deploy finished: 91 of 91 files served as built, the new policy on all 91, no credentials sent, no analytics script. The report is kept locally, like other generated QA output; its results are in audit/VERIFICATION_RESULTS.md."
         },
         "desktop_chrome": {
           "status": "passed",
           "workflow": "public_website",
-          "candidate_sha256": "20239eccda597603ce2a1e2ea2145cffd5044d4e2849b9a76b3f1ecfe32c0287",
+          "candidate_sha256": "3abd27a8214ecdf603deb61b053044f5d06fd2bc7ce87c7103300a917668fcf2",
           "evidence": {
             "path": "audit/VERIFICATION_RESULTS.md",
-            "sha256": "754370a6a84c9707326a5b1455110f2e27fc6c295b098eb517d59d5a3eaa7a4e"
+            "sha256": "c1d3ab5a6c74d61f6800cd30a9f01e1e47958bb8245e2af08793dfeaadf4bdb7"
           },
-          "reason": "17 December 2026, this candidate, Chrome 159.0.8154.107, on the live site between 17:33 and 17:45 UTC: worked examples 6, sage 49, CSP 5, isolation 24, UI audit 16, UX 9 and release QA 9 checks passed."
+          "reason": "This candidate, Chrome 159.0.8154.108: on the branch preview on 17 December 2026, Firefox Python test 3, CSP 5, sage 49, isolation 24 and worked examples 6; locally, UI audit 16, UX 9 and release QA 9; on the live site at 13:16 UTC on 18 December 2026, the Firefox Python test 3 of 3."
         },
         "desktop_firefox": {
-          "status": "failed",
+          "status": "partial",
           "workflow": "public_website",
-          "reason": "17 December 2026, this candidate, Firefox 142.0.1 build 1495 on the live site from 18:01 UTC: UX 9 of 9 passed, but Python does not start. The sandbox frame's requests for the Python runtime are blocked by the content security policy's connect-src 'self', so every release QA check that runs Python timed out; isolation was not completed.",
-          "candidate_sha256": "20239eccda597603ce2a1e2ea2145cffd5044d4e2849b9a76b3f1ecfe32c0287",
+          "reason": "18 December 2026, this candidate, Firefox 142.0.1 build 1495 on the branch preview, one suite at a time: CSP 5 of 5, isolation 24 of 24, Firefox Python test 3 of 3 and UX 9 of 9. Journeys 48 of 49: one test counts an extra history entry after a broken chapter link; Back works. Release QA 8 of 9: the throttled-download check needs a local server, which can't load the runtime in Firefox under this policy. The Firefox Python test also passed on the live site at 13:16 UTC.",
+          "candidate_sha256": "3abd27a8214ecdf603deb61b053044f5d06fd2bc7ce87c7103300a917668fcf2",
           "evidence": {
             "path": "audit/VERIFICATION_RESULTS.md",
-            "sha256": "754370a6a84c9707326a5b1455110f2e27fc6c295b098eb517d59d5a3eaa7a4e"
+            "sha256": "c1d3ab5a6c74d61f6800cd30a9f01e1e47958bb8245e2af08793dfeaadf4bdb7"
           }
         },
         "voiceover_safari": {
