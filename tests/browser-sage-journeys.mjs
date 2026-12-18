@@ -49,6 +49,9 @@ try{
  },width);
  await check('unknown and stale routes land on a real page without trapping Back',async p=>{
   for(const [route,expected,heading] of [['no-such-page','#home','#welcome-title'],['chapter/no-such-chapter','#chapters','main h1'],['practice','#learning','main h1']]){
+   // A fresh tab for each route: after Back, a browser may drop the forward entry when the next
+   // hash is set (Firefox does), which would make history.length a count of something else.
+   p=await p.context().newPage();p.setDefaultTimeout(12000);
    await go(p,'settings');const depth=await p.evaluate(()=>history.length);await p.evaluate(r=>{location.hash=r;},route);await p.waitForFunction(e=>location.hash===e,expected);await p.locator(heading).waitFor();
    assert.equal(await p.evaluate(()=>history.length),depth+1,route+' added more than one history entry');
    await p.goBack();await p.waitForFunction(()=>location.hash==='#settings');await p.locator('main h1').filter({hasText:'Settings'}).waitFor();
