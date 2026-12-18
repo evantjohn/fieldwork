@@ -16,24 +16,11 @@ from learners until SQL moves to the newer chapter format.
   recommended feedback, not a blocker. The support matrix, agreed 24 November
   2026, is recorded in the ledger with its desktop browsers and named
   VoiceOver/Safari and TalkBack/Chrome combinations.
-- **The public preview is deployed.** The sage interface runs on Cloudflare Pages.
-  On 2 December 2026 the automated host check confirmed that all 89 files are
-  served exactly as built, with the expected content types, security headers,
-  caching and cross-origin rules, and the Chrome journey tests passed against the
-  live site. The same day it was checked by hand in Safari 26.2 on macOS and on an
-  iPhone 16 Pro Max (iOS 18.6.2), where it behaved as in Chrome.
-  A Content-Security-Policy header was added on 3 December 2026 on the `pilot`
-  branch. In Chrome 159 it was verified locally and on the pilot preview: the
-  served header, no violations in normal use, and that the page, sandbox frame
-  and worker enforce it. The same day the preview was used by hand in Safari 26.2
-  on macOS, where Python ran and quiz feedback appeared, and in Safari on an iPhone
-  16 Pro Max (iOS 18.6.2), where code ran, questions and feedback appeared and
-  practice worked as expected. Two issues found on the Mac were fixed: a "Not
-  quite." heading and an empty "More help & tools" panel on quiz questions. These
-  were checks of normal use, not of the policy itself, which hasn't been checked
-  in Firefox. It was published to the live site on 4 December 2026. Inline styles
-  are still allowed; removing `'unsafe-inline'` from the style policy is a
-  follow-up.
+- **Browser checks are partial.** Automated checks run in Chrome, and in Firefox
+  from 18 December 2026. Safari on a Mac and an iPhone was checked by hand on 2 to
+  4 December 2026. iPad, Android and screen readers haven't been checked. One
+  Firefox test counts an extra history entry; Back still works. Removing
+  `'unsafe-inline'` from the style policy is a follow-up.
 - **Acceptance is incomplete.** The full device checklist (including Safari import
   and restore, iPad and Android), spoken screen-reader journeys and a full Python
   journey on the live site, including backups and restore, are still

@@ -65,8 +65,9 @@ npm test
 - Live since 4 December 2026 as a public preview. This first release teaches Python
   only. SQL's lessons, runner and tests stay in the code, hidden from learners, and
   will return in the newer chapter format.
-- Checked automatically in Chrome and by hand in Safari on a Mac and an iPhone, but
-  not on iPad, Android or with a spoken screen reader.
+- Checked automatically in Chrome and, since 18 December 2026, in Firefox. Checked
+  by hand in Safari on a Mac and an iPhone on 2 to 4 December 2026, but not on iPad,
+  Android or with a spoken screen reader.
 - Learning outcomes haven't been tested with learners, and the sandbox hasn't had
   an independent security review.
 

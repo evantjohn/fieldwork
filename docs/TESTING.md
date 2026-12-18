@@ -202,7 +202,16 @@ Mac Safari). Ordinary Tab still indents and Shift+Tab retains reverse navigation
   confirm Python, pandas and SQL work under it and that the sandbox frame and worker
   enforce it. On 3 December 2026 the host check, the CSP check and the journey
   tests also passed in Chrome against the pilot preview. It was published to the
-  live site on 4 December 2026. It hasn't been checked in Firefox.
+  live site on 4 December 2026.
+- On 17 December 2026, Python was found not to start in Firefox: the sandbox frame
+  inherits the page's policy, and Firefox doesn't count the site as `'self'` inside
+  the sandbox, so `connect-src 'self'` blocked the runtime downloads. The policy now
+  also names the runtime folder on the site's own hosts. On 18 December 2026, in
+  Firefox 142 against the branch preview, the new Firefox Python test, the CSP
+  check, isolation and UX passed in full. The journey tests passed apart from one
+  that counts an extra history entry after a broken link; Back still works. Release
+  QA passed apart from its throttled-download check, which runs only against a local
+  server, and a local server can't load the runtime in Firefox.
 - The public preview passed the host check on 2 December 2026: all 89 files are
   served exactly as built, with the expected content types, security headers,
   caching and cross-origin rules. The Chrome journey tests also pass against the
