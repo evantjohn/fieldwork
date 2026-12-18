@@ -44,8 +44,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4403,
-      "sha256": "6476691b8317aabf7577ebae8b568a07770739b432222acce4f60a129f5132e2"
+      "bytes": 4474,
+      "sha256": "54242a38667aaeecafda1d99c5eb2d2bc437fefc9e8a718269449fccc1d13da4"
     },
     {
       "path": "SECURITY.md",
@@ -654,8 +654,8 @@
     },
     {
       "path": "docs/KNOWN_LIMITATIONS.md",
-      "bytes": 6221,
-      "sha256": "8220c68e30c0cfa8830636cdf503fe6303a9f00f8535e609509c388788c220d6"
+      "bytes": 5233,
+      "sha256": "5633d9cca767d8e74e26a423f5a2465874bca6cc646fbbe866797703e40465d4"
     },
     {
       "path": "docs/LANGUAGE_PLAN.md",
@@ -694,8 +694,8 @@
     },
     {
       "path": "docs/TESTING.md",
-      "bytes": 13162,
-      "sha256": "aed1317d7dc7f2915f04d0711c88361da262da52d22fc5f7609fe398044232d0"
+      "bytes": 13854,
+      "sha256": "85ad4f594e3121167bb1a867c5efb80dda54c6ca8eba7f977d0245355570fc5c"
     },
     {
       "path": "docs/images/home.png",
@@ -794,8 +794,8 @@
     },
     {
       "path": "tests/browser-csp.mjs",
-      "bytes": 11097,
-      "sha256": "9b2fd4fd921dcc7b5953113f2b340300594ef12afe916ad7ba7ed5340014029f"
+      "bytes": 11871,
+      "sha256": "7c44b0f2198299dd61dd9a9151fff38198b5a94f96dff698abeab569ecc0b0c4"
     },
     {
       "path": "tests/browser-firefox-python.mjs",
