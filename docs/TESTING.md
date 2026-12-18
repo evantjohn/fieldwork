@@ -77,7 +77,11 @@ a branch preview. A local server can't load the runtime in Firefox.
 
 `browser-release-qa.mjs` exercises keyboard journeys, interrupted downloads,
 interpreter failure and refresh. Run `scripts/qa_slow_server.py` on port 8001 for
-its real byte-throttled HTTP cases. `browser-performance-matrix.mjs` measures first
+its real byte-throttled HTTP cases. Firefox can't load the runtime from a local
+server, so in Firefox run `scripts/qa_slow_proxy.py` instead, and set
+`FIELDWORK_SLOW_QA_URL` to the live site or a branch preview and
+`FIELDWORK_SLOW_PROXY=http://127.0.0.1:8899`. The throttled check then loads the
+real site, under its own policy, through the proxy at the same speed. `browser-performance-matrix.mjs` measures first
 use separately from repeated fresh interpreters.
 
 `browser-ui-audit.mjs` checks the Home/workspace audit fixes: drawer and arranged-code
@@ -154,7 +158,9 @@ python3 scripts/verify_host.py --workflow protected_preview --url <preview-origi
 ```
 
 The host check first waits, for up to 10 minutes, until the host serves this
-candidate's files, so a deploy still rolling out isn't reported as a failure.
+candidate's files with the headers `_headers` sets for them, the content security
+policy included, so a deploy still rolling out isn't reported as a failure. A
+release can change only a header, so matching files alone aren't enough.
 `--wait SECONDS` changes the limit, and `--wait 0` checks at once.
 
 Use bare HTTPS origins and keep auth state/raw output outside public source. Public
@@ -210,8 +216,11 @@ Mac Safari). Ordinary Tab still indents and Shift+Tab retains reverse navigation
   Firefox 142 against the branch preview, the new Firefox Python test, the CSP
   check, isolation and UX passed in full. The journey tests passed apart from one
   that counts an extra history entry after a broken link; Back still works. Release
-  QA passed apart from its throttled-download check, which runs only against a local
-  server, and a local server can't load the runtime in Firefox.
+  QA passed apart from its throttled-download check, which then ran only against a
+  local server, and a local server can't load the runtime in Firefox. Later that day,
+  against the live site with the throttled check through `scripts/qa_slow_proxy.py`,
+  release QA passed 9 of 9; in an earlier full run the throttled check timed out
+  waiting for Stop.
 - The public preview passed the host check on 2 December 2026: all 89 files are
   served exactly as built, with the expected content types, security headers,
   caching and cross-origin rules. The Chrome journey tests also pass against the

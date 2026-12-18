@@ -11,12 +11,13 @@ through Playwright 1.56.1. No device or spoken-reader result is claimed.
 
 | Where | Check | Result |
 | --- | --- | --- |
-| Live site, https://fieldwork-learn.pages.dev, this candidate | Host check (`verify_host.py`, public website workflow) | PASS at 13:16 UTC, after Cloudflare's deploy finished at 13:15: 91 of 91 files served as built, the new policy on all 91, no credentials sent, no analytics script. A run at 13:14 failed because the old headers were still served; the deploy wait compares file bytes, not headers |
+| Live site, https://fieldwork-learn.pages.dev, this candidate | Host check (`verify_host.py`, public website workflow) | PASS at 13:16 UTC, after Cloudflare's deploy finished at 13:15: 91 of 91 files served as built, the new policy on all 91, no credentials sent, no analytics script. A run at 13:14 failed because the old headers were still served; the deploy wait then compared file bytes, not headers, and since 18 December it compares headers too |
 | Live site, this candidate | Firefox Python test, Firefox and Chrome | PASS at 13:16 UTC: 3 of 3 in each |
 | Branch preview, this candidate, Chrome | Host check, Firefox Python test, CSP, sage journeys, isolation, worked examples | PASS on 17 December between 19:40 and 19:50 UTC: 91 of 91 files; 3, 5, 49, 24 and 6; 75 examples and 98 programs in Pyodide's Python 3.13.2 through the real worker. Host check and Python test repeated at 13:14 UTC on 18 December |
 | Branch preview, this candidate, Firefox | CSP, isolation, Firefox Python test, UX | PASS between 12:58 and 13:09 UTC on 18 December: 5, 24, 3 and 9 of the same, run one at a time |
 | Branch preview, this candidate, Firefox | Sage journeys | 48 of 49. One test counts an extra history entry after a broken chapter link when it navigates again after Back; Back itself works |
 | Branch preview, this candidate, Firefox | Release QA | 8 of 9. The throttled-download check runs only against a local server, which can't load the runtime in Firefox under this policy |
+| Live site, this candidate, Firefox | Release QA, the throttled check through `scripts/qa_slow_proxy.py` at 128 KiB/s per connection with 250 ms latency | 9 of 9 at 13:41 UTC on 18 December. In a full run finishing at 13:38, the throttled check timed out waiting for Stop after its second Run, and the other 8 passed; on its own it then passed 2 of 2 |
 | Local, this candidate | Unit tests, `npm run audit` (`check_release.py`), `public_source.py`, release-tool tests, UI audit, UX, release QA | PASS: 68 unit tests, including legacy migration and backup parsing; 189 public files; 63 release-tool tests at 13:17 UTC on main fb74f92. UI audit 16, UX 9 and release QA 9 in Chrome on 17 December |
 | Firefox runs on 17 December after 19:51 UTC | Journeys, isolation | Not counted: network errors, then the machine ran short of memory |
 

@@ -8,11 +8,14 @@ const engine=browserName==='chrome'?engines.chromium:engines[browserName];
 const browser=await engine.launch({headless:true,...(browserName==='chrome'?{channel:'chrome'}:{}),...(process.env.FIELDWORK_BROWSER_PATH?{executablePath:process.env.FIELDWORK_BROWSER_PATH}:{})});
 const base=process.env.FIELDWORK_QA_URL || 'http://127.0.0.1:8000';
 const slowBase=process.env.FIELDWORK_SLOW_QA_URL || 'http://127.0.0.1:8001';
+// Firefox can't load the runtime from a local server, so it runs the throttled check against the
+// live site or a branch preview through scripts/qa_slow_proxy.py: same origin and policy, slower bytes.
+const slowProxy=process.env.FIELDWORK_SLOW_PROXY;
 const candidate=JSON.parse(await readFile('audit/release-candidate.json','utf8')).candidate_sha256;
 execFileSync('python3',['scripts/release_candidate.py']);
 const results=[];
-async function check(name,work){
- const context=await browser.newContext();const page=await context.newPage();
+async function check(name,work,options={}){
+ const context=await browser.newContext(options);const page=await context.newPage();
  try{await work(page,context);results.push({name,status:'passed'});console.log('PASS',name);}
  catch(error){const message=String(error.message).replaceAll(process.cwd(),'<workspace>').replaceAll(base,'<tested-origin>');results.push({name,status:'failed',message});console.log('FAIL',name,message.slice(0,700));}
  finally{await context.close();}
@@ -103,7 +106,7 @@ try{
   await page.locator('#code-editor').fill('SELECT COUNT(*) AS book_count FROM books;');await page.locator('[data-action="run"]').click();await settle(page,'book_count');
   const feedback=await page.locator('#feedback').textContent();assert(feedback.includes('6'));
   await page.locator('[data-action="run"]').click();await page.locator('[data-action="stop"]').click();await settle(page,'Stopped safely');
- });
+ },slowProxy?{proxy:{server:slowProxy}}:{});
  await check('first-party requests only for ordinary anonymous use',async(page,context)=>{
   const external=[];context.on('request',r=>{if(!r.url().startsWith(base) && /^https?:/.test(r.url()))external.push(new URL(r.url()).origin);});
   await page.goto(base+'/#today');await page.goto(base+'/#lab');await page.locator('#code-editor').fill('print(42)');await page.locator('[data-action="run"]').click();await settle(page,'42');
@@ -113,6 +116,6 @@ try{
 }finally{
  await browser.close();
  execFileSync('python3',['scripts/release_candidate.py']);
- await writeFile(process.env.FIELDWORK_RELEASE_REPORT||'audit/release-local-qa.json',JSON.stringify({date:new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),candidate_sha256:candidate,browser:browserName,version:browser.version(),scope:'Local preliminary QA; keyboard navigation uses keyboard events and scripted text entry. Live-region DOM checks are not actual screen-reader verification. Slow server uses 128 KiB/s per response and 250 ms/request; no real device or production host is claimed.',results},null,2)+'\n');
+ await writeFile(process.env.FIELDWORK_RELEASE_REPORT||'audit/release-local-qa.json',JSON.stringify({date:new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),candidate_sha256:candidate,browser:browserName,version:browser.version(),scope:'Local preliminary QA; keyboard navigation uses keyboard events and scripted text entry. Live-region DOM checks are not actual screen-reader verification. '+(slowProxy?'Throttled check runs through the loopback slow proxy at 128 KiB/s per connection with 250 ms latency;':'Slow server uses 128 KiB/s per response and 250 ms/request;')+' no real device or production host is claimed.',results},null,2)+'\n');
 }
 if(results.some(r=>r.status!=='passed'))process.exitCode=1;
