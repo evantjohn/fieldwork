@@ -221,6 +221,10 @@ Mac Safari). Ordinary Tab still indents and Shift+Tab retains reverse navigation
   against the live site with the throttled check through `scripts/qa_slow_proxy.py`,
   release QA passed 9 of 9; in an earlier full run the throttled check timed out
   waiting for Stop.
+- On 18 December 2026, the journey test for unknown routes was found to count
+  history entries left over from going Back: Firefox drops a forward entry when the
+  next hash is set. Each route now starts in a fresh tab, and the journeys pass in
+  full in Firefox as well as Chrome.
 - The public preview passed the host check on 2 December 2026: all 89 files are
   served exactly as built, with the expected content types, security headers,
   caching and cross-origin rules. The Chrome journey tests also pass against the

@@ -2,7 +2,7 @@
 
 Fieldwork is a public preview at
 [fieldwork-learn.pages.dev](https://fieldwork-learn.pages.dev). Public-launch
-acceptance is still open. This first release teaches Python only (84 exercises).
+acceptance is still open. This first release teaches Python only (87 exercises).
 SQL's nine queries, runner, tests and any saved SQL progress are kept but hidden
 from learners until SQL moves to the newer chapter format.
 
@@ -18,8 +18,7 @@ from learners until SQL moves to the newer chapter format.
   VoiceOver/Safari and TalkBack/Chrome combinations.
 - **Browser checks are partial.** Automated checks run in Chrome, and in Firefox
   from 18 December 2026. Safari on a Mac and an iPhone was checked by hand on 2 to
-  4 December 2026. iPad, Android and screen readers haven't been checked. One
-  Firefox test counts an extra history entry; Back still works. Removing
+  4 December 2026. iPad, Android and screen readers haven't been checked. Removing
   `'unsafe-inline'` from the style policy is a follow-up.
 - **Acceptance is incomplete.** The full device checklist (including Safari import
   and restore, iPad and Android), spoken screen-reader journeys and a full Python
