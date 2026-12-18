@@ -20,7 +20,7 @@ async function check(label,work,viewport={width:390,height:844}){
 }
 async function openTask(page,id,stage,sql=false){
  if(sql){await page.goto(base+'/#tracks');await page.locator('[data-action="select-track"][data-id="sql"]').click();}
- await page.goto(base+'/#chapter/'+stage+(['basics','values'].includes(stage)?(id.includes('-check-')?'/check':'/practise'):''));await page.locator(`[data-action="exercise"][data-id="${id}"]`).last().click();await page.locator('#question-stage').waitFor();
+ await page.goto(base+'/#chapter/'+stage+(['basics','values','decisions','loops'].includes(stage)?(id.includes('-check-')?'/check':'/practise'):''));await page.locator(`[data-action="exercise"][data-id="${id}"]`).last().click();await page.locator('#question-stage').waitFor();
 }
 async function textContrast(page){return await page.evaluate(()=>{
  function rgba(v){return v.match(/[\d.]+/g)?.map(Number)||[0,0,0,0];}
