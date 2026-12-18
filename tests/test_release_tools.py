@@ -144,9 +144,40 @@ class HostModeTests(unittest.TestCase):
                 class Opener:
                     def open(self,request,timeout):return Response(request)
                 with patch('verify_host.build_opener',return_value=Opener()),contextlib.redirect_stdout(io.StringIO()),self.assertRaises(SystemExit):
-                    verify_host(['--url','https://site.invalid','--output',str(output)])
+                    verify_host(['--url','https://site.invalid','--output',str(output),'--wait','0'])
                 report=json.loads(output.read_text());self.assertEqual(report['overall'],'failed')
                 self.assertTrue(all(not row['csp'] for row in report['assets']))
+    def _header_lagging_host(self,stale_requests):
+        """A mock host whose files already match, but which serves an old policy for its first requests."""
+        state={'n':0}
+        rules=(ROOT/'dist/_headers').read_text()
+        class Response:
+            def __init__(self,request):
+                path=urlsplit(request.full_url).path;state['n']+=1
+                self.code=200;self.body=(ROOT/'dist'/path.lstrip('/')).read_bytes();self.headers=Message()
+                for key,value in response_headers(path,rules).items():
+                    if key=='content-security-policy' and state['n']<=stale_requests:value=value.replace("connect-src 'self' https://fieldwork-learn.pages.dev/runtime/ https://*.fieldwork-learn.pages.dev/runtime/","connect-src 'self'")
+                    self.headers[key]=value
+                self.headers['Content-Type']='application/wasm' if path.endswith('.wasm') else 'text/javascript' if path.endswith('.js') else 'application/octet-stream'
+            def read(self):return self.body
+            def close(self):pass
+        class Opener:
+            def open(self,request,timeout):return Response(request)
+        return Opener()
+    def test_host_check_waits_when_only_a_header_differs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output=Path(directory)/'report.json';printed=io.StringIO()
+            with patch('verify_host.build_opener',return_value=self._header_lagging_host(30)),patch('verify_host.time.sleep'),contextlib.redirect_stdout(printed):
+                verify_host(['--url','https://site.invalid','--output',str(output),'--wait','600'])
+            self.assertIn('Waiting for the host to finish deploying',printed.getvalue())
+            self.assertEqual(json.loads(output.read_text())['overall'],'passed')
+    def test_host_check_reports_a_header_that_never_updates(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output=Path(directory)/'report.json';printed=io.StringIO()
+            with patch('verify_host.build_opener',return_value=self._header_lagging_host(10**9)),patch('verify_host.time.sleep'),patch('verify_host.time.monotonic',side_effect=[0,0,5,10,15,20]+[999]*50),contextlib.redirect_stdout(printed),self.assertRaises(SystemExit):
+                verify_host(['--url','https://site.invalid','--output',str(output),'--wait','60'])
+            self.assertIn('still serves a different build',printed.getvalue())
+            self.assertEqual(json.loads(output.read_text())['overall'],'failed')
     def _deploying_host(self,stale_requests):
         """A mock host that serves the old app.js (and 404 for a new file) for its first requests."""
         state={'n':0}

@@ -41,16 +41,19 @@ def csp_problems(policy):
             if value in ('*','http:','https:','data:') or value.startswith(('http://','https://')):problems.append(f'{name} must not allow {value}')
     return problems
 
-def wait_for_deploy(get,entries,seconds,pause=10):
-    """True once every entry is served with this candidate's bytes. While the host is only
-    behind (old bytes, or 404 for new files), retry until the time runs out."""
+def wait_for_deploy(get,entries,seconds,pause=10,expected_headers=lambda route:{}):
+    """True once every entry is served with this candidate's bytes and with the headers
+    _headers sets for it, the content security policy included. A release can change only a
+    header, so matching bytes alone don't show the deploy has finished. While the host is only
+    behind (old bytes or headers, or 404 for new files), retry until the time runs out."""
     deadline=time.monotonic()+seconds
     while True:
         behind=False
         for entry in entries:
-            try:code,_,body=get('/'+entry['path'][len('dist/'):])
+            route='/'+entry['path'][len('dist/'):]
+            try:code,headers,body=get(route)
             except Exception:return False
-            if code==200 and hashlib.sha256(body).hexdigest()==entry['sha256']:continue
+            if code==200 and hashlib.sha256(body).hexdigest()==entry['sha256'] and all(headers.get(name)==value for name,value in expected_headers(route).items()):continue
             if code not in (200,404):return False
             behind=True;break
         if not behind:return True
@@ -128,10 +131,12 @@ def main(argv=None,default_workflow='public_website'):
             return result
         except Exception:return {'path':route,'integrity':False,'unavailable':True,'failure':'Request unavailable; inspect private operator output without publishing tokens/URLs.'}
     entries=[e for e in frozen['files'] if e['path'].startswith('dist/') and e['path']!='dist/_headers']
-    # A deploy rolls out over a few minutes: new files can return 404 and changed ones their old
-    # bytes. Wait until the site's own files match this candidate, then check everything once.
+    # A deploy rolls out over a few minutes: new files can return 404, changed ones their old
+    # bytes and changed rules their old headers. Wait until the site's own files and their headers
+    # match this candidate, then check everything once.
     # Any other answer (an access wall, an error) isn't a deploy in progress, so the check goes ahead.
-    if not wait_for_deploy(get,[e for e in entries if not e['path'].startswith('dist/runtime/')],args.wait):
+    rules=(ROOT/'dist/_headers').read_text()
+    if not wait_for_deploy(get,[e for e in entries if not e['path'].startswith('dist/runtime/')],args.wait,expected_headers=lambda route:response_headers(route,rules)):
         print('The host still serves a different build after',args.wait,'seconds; checking it as it is.')
     with ThreadPoolExecutor(max_workers=4) as pool:results=list(pool.map(verify,entries))
     # Model the worker's credential-free opaque-origin runtime request separately.
