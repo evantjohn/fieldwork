@@ -20,7 +20,7 @@
     {
       "path": "AGENTS.md",
       "bytes": 3196,
-      "sha256": "75befd97465cf09dea734ec722af7d3ed9865976fd93b9172dfb1f3b53ec3e88"
+      "sha256": "900ff0dbb6f39ea524f06ef74f433760dee334b84ae869863317a9e1d3b7980c"
     },
     {
       "path": "DESIGN.md",
@@ -45,7 +45,7 @@
     {
       "path": "README.md",
       "bytes": 4430,
-      "sha256": "892ffae018e2b8617d02384aa4d0c27dc8c6f7a4f2f5d23d8bda5887ee8922c3"
+      "sha256": "f7e51d73fb35d53cb99210dd06f8946b9034541dfb82b28bd37ba3385495a4f4"
     },
     {
       "path": "SECURITY.md",
@@ -90,7 +90,7 @@
     {
       "path": "audit/release-candidate.json",
       "bytes": 13663,
-      "sha256": "19171c01bfb7df96e1f97452dc644f066b7a759813e8ddd3d08f1b04bbdcee61"
+      "sha256": "b61de8b8d7cd4f397037bc4bf635cc2706a616079546b81db9ba02a6403befe2"
     },
     {
       "path": "audit/release-qa.json",
@@ -169,8 +169,8 @@
     },
     {
       "path": "build_content.py",
-      "bytes": 162357,
-      "sha256": "6610cca2c16d7be27fd244fe450dbf449e3956011d7c9581e2563e61f9c330fb"
+      "bytes": 170379,
+      "sha256": "8638e26709c700550eb893eb61dc2863b5caac92ba4143ee6d73937966167865"
     },
     {
       "path": "dist/404.html",
@@ -204,8 +204,8 @@
     },
     {
       "path": "dist/content.js",
-      "bytes": 175542,
-      "sha256": "5cc98f7bc6f908094e668f652110128144922b2cf682daa3cfbab01373b1c04b"
+      "bytes": 183985,
+      "sha256": "9bfac5e6e6bd270c20102f4fd02e10bf2fa70f2732024c6548265a465d5d3c61"
     },
     {
       "path": "dist/engine.js",
@@ -635,7 +635,7 @@
     {
       "path": "docs/ABOUT.md",
       "bytes": 5239,
-      "sha256": "037eddf2b904e8dd2f83f3ebbebc7528c2ae68f9951a9beef71d52c1318a2f19"
+      "sha256": "b464238def2dc469a30fdd5562f6c106c38ec16b148aaff1aa7a9bb14d91d272"
     },
     {
       "path": "docs/AI_ASSISTANCE.md",
@@ -660,7 +660,7 @@
     {
       "path": "docs/LANGUAGE_PLAN.md",
       "bytes": 1418,
-      "sha256": "654d006af127627f3402919dd5f0afccec08369d42206b70e80c970e7ec8b007"
+      "sha256": "03c784a542b3e1a1c7cdf181dc8bacf5f097ec356f87562e7013074570801d6b"
     },
     {
       "path": "docs/LICENSING.md",
@@ -670,12 +670,12 @@
     {
       "path": "docs/PORTFOLIO_CASE_STUDY.md",
       "bytes": 6518,
-      "sha256": "a9327fb1ea0da4fc3af28cad554419dd1ba9002faa20b3fb45ed5f66a05d9189"
+      "sha256": "1f2e751ccf831cb14ac8f5f250a92caebff2dca7b280ddd2a0c0d4552a219794"
     },
     {
       "path": "docs/PROGRESS_AND_TRACKS.md",
       "bytes": 3925,
-      "sha256": "6c4c5084eda6b5b49a909682b528a199705f333b92a18fd5d8b7480aaf8297c8"
+      "sha256": "0e2eaa3ebc7e2737aee8a0126c821a1d75e28bf8b807e5b9b5598e3d416abb1e"
     },
     {
       "path": "docs/RELEASE_CHECKLIST.md",
@@ -695,7 +695,7 @@
     {
       "path": "docs/TESTING.md",
       "bytes": 14545,
-      "sha256": "db24d79db8955501979fd64b7b379de34d6979e79f6fb85eb67bbc150a104647"
+      "sha256": "4f3bc7d36dcf1f0a476b8733f8d0ef1a2297fbe35c00627ddd9774c0bab9f6ab"
     },
     {
       "path": "docs/images/home.png",
@@ -735,7 +735,7 @@
     {
       "path": "scripts/check_release.py",
       "bytes": 6242,
-      "sha256": "8e881bcb2a3e657b91c5fee4884f7171d1194f5df980f28276e0b1bd62a7453e"
+      "sha256": "8c4854f57df036d5ff6f0d809fef9cb1e34746b5d3310b4a694db197ed6dbd1e"
     },
     {
       "path": "scripts/public_source.py",
@@ -834,13 +834,13 @@
     },
     {
       "path": "tests/browser-sage-journeys.mjs",
-      "bytes": 55075,
-      "sha256": "02cc6e178e271f8f501e56fb62c2cb4a073f18c965cff69616fa47633416a6bd"
+      "bytes": 57460,
+      "sha256": "facadc128f904277ec4a323bda9e4c204c66601acc13bc9d9c9363796fc0c4aa"
     },
     {
       "path": "tests/browser-ui-audit.mjs",
-      "bytes": 21048,
-      "sha256": "3d2da1471993cd25016718a1e27e98eae5732b49a0dc26342ca866bcaddb4cee"
+      "bytes": 21049,
+      "sha256": "a40f4b1690b577eefdec89c495e933450a8db156aa7817f5099a8dce8b7e32f7"
     },
     {
       "path": "tests/browser-ux-matrix.mjs",
@@ -849,8 +849,8 @@
     },
     {
       "path": "tests/browser-ux.mjs",
-      "bytes": 9781,
-      "sha256": "ab01be4520b82bac6b5f4bf6dfcc84989fd0f39c898ff7f1699c87e29a41f1db"
+      "bytes": 9793,
+      "sha256": "e333149656a600eaefe010b42a404786634e1fb0ae526e10ab4ce41a69d22403"
     },
     {
       "path": "tests/browser-worked-examples.mjs",
@@ -859,8 +859,8 @@
     },
     {
       "path": "tests/engine.test.mjs",
-      "bytes": 4755,
-      "sha256": "72bf8c5231f3881d3a9451573f26f2343cb7592206aaca7240b4cd52004cc0f6"
+      "bytes": 4823,
+      "sha256": "320c2be2e4d41619c4eac9cff02b9cb369889c7c67ef68783edb12ed8920b4df"
     },
     {
       "path": "tests/fixtures/QA-legacy-python-v1.json",
@@ -954,8 +954,8 @@
     },
     {
       "path": "tests/worked_examples.py",
-      "bytes": 31133,
-      "sha256": "750931b1c33077f31c95eb7a26e75fa79c7f1b2d9560e549490f36a6c4423b35"
+      "bytes": 30834,
+      "sha256": "7f17f32921aa99f3d26e27668a73b4437fdf0e23c30382f1885f7ef221620193"
     }
   ]
 }
