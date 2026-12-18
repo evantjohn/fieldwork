@@ -90,7 +90,7 @@
     {
       "path": "audit/release-candidate.json",
       "bytes": 13663,
-      "sha256": "b61de8b8d7cd4f397037bc4bf635cc2706a616079546b81db9ba02a6403befe2"
+      "sha256": "2c431d6ad6c4d6a8cea0dd9213270aad490e394b171baf73ed6ce41fc516b6af"
     },
     {
       "path": "audit/release-qa.json",
@@ -169,8 +169,8 @@
     },
     {
       "path": "build_content.py",
-      "bytes": 170379,
-      "sha256": "8638e26709c700550eb893eb61dc2863b5caac92ba4143ee6d73937966167865"
+      "bytes": 170374,
+      "sha256": "177bfe1c53e864210c016428929282ca6b0868dc7586f4ce51d710866f8ddd15"
     },
     {
       "path": "dist/404.html",
@@ -204,8 +204,8 @@
     },
     {
       "path": "dist/content.js",
-      "bytes": 183985,
-      "sha256": "9bfac5e6e6bd270c20102f4fd02e10bf2fa70f2732024c6548265a465d5d3c61"
+      "bytes": 183980,
+      "sha256": "6c384f214b7efedcfb99aa84dfe53d2ea23bf9dc975366ff300680d9b58af841"
     },
     {
       "path": "dist/engine.js",
@@ -654,8 +654,8 @@
     },
     {
       "path": "docs/KNOWN_LIMITATIONS.md",
-      "bytes": 5233,
-      "sha256": "5633d9cca767d8e74e26a423f5a2465874bca6cc646fbbe866797703e40465d4"
+      "bytes": 5165,
+      "sha256": "a1c756bfb1ed5963e6662001b4259af946b7da9e3655cd2c99330a45e95ba264"
     },
     {
       "path": "docs/LANGUAGE_PLAN.md",
@@ -694,8 +694,8 @@
     },
     {
       "path": "docs/TESTING.md",
-      "bytes": 14545,
-      "sha256": "4f3bc7d36dcf1f0a476b8733f8d0ef1a2297fbe35c00627ddd9774c0bab9f6ab"
+      "bytes": 14827,
+      "sha256": "6c0ed3922557b54e54c7f05feac544c551c4baabfcb283c781e86aa2cab5ce64"
     },
     {
       "path": "docs/images/home.png",
