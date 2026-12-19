@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "scope": "Frozen product and licensing inputs; QA-only scripts/docs are separate",
-  "candidate_sha256": "540dc6c0a0dc567529b01f1e7248a8c6ce1041a7caabb057b0ba7531480ab170",
+  "candidate_sha256": "0b2b10e3e83a87a0da27605a6723627b4af171d12c4e713a10e058d6240eeb62",
   "files": [
     {
       "path": "LICENSE",
@@ -17,7 +17,7 @@
     },
     {
       "path": "build_content.py",
-      "sha256": "89bfb592e2feedb01d73c168417e4c29407e2dd06aea1a63e41b514151bfe438"
+      "sha256": "cd63f294b93134627c4087e9224cf1f1461f278133e76141d989ff64e8044e1d"
     },
     {
       "path": "dist/404.html",
@@ -45,7 +45,7 @@
     },
     {
       "path": "dist/content.js",
-      "sha256": "5ceac5ec1a5affe61cbf3f4752b1f411c7f9d084dd0874505b0fd821757c42fb"
+      "sha256": "cdb2b19e47af3adb8b201c76a5d6012c14c0888bc70b096ba493cf8fc96d2d7c"
     },
     {
       "path": "dist/engine.js",
